@@ -3,6 +3,7 @@
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initPageTransitions();
   initThemeToggle();
   initMobileMenu();
   initHeaderScroll();
@@ -11,6 +12,63 @@ document.addEventListener("DOMContentLoaded", () => {
   initLazyBackgrounds();
   initRevealOnScroll();
 });
+
+/**
+ * --- 0. Page Transitions ---
+ * Adds subtle fade transitions when navigating internal links.
+ */
+function initPageTransitions() {
+  const body = document.body;
+  if (!body) return;
+
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("page-leave");
+  });
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const href = link.getAttribute("href");
+    if (
+      !href ||
+      href.startsWith("#") ||
+      href.startsWith("mailto:") ||
+      href.startsWith("tel:") ||
+      link.hasAttribute("download") ||
+      link.target === "_blank"
+    ) {
+      return;
+    }
+
+    const targetUrl = new URL(link.href, window.location.href);
+    if (targetUrl.origin !== window.location.origin) return;
+
+    const samePageAnchor =
+      targetUrl.pathname === window.location.pathname &&
+      targetUrl.search === window.location.search &&
+      targetUrl.hash;
+    if (samePageAnchor) return;
+
+    event.preventDefault();
+    body.classList.add("page-leave");
+
+    window.setTimeout(() => {
+      window.location.href = targetUrl.href;
+    }, 120);
+  });
+}
 
 /**
  * --- 1. Theme (Dark/Light) ---

@@ -38,6 +38,7 @@ body.dark-mode {
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
@@ -46,7 +47,24 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
-  transition: background var(--transition), color var(--transition);
+  transition: transform 0.12s ease, filter 0.12s ease, background var(--transition), color var(--transition);
+}
+
+body.page-leave {
+  transform: translateY(-2px) scale(0.998);
+  filter: saturate(0.98);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: background var(--transition), color var(--transition);
+  }
+
+  body.page-leave {
+    transform: none;
+    filter: none;
+  }
 }
 
 img {
