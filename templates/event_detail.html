@@ -55,7 +55,11 @@
           <div class="event-main-content">
             {% if event.featured_image %}
             <div class="event-featured-image">
-              <img src="{{ url_for('static', filename=event.featured_image) }}" alt="{{ event.title }}" />
+              {% set featured_webp = event.featured_image.rsplit('.', 1)[0] ~ '.webp' %}
+              <picture>
+                <source srcset="{{ url_for('static', filename=featured_webp) }}" type="image/webp">
+                <img src="{{ url_for('static', filename=event.featured_image) }}" alt="{{ event.title }}" loading="eager" fetchpriority="high" decoding="async" />
+              </picture>
             </div>
             {% endif %}
             
@@ -81,9 +85,15 @@
               <div class="gallery-grid">
                 {% for image in event.images %}
                 <div class="gallery-item">
-                  <img src="{{ url_for('static', filename=image.url) }}" 
-                       alt="{{ image.alt }}" 
-                       onclick="openImageModal('{{ url_for('static', filename=image.url) }}', '{{ image.caption }}', '{{ image.alt }}')" />
+                  {% set image_webp = image.url.rsplit('.', 1)[0] ~ '.webp' %}
+                  <picture>
+                    <source srcset="{{ url_for('static', filename=image_webp) }}" type="image/webp">
+                    <img src="{{ url_for('static', filename=image.url) }}" 
+                         alt="{{ image.alt }}" 
+                         loading="lazy"
+                         decoding="async"
+                         onclick="openImageModal('{{ url_for('static', filename=image.url) }}', '{{ image.caption }}', '{{ image.alt }}')" />
+                  </picture>
                   {% if image.caption %}
                   <p class="image-caption">{{ image.caption }}</p>
                   {% endif %}

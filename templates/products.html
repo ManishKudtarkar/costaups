@@ -64,7 +64,11 @@
         {% for product in products %}
         <article class="product-card" data-category="{{ product.category }}">
           <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link">
-            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}">
+            {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
+            <picture>
+              <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
+              <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+            </picture>
             <h4>{{ product.name }}</h4>
           </a>
           <p class="muted">{{ product.category }}</p>

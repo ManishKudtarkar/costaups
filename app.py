@@ -20,6 +20,16 @@ except Exception:
 
 app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 60 * 60 * 24 * 7
+
+
+@app.after_request
+def add_cache_headers(response):
+    """Cache static assets aggressively to speed up repeat visits."""
+    if request.path.startswith('/static/'):
+        response.cache_control.public = True
+        response.cache_control.max_age = 60 * 60 * 24 * 7
+    return response
 
 @app.route("/favicon.ico")
 def favicon():

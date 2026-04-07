@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderScroll();
   initBuyModal();
   initProductFiltering();
+  initLazyBackgrounds();
   initRevealOnScroll();
 });
 
@@ -248,9 +249,65 @@ function initProductFiltering() {
   });
 }
 
+/**
+ * --- 6. Lazy Background Images ---
+ * Delays loading of heavy CSS background images until cards enter viewport.
+ */
+function initLazyBackgrounds() {
+  const lazyBackgrounds = document.querySelectorAll("[data-bg]");
+  if (lazyBackgrounds.length === 0) return;
+  const supportsWebP = (() => {
+    const canvas = document.createElement("canvas");
+    if (!canvas.getContext) return false;
+    return canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
+  })();
+
+  const resolveBackgroundUrl = el => {
+    const primary = el.getAttribute("data-bg");
+    const fallback = el.getAttribute("data-bg-fallback");
+    return supportsWebP ? (primary || fallback) : (fallback || primary);
+  };
+
+  const applyBackground = el => {
+    const bgUrl = resolveBackgroundUrl(el);
+    if (bgUrl) {
+      el.style.backgroundImage = `url('${bgUrl}')`;
+      el.removeAttribute("data-bg");
+      el.removeAttribute("data-bg-fallback");
+      el.removeAttribute("data-bg-eager");
+    }
+  };
+
+  lazyBackgrounds.forEach(el => {
+    if (el.getAttribute("data-bg-eager") === "true") {
+      applyBackground(el);
+    }
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    lazyBackgrounds.forEach(el => {
+      if (el.hasAttribute("data-bg")) applyBackground(el);
+    });
+    return;
+  }
+
+  const bgObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      applyBackground(el);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.05, rootMargin: "200px 0px" });
+
+  lazyBackgrounds.forEach(el => {
+    if (el.hasAttribute("data-bg")) bgObserver.observe(el);
+  });
+}
+
 
 /**
- * --- 6. Reveal on Scroll Animation ---
+ * --- 7. Reveal on Scroll Animation ---
  * Uses IntersectionObserver for fade-in effect.
  */
 function initRevealOnScroll() {

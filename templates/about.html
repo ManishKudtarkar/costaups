@@ -55,7 +55,10 @@
           <p>To eliminate production downtime for Indian industries by delivering immediate access to world-class BSK pumping solutions. We are dedicated to keeping your operations running with genuine spares, expert engineering, and 24/7 technical support.</p>
         </div>
         <div class="about-media">
-          <img src="{{ url_for('static', filename='images/axflo-showroom.jpg') }}" alt="AXFLOW professional pump showroom" style="width:100%; border-radius: 14px; box-shadow: 0 10px 30px -10px var(--shadow);">
+          <picture>
+            <source srcset="{{ url_for('static', filename='images/axflo-showroom.webp') }}" type="image/webp">
+            <img src="{{ url_for('static', filename='images/axflo-showroom.jpg') }}" alt="AXFLOW professional pump showroom" loading="lazy" decoding="async" style="width:100%; border-radius: 14px; box-shadow: 0 10px 30px -10px var(--shadow);">
+          </picture>
         </div>
       </div>
     </section>
