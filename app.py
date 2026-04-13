@@ -58,6 +58,8 @@ def sitemap():
     pages.append({"url": "https://www.axflo.in/", "priority": "1.0", "changefreq": "weekly"})
     pages.append({"url": "https://www.axflo.in/products", "priority": "0.9", "changefreq": "weekly"})
     pages.append({"url": "https://www.axflo.in/about", "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/privacy-policy", "priority": "0.5", "changefreq": "yearly"})
+    pages.append({"url": "https://www.axflo.in/terms-of-service", "priority": "0.5", "changefreq": "yearly"})
     pages.append({"url": "https://www.axflo.in/contact", "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.axflo.in/events", "priority": "0.7", "changefreq": "weekly"})
     pages.append({"url": "https://www.axflo.in/request-quote", "priority": "0.8", "changefreq": "monthly"})
@@ -290,6 +292,14 @@ def event_detail(event_id):
 @app.route("/about")
 def about():
     return render_template("about.html")
+
+@app.route("/privacy-policy")
+def privacy_policy():
+    return render_template("privacy.html")
+
+@app.route("/terms-of-service")
+def terms_of_service():
+    return render_template("terms.html")
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
