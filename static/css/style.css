@@ -1,3 +1,52 @@
+/* -------- Modern Animations -------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.product-card {
+  /* ...existing code... */
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation-delay: var(--fade-delay, 0s);
+}
+
+.product-card:hover {
+  /* ...existing code... */
+  box-shadow: 0 20px 50px -10px var(--accent);
+  transition: box-shadow 0.3s, transform 0.3s, opacity 0.3s;
+}
+
+.product-card img {
+  /* ...existing code... */
+  transition: transform 0.3s, filter 0.3s;
+}
+.product-card:hover img {
+  transform: scale(1.04) rotate(-1deg);
+  filter: brightness(1.08) drop-shadow(0 2px 8px var(--accent));
+}
+
+.btn, .filter-btn {
+  /* ...existing code... */
+  transition: all var(--transition), box-shadow 0.3s;
+}
+.btn:hover, .filter-btn:hover {
+  box-shadow: 0 4px 16px -4px var(--primary);
+}
+
+main.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.1s forwards;
+}
 /* ============================================================
    AXFLO - Complete Professional Stylesheet (v2)
    ============================================================ */
