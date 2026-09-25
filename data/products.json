@@ -61,24 +61,6 @@
     },
     "datasheet": null
   },
-   {
-    "id": 4,
-    "name": "POLYPROPLYLENE (PP) CORROSION RESISTANCE MOULDED PUMP.",
-    "category": "Polypropylene Pump",
-    "price": "On Request",
-    "description": "A rugged and reliable corrosion-resistant pump designed for chemical and industrial fluid handling.",
-    "long_description": "The STP Series Polypropylene (PP) Corrosion-Resistant Moulded Pump is designed to deliver reliable, worry-free performance when handling corrosive chemicals. Its non-metallic, injection-moulded construction eliminates the risk of corrosion, making it an ideal choice for industries where chemical compatibility and long service life are critical.Featuring a back pull-out design with volute casing and end suction configuration, the STP series allows for quick maintenance and reduced downtime, helping you keep operations running smoothly. Built on a philosophy of simple, rugged, and dependable engineering, these pumps require minimal upkeep while delivering consistent performance.Manufactured from high-quality polypropylene (PP), the pump offers excellent resistance to acids, alkalis, and aggressive fluids. The lightweight yet rigid material ensures easy installation and safe operation, with temperature handling capability of up to 75 °C.Whether you need a dependable pump for daily chemical transfer or a long-lasting solution for harsh industrial environments, the STP Series provides a cost-effective, corrosion-proof, and efficient pumping solution you can trust.",
-    "img": "images/pp-centrifugal-pump-white.png",
-    "specs": {
-      "Motor": "3 HP",
-      "Max Flow Rate": "100 L/min",
-      "Max Head": "70m",
-      "Material": "Polypropylene (PP)",
-      "Max Operating Temperature":"Up to 75 °C"
-    },
-    "datasheet": null
-  },
-  
   {
     "id": 5,
     "name": "BSK High Pressure AODD Pump",
@@ -96,38 +78,6 @@
   },
   {
     "id": 6,
-    "name": "SF PP Centrifugal Pump (Yellow)",
-    "category": "Centrifugal Pump",
-    "price": "On Request",
-    "description": "Chemical process pump with polypropylene casing.",
-    "long_description": "Another variant of our reliable Polypropylene (PP) Centrifugal Pumps. The yellow casing indicates its use for specific chemical applications, offering excellent resistance to corrosion and wear.",
-    "img": "images/pp-centrifugal-pump-yellow.webp",
-    "specs": {
-      "Material": "Polypropylene (PP)",
-      "Type": "Centrifugal, Non-Metallic",
-      "Brand": "SF",
-      "Inlet/Outlet": "2 inch (example)"
-    },
-    "datasheet": null
-  },
-  {
-    "id": 7,
-    "name": "CORROSION RESISTANCE LINED PUMP",
-    "category": "Centrifugal Pump",
-    "price": "On Request",
-    "description": "Polypropylene (PP) pump for corrosive chemicals.",
-    "long_description": "The SEL Series Corrosion Resistance Lined Pump is a fluoropolymer-lined horizontal centrifugal pump engineered for safe, efficient, and long-lasting operation in highly aggressive environments. Featuring a back pull-out design and end suction configuration, the pump allows easy maintenance without disturbing piping or motor alignment.Designed and manufactured in accordance with ISO 2858 and ISO 5199 standards, the SEL series ensures dimensional consistency, reliability, and interchangeability across industrial installations. The fluoropolymer lining provides exceptional resistance to corrosive, hazardous, and toxic chemicals, making it an ideal choice for critical chemical handling applications.With its robust construction, smooth internal flow path, and leak-resistant design, the SEL series delivers stable performance, extended service life, and enhanced operational safety.",
-    "img": "images/sel-lined-pump.png",
-    "specs": {
-      "Material": "FEP: 180°C, PFA: 200°C, PVDF:110°C",
-      "Type": "Centrifugal, Non-Metallic",
-      "Motor Power (kw) Max":"450 kw",
-      "Capacity Max": "1000 m3/hr"
-    },
-    "datasheet": null
-  },
-  {
-    "id": 8,
     "name": "POLYPROPLYLENE (PP) CORROSION RESISTANCE MOULDED PUMP.",
     "category": "Polypropylene Pump",
     "price": "On Request",
@@ -144,7 +94,56 @@
     "datasheet": null
   },
   {
-  "id": 9,
+    "id": 7,
+    "name": "SF PP Centrifugal Pump (Yellow)",
+    "category": "Centrifugal Pump",
+    "price": "On Request",
+    "description": "Chemical process pump with polypropylene casing.",
+    "long_description": "Another variant of our reliable Polypropylene (PP) Centrifugal Pumps. The yellow casing indicates its use for specific chemical applications, offering excellent resistance to corrosion and wear.",
+    "img": "images/pp-centrifugal-pump-yellow.webp",
+    "specs": {
+      "Material": "Polypropylene (PP)",
+      "Type": "Centrifugal, Non-Metallic",
+      "Brand": "SF",
+      "Inlet/Outlet": "2 inch (example)"
+    },
+    "datasheet": null
+  },
+  {
+    "id": 8,
+    "name": "CORROSION RESISTANCE LINED PUMP",
+    "category": "Centrifugal Pump",
+    "price": "On Request",
+    "description": "Polypropylene (PP) pump for corrosive chemicals.",
+    "long_description": "The SEL Series Corrosion Resistance Lined Pump is a fluoropolymer-lined horizontal centrifugal pump engineered for safe, efficient, and long-lasting operation in highly aggressive environments. Featuring a back pull-out design and end suction configuration, the pump allows easy maintenance without disturbing piping or motor alignment.Designed and manufactured in accordance with ISO 2858 and ISO 5199 standards, the SEL series ensures dimensional consistency, reliability, and interchangeability across industrial installations. The fluoropolymer lining provides exceptional resistance to corrosive, hazardous, and toxic chemicals, making it an ideal choice for critical chemical handling applications.With its robust construction, smooth internal flow path, and leak-resistant design, the SEL series delivers stable performance, extended service life, and enhanced operational safety.",
+    "img": "images/sel-lined-pump.png",
+    "specs": {
+      "Material": "FEP: 180°C, PFA: 200°C, PVDF:110°C",
+      "Type": "Centrifugal, Non-Metallic",
+      "Motor Power (kw) Max":"450 kw",
+      "Capacity Max": "1000 m3/hr"
+    },
+    "datasheet": null
+  },
+  {
+    "id": 9,
+    "name": "POLYPROPLYLENE (PP) CORROSION RESISTANCE MOULDED PUMP.",
+    "category": "Polypropylene Pump",
+    "price": "On Request",
+    "description": "A rugged and reliable corrosion-resistant pump designed for chemical and industrial fluid handling.",
+    "long_description": "The STP Series Polypropylene (PP) Corrosion-Resistant Moulded Pump is designed to deliver reliable, worry-free performance when handling corrosive chemicals. Its non-metallic, injection-moulded construction eliminates the risk of corrosion, making it an ideal choice for industries where chemical compatibility and long service life are critical.Featuring a back pull-out design with volute casing and end suction configuration, the STP series allows for quick maintenance and reduced downtime, helping you keep operations running smoothly. Built on a philosophy of simple, rugged, and dependable engineering, these pumps require minimal upkeep while delivering consistent performance.Manufactured from high-quality polypropylene (PP), the pump offers excellent resistance to acids, alkalis, and aggressive fluids. The lightweight yet rigid material ensures easy installation and safe operation, with temperature handling capability of up to 75 °C.Whether you need a dependable pump for daily chemical transfer or a long-lasting solution for harsh industrial environments, the STP Series provides a cost-effective, corrosion-proof, and efficient pumping solution you can trust.",
+    "img": "images/pp-centrifugal-pump-white.png",
+    "specs": {
+      "Motor": "3 HP",
+      "Max Flow Rate": "100 L/min",
+      "Max Head": "70m",
+      "Material": "Polypropylene (PP)",
+      "Max Operating Temperature":"Up to 75 °C"
+    },
+    "datasheet": null
+  },
+  {
+  "id": 10,
   "name": "Dosing Pump",
   "category": "COMPLETE DRUM & CONTAINER PUMP SYSTEM",
   "price": "On Request",
