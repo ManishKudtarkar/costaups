@@ -261,7 +261,7 @@ def send_telegram_message(message_text):
 @app.route("/")
 def home():
     products = load_products()
-    return render_template("index.html", products=products[:3]) # Show only first 3 on home
+    return render_template("index.html", products=products[:4]) # Show first 4 on home
 
 @app.route("/products")
 def products_page():
