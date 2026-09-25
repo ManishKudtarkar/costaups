@@ -126,24 +126,7 @@
     "datasheet": null
   },
   {
-    "id": 9,
-    "name": "POLYPROPLYLENE (PP) CORROSION RESISTANCE MOULDED PUMP.",
-    "category": "Polypropylene Pump",
-    "price": "On Request",
-    "description": "A rugged and reliable corrosion-resistant pump designed for chemical and industrial fluid handling.",
-    "long_description": "The STP Series Polypropylene (PP) Corrosion-Resistant Moulded Pump is designed to deliver reliable, worry-free performance when handling corrosive chemicals. Its non-metallic, injection-moulded construction eliminates the risk of corrosion, making it an ideal choice for industries where chemical compatibility and long service life are critical.Featuring a back pull-out design with volute casing and end suction configuration, the STP series allows for quick maintenance and reduced downtime, helping you keep operations running smoothly. Built on a philosophy of simple, rugged, and dependable engineering, these pumps require minimal upkeep while delivering consistent performance.Manufactured from high-quality polypropylene (PP), the pump offers excellent resistance to acids, alkalis, and aggressive fluids. The lightweight yet rigid material ensures easy installation and safe operation, with temperature handling capability of up to 75 °C.Whether you need a dependable pump for daily chemical transfer or a long-lasting solution for harsh industrial environments, the STP Series provides a cost-effective, corrosion-proof, and efficient pumping solution you can trust.",
-    "img": "images/pp-centrifugal-pump-white.png",
-    "specs": {
-      "Motor": "3 HP",
-      "Max Flow Rate": "100 L/min",
-      "Max Head": "70m",
-      "Material": "Polypropylene (PP)",
-      "Max Operating Temperature":"Up to 75 °C"
-    },
-    "datasheet": null
-  },
-  {
-  "id": 10,
+  "id": 9,
   "name": "Dosing Pump",
   "category": "COMPLETE DRUM & CONTAINER PUMP SYSTEM",
   "price": "On Request",
