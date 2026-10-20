@@ -1,0 +1,137 @@
+{
+  "title": "Axflo AODD Product Catalogue",
+  "source_file": "downloads/axflo-aodd-product-catalogue.pdf",
+  "page_count": 23,
+  "company": {
+    "name": "Axflo Pump Solution",
+    "website": "www.axflo.in",
+    "phone": "+91-8108544045",
+    "role": "Authorised channel partner in INDIA",
+    "manufacturer": "BSK Fluid Technology LLC."
+  },
+  "sections": [
+    {
+      "id": "company",
+      "title": "Company and channel partner",
+      "summary": "Axflo Pump Solution is presented as an authorised BSK Fluid Technology channel partner in India.",
+      "printed_pages": [1],
+      "pdf_pages": [1]
+    },
+    {
+      "id": "applications",
+      "title": "Industrial applications and operating principle",
+      "summary": "The catalogue shows applications spanning maritime, electronics, coal mining, medicine, chemical production, automotive, lithium-ion materials, biopharmaceuticals, chemical industry, paints and coatings, and environmental protection and water treatment. It also illustrates the reciprocating AODD operating cycle.",
+      "printed_pages": [4],
+      "pdf_pages": [4]
+    },
+    {
+      "id": "accessories-materials",
+      "title": "Common accessories and optional wear-part materials",
+      "summary": "The catalogue identifies PTFE, Hytrel, Nitrile Rubber/NBR, Santoprene, and Fluoroelastomer/FKM as optional wear-part materials and presents common functional wear parts.",
+      "printed_pages": [5],
+      "pdf_pages": [5]
+    },
+    {
+      "id": "air-motor",
+      "title": "BSK core air motor",
+      "summary": "The core air motor section describes the air distribution valve, corrosion resistance, noise reduction, energy efficiency, simplified structure, patented main valve, and reliable sealing.",
+      "printed_pages": [6],
+      "pdf_pages": [6]
+    },
+    {
+      "id": "metal-series",
+      "title": "BSK metal pump series",
+      "summary": "Metal series selection information and model pages cover BP15, CP20, BA25, BA40, BA50, CA50, BA80, and CA80. The catalogue includes model coding, port and material options, technical tables, installation diagrams, and performance curves.",
+      "printed_pages": [8, 9, 10, 11, 12],
+      "pdf_pages": [8, 9, 10, 11, 12]
+    },
+    {
+      "id": "plastic-series",
+      "title": "Plastic pump series",
+      "summary": "The plastic series selection table identifies PP and PVDF housing options and includes port, solids passage, flow-rate, pressure, temperature, and displacement tables.",
+      "printed_pages": [13, 14, 15, 16],
+      "pdf_pages": [13, 14, 15, 16]
+    },
+    {
+      "id": "specialised-pumps",
+      "title": "Mining, high-pressure, sanitary, powder, and disc-valve configurations",
+      "summary": "The catalogue contains dedicated sections for mining pumps, high-pressure applications, sanitary diaphragm pumps, powder pumps, and disc-valve pump configurations.",
+      "printed_pages": [17, 18, 19, 20, 21],
+      "pdf_pages": [17, 18, 19, 20, 21]
+    },
+    {
+      "id": "wetted-materials",
+      "title": "Wetted-material guidance",
+      "summary": "Material and elastomer choices are presented as configuration options. Final compatibility must be verified against the pumped fluid, concentration, temperature, and operating conditions.",
+      "printed_pages": [22],
+      "pdf_pages": [22]
+    },
+    {
+      "id": "installation",
+      "title": "Installation and connections",
+      "summary": "The catalogue includes installation and connection references for the pump families. Use the relevant model page and confirm dimensions and connection standards before installation.",
+      "printed_pages": [23],
+      "pdf_pages": [23]
+    }
+  ],
+  "families": [
+    {
+      "id": "metal",
+      "name": "Metal pump series",
+      "models": ["BP15", "CP20", "BA25", "BA40", "BA50", "CA50", "BA80", "CA80"],
+      "materials": ["Aluminium alloy", "Stainless steel", "Cast iron", "Carbon steel"],
+      "source_pages": [8, 9, 10, 11, 12]
+    },
+    {
+      "id": "plastic",
+      "name": "Plastic pump series",
+      "models": ["BP", "BA", "CP"],
+      "materials": ["PP", "PVDF"],
+      "source_pages": [13, 14, 15, 16]
+    },
+    {
+      "id": "mining",
+      "name": "Mining pump configurations",
+      "models": [],
+      "materials": [],
+      "source_pages": [17]
+    },
+    {
+      "id": "high-pressure",
+      "name": "High-pressure pump configurations",
+      "models": [],
+      "materials": [],
+      "source_pages": [18]
+    },
+    {
+      "id": "sanitary",
+      "name": "Sanitary diaphragm pump configurations",
+      "models": [],
+      "materials": ["316L stainless steel"],
+      "source_pages": [19]
+    },
+    {
+      "id": "powder",
+      "name": "Powder pump configurations",
+      "models": [],
+      "materials": [],
+      "source_pages": [20]
+    },
+    {
+      "id": "disc-valve",
+      "name": "Disc-valve pump configurations",
+      "models": [],
+      "materials": [],
+      "source_pages": [21]
+    }
+  ],
+  "accessories": [
+    "Air filter/regulator",
+    "Air pressure gauge",
+    "Pulsation dampener",
+    "Air control accessories",
+    "Functional wear parts"
+  ],
+  "wear_part_materials": ["PTFE", "Hytrel", "Nitrile Rubber / NBR", "Santoprene", "Fluoroelastomer / FKM"],
+  "verification_note": "Model-level dimensions, weights, curves, and configuration codes should be read from the relevant original catalogue page before quoting or ordering."
+}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% set active_page = "industries" %}
+
+{% block title %}Industries Served — AXFLO Pump Solution India{% endblock %}
+{% block meta_description %}AXFLO supplies BSK industrial pumps for chemical processing, pharmaceuticals, food and beverage, paints and coatings, and mining applications across India.{% endblock %}
+{% block canonical %}https://www.axflo.in/industries{% endblock %}
+
+{% block content %}
+
+<section class="page-head" id="industries-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>Industries</span>
+    </nav>
+    <h1>Industries Served</h1>
+    <p class="subtitle">The BSK pump range supports fluid-handling requirements across a broad range of industrial applications. Select your sector to see relevant pump options.</p>
+  </div>
+</section>
+
+<section style="padding: var(--space-4xl) 0 var(--space-5xl); background: var(--bg);">
+  <div class="container">
+    <div class="industry-grid">
+
+      <a href="{{ url_for('industry_detail', slug='chemical-processing') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/BSK-pump-01.jpg') }}"
+               alt="Chemical processing pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Chemical</p>
+          <h2 class="product-card-title" style="font-size: 1.05rem;">Chemical Processing</h2>
+          <p>Corrosive-fluid transfer, acid handling, solvent dosing, and filter press applications using AODD and centrifugal pump solutions.</p>
+        </div>
+      </a>
+
+      <a href="{{ url_for('industry_detail', slug='pharmaceuticals') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/sanitary-pump.jpg') }}"
+               alt="Pharmaceutical pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Pharmaceutical</p>
+          <h2 class="product-card-title" style="font-size: 1.05rem;">Pharmaceuticals</h2>
+          <p>Hygienic pump solutions with FDA-compliant wetted materials and CIP-capable design for pharmaceutical fluid transfer.</p>
+        </div>
+      </a>
+
+      <a href="{{ url_for('industry_detail', slug='food-and-beverage') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/sanitary-pump.jpg') }}"
+               alt="Food and beverage pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Food &amp; Beverage</p>
+          <h2 class="product-card-title" style="font-size: 1.05rem;">Food &amp; Beverage</h2>
+          <p>Sanitary AODD pumps with self-draining design for hygienic food ingredient and beverage transfer.</p>
+        </div>
+      </a>
+
+      <a href="{{ url_for('industry_detail', slug='paint-and-coatings') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/barrel-pumps.jpg') }}"
+               alt="Paints and coatings pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Coatings</p>
+          <h2 class="product-card-title" style="font-size: 1.05rem;">Paints &amp; Coatings</h2>
+          <p>Metallic and non-metallic AODD pumps for viscous paints, adhesives, inks, and coating supply.</p>
+        </div>
+      </a>
+
+      <a href="{{ url_for('industry_detail', slug='mining') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/mining-pump.jpg') }}"
+               alt="Mining and dewatering pump" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Mining</p>
+          <h2 class="product-card-title" style="font-size: 1.05rem;">Mining &amp; Dewatering</h2>
+          <p>Heavy-duty flap-valve AODD pumps for mine dewatering, abrasive slurry transfer, and tailings handling.</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div style="margin-top: var(--space-4xl); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-2xl);">
+      <h3>Other Industrial Applications</h3>
+      <p style="margin-top: var(--space-sm); margin-bottom: var(--space-lg); font-size: 0.95rem;">
+        The BSK AODD pump range is also used in water treatment, paper and pulp processing,
+        ceramics, electroplating, printing, and general industrial manufacturing. If your
+        sector is not listed, contact us to discuss whether a suitable pump option is available.
+      </p>
+      <a href="{{ url_for('contact') }}" class="btn btn--secondary">Discuss Your Application</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <h2>Not Sure Which Pump Suits Your Process?</h2>
+    <p>Share your application details and our team will identify suitable pump options from the BSK range.</p>
+    <div class="cta-actions">
+      <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
+      <a href="{{ url_for('products_page') }}" class="btn btn--ghost btn--lg">Browse Products</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

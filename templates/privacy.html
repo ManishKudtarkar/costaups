@@ -1,155 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Privacy Policy | AXFLO Pump Solution</title>
-  <meta name="description" content="Read AXFLO Pump Solution's privacy policy covering the collection, use, storage, and protection of personal data submitted through the website." />
+{% extends "base.html" %}
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='2.0') }}" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
-  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
-</head>
-<body>
+{% block title %}Privacy Policy — AXFLO Pump Solution{% endblock %}
+{% block meta_description %}Read AXFLO Pump Solution's privacy policy covering the collection, use, and protection of personal data submitted through our website.{% endblock %}
+{% block canonical %}https://www.axflo.in/privacy-policy{% endblock %}
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand"><a href="{{ url_for('home') }}">AXFLO PUMP SOLUTION</a></div>
-      <nav class="nav" aria-label="Main Navigation">
-        <a href="{{ url_for('home') }}" class="nav-link">Home</a>
-        <a href="{{ url_for('products_page') }}" class="nav-link">Products</a>
-        <a href="{{ url_for('events_page') }}" class="nav-link">Events</a>
-        <a href="{{ url_for('about') }}" class="nav-link">About</a>
-        <a href="{{ url_for('contact') }}" class="nav-link">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <a href="{{ url_for('request_quote') }}" class="btn primary btn-header-cta">Get a Quote</a>
-        <button class="btn ghost theme-toggle-btn" aria-label="Toggle theme">🌙</button>
-        <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+{% block content %}
+
+<section class="page-head" id="privacy-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>Privacy Policy</span>
+    </nav>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Last updated: April 2026</p>
+  </div>
+</section>
+
+<section class="prose-section" id="privacy-content">
+  <div class="container">
+    <div class="prose-content">
+
+      <p>
+        <strong>AXFLO Pump Solution</strong> ("we," "us," or "our") operates the website
+        <strong>axflo.in</strong>. This page describes how we collect, use, and protect personal
+        data submitted through our website and the choices you have in relation to that data.
+      </p>
+
+      <h2>1. Information We Collect</h2>
+      <p>When you use our contact or quotation forms, we may collect:</p>
+      <ul>
+        <li>Name</li>
+        <li>Email address</li>
+        <li>Phone number</li>
+        <li>Company name</li>
+        <li>Application details you choose to provide</li>
+        <li>Technical and usage data (IP address, browser type, pages visited)</li>
+      </ul>
+
+      <h2>2. How We Use Your Information</h2>
+      <p>We use the information you submit to:</p>
+      <ul>
+        <li>Respond to your enquiry or quotation request</li>
+        <li>Provide relevant technical product information</li>
+        <li>Notify you about updates relevant to your enquiry</li>
+        <li>Improve our website and services</li>
+      </ul>
+      <p>We do not use your data for automated decision-making or profiling.</p>
+
+      <h2>3. Data Storage and Security</h2>
+      <p>
+        Information submitted through our forms is stored in our CRM system and protected using
+        industry-standard security measures. No method of electronic storage is 100% secure; we
+        take reasonable steps to protect your data but cannot guarantee absolute security.
+      </p>
+
+      <h2>4. Disclosure of Data</h2>
+      <p>
+        We do not sell, rent, or trade your personal information to third parties. We may share
+        data with trusted service providers who assist us in operating our website and business,
+        under strict confidentiality obligations. We may also disclose data when required by law.
+      </p>
+
+      <h2>5. Third-Party Services</h2>
+      <p>
+        Our website may use third-party services for hosting, analytics, and CRM. These providers
+        process data on our behalf and are bound not to use it for other purposes.
+      </p>
+
+      <h2>6. Data Retention</h2>
+      <p>
+        We retain enquiry data for as long as it is necessary to respond to your request and maintain
+        our business records. You may request deletion of your data by contacting us directly.
+      </p>
+
+      <h2>7. Your Rights</h2>
+      <p>
+        Subject to applicable law, you may have the right to access, correct, or request deletion
+        of personal data we hold about you. To exercise these rights, contact us at
+        <a href="mailto:info@axflo.in">info@axflo.in</a>.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. The current version will always be
+        available at this URL. We recommend reviewing it periodically.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>For privacy-related questions:</p>
+      <ul>
+        <li>Email: <a href="mailto:info@axflo.in">info@axflo.in</a></li>
+        <li>Phone: <a href="tel:+918108544045">+91 81085 44045</a></li>
+        <li>Address: Shop No. 2, Kalyan Shil Road, Sonarpada, Dombivli (East), Maharashtra 421204, India</li>
+      </ul>
+
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <section class="page-head">
-      <div class="container">
-        <h1>Privacy Policy</h1>
-        <p class="muted">Last Updated: April 13, 2026</p>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <div class="container contact-grid">
-        <div class="about-text" style="grid-column: 1 / -1;">
-          <p><strong>AXFLO Pump Solution</strong> ("we," "us," or "our") operates the website <strong>axflo.in</strong> (the "Site"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Site and the choices you have associated with that data.</p>
-
-          <h2>1. Information We Collect</h2>
-          <p>When you request a quote, price list, or technical specifications through our contact forms, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you. Personally identifiable information may include, but is not limited to:</p>
-          <ul>
-            <li>First Name and Last Name</li>
-            <li>Email Address</li>
-            <li>Phone Number / WhatsApp Number</li>
-            <li>Company Name</li>
-            <li>Usage Data, such as your computer's IP address, browser type, and the pages of our Site that you visit</li>
-          </ul>
-
-          <h2>2. How We Use Your Information</h2>
-          <p>AXFLO Pump Solution uses the collected data for various business purposes:</p>
-          <ul>
-            <li>To provide and maintain our B2B industrial services.</li>
-            <li>To generate and send requested pump price lists, quotes, and technical specifications.</li>
-            <li>To notify you about changes to our products or services.</li>
-            <li>To provide customer support and respond to inquiries regarding fluid handling solutions.</li>
-            <li>To automatically route your inquiry to the appropriate technical engineer for review.</li>
-          </ul>
-
-          <h2>3. Data Storage and CRM</h2>
-          <p>The information you submit through our website forms is securely transmitted to and stored within our Customer Relationship Management (CRM) system to ensure fast and accurate communication. We use industry-standard security measures to protect against unauthorized access, alteration, disclosure, or destruction of your personal information.</p>
-
-          <h2>4. Disclosure of Data</h2>
-          <p>We do not sell, trade, or rent your personal identification information to others. We may share generic aggregated demographic information not linked to any personal identification information with our business partners and trusted affiliates. We may disclose your Personal Data in the good faith belief that such action is necessary to:</p>
-          <ul>
-            <li>Comply with a legal obligation.</li>
-            <li>Protect and defend the rights or property of AXFLO Pump Solution.</li>
-            <li>Prevent or investigate possible wrongdoing in connection with the Site.</li>
-            <li>Protect the personal safety of users of the Site or the public.</li>
-          </ul>
-
-          <h2>5. Third-Party Service Providers</h2>
-          <p>We may employ third-party companies and individuals to facilitate our Site, such as website hosting, data analytics, and CRM management. These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
-
-          <h2>6. Security of Data</h2>
-          <p>The security of your data is important to us. However, please remember that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
-
-          <h2>7. Changes to This Privacy Policy</h2>
-          <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes.</p>
-
-          <h2>8. Contact Us</h2>
-          <p>If you have any questions about this Privacy Policy or how your data is handled, please contact us:</p>
-          <ul>
-            <li>By visiting the contact section on our website: <a href="https://www.axflo.in/">https://www.axflo.in/</a></li>
-            <li>By email: <a href="mailto:info@axflo.in">info@axflo.in</a></li>
-            <li>By email: <a href="mailto:sales@axflo.in">sales@axflo.in</a></li>
-            <li>By phone: +91 81085 44045</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section footer-brand">
-          <div class="brand"><a href="{{ url_for('home') }}">AX<span>FLO</span></a></div>
-          <p class="footer-description">Leading manufacturer of high-quality water pumps in India. Specializing in submersible, centrifugal, and powder pumps with 15+ years of experience.</p>
-        </div>
-
-        <div class="footer-section">
-          <h4>Quick Links</h4>
-          <nav class="footer-nav" aria-label="Footer Navigation">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('products_page') }}">Products</a>
-            <a href="{{ url_for('events_page') }}">Events</a>
-            <a href="{{ url_for('about') }}">About Us</a>
-            <a href="{{ url_for('contact') }}">Contact</a>
-          </nav>
-        </div>
-
-        <div class="footer-section">
-          <h4>Products</h4>
-          <nav class="footer-nav">
-            <a href="{{ url_for('products_page') }}">Submersible Pumps</a>
-            <a href="{{ url_for('products_page') }}">Centrifugal Pumps</a>
-            <a href="{{ url_for('products_page') }}">Powder Pumps</a>
-            <a href="{{ url_for('products_page') }}">Chemical Pumps</a>
-            <a href="{{ url_for('request_quote') }}">Custom Solutions</a>
-          </nav>
-        </div>
-
-        <div class="footer-section">
-          <h4>Contact Info</h4>
-          <div class="contact-info">
-            <p><strong>Phone:</strong>+91 81085 44045</p>
-            <p><strong>Email:</strong> <a href="mailto:info@axflo.in">info@axflo.in</a> | <a href="mailto:sales@axflo.in">sales@axflo.in</a></p>
-            <p><strong>Address:</strong> Shop No. 2, near Motiram Dama Patil Chawl No. 3, Kalyan Shil Road, Sonarpada, Dombivli (East), Maharashtra 421204, India</p>
-            <p><strong>Hours:</strong> Mon-Sat 9:00 AM - 6:00 PM</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 AXFLO — All rights reserved. | <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a> | <a href="{{ url_for('terms_of_service') }}">Terms of Service</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
-</html>
+{% endblock %}

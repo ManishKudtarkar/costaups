@@ -1,177 +1,269 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+{% extends "base.html" %}
 
-  <title>{{ product.name }} — AxFlo Pumps</title>
-  <meta name="description" content="{{ product.description }}" />
+{% set active_page = "products" %}
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='2.0') }}" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
-  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
-</head>
-<body>
+{% block title %}{{ product.name }} — AXFLO Pump Solution India{% endblock %}
+{% block meta_description %}{{ product.description }} Available from AXFLO Pump Solution, authorized BSK Fluid Technology channel partner in India. Request a technical quotation.{% endblock %}
+{% block canonical %}https://www.axflo.in/product/{{ product.id }}{% endblock %}
+{% block og_title %}{{ product.name }} — AXFLO Pump Solution{% endblock %}
+{% block og_description %}{{ product.description }}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_url %}https://www.axflo.in/product/{{ product.id }}{% endblock %}
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand"><a href="{{ url_for('home') }}">AXFLO PUMP SOLUTION</a></div>
-      <nav class="nav" aria-label="Main Navigation">
-        <a href="{{ url_for('home') }}" class="nav-link">Home</a>
-        <a href="{{ url_for('products_page') }}" class="nav-link active">Products</a>
-        <a href="{{ url_for('events_page') }}" class="nav-link">Events</a>
-        <a href="{{ url_for('about') }}" class="nav-link">About</a>
-        <a href="{{ url_for('contact') }}" class="nav-link">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <a href="{{ url_for('request_quote') }}" class="btn primary btn-header-cta">Get a Quote</a>
-        <button class="btn ghost theme-toggle-btn" aria-label="Toggle theme">🌙</button> 
-        <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.name }}",
+  "description": "{{ product.description }}",
+  "image": "https://www.axflo.in/static/{{ product.img }}",
+  "category": "{{ product.category }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ product.manufacturer if product.manufacturer else 'BSK Fluid Technology' }}"
+  },
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "BSK Fluid Technology"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "AXFLO Pump Solution",
+      "url": "https://www.axflo.in/"
+    }
+  }{% if product.specs %},
+  "additionalProperty": [
+    {% for key, value in product.specs.items() %}
+    {
+      "@type": "PropertyValue",
+      "name": "{{ key }}",
+      "value": "{{ value }}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]{% endif %}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.axflo.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.axflo.in/products" },
+    { "@type": "ListItem", "position": 3, "name": "{{ product.name }}", "item": "https://www.axflo.in/product/{{ product.id }}" }
+  ]
+}
+</script>
+{% endblock %}
 
-  <main>
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="{{ url_for('home') }}">Home</a> &raquo;
-        <a href="{{ url_for('products_page') }}">Products</a> &raquo;
-        <span>{{ product.name }}</span>
-      </nav>
+{% block content %}
 
-      <div class="product-detail-layout">
-        <div class="product-detail-img">
-          {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
+<!-- Page Header / Breadcrumb -->
+<section class="page-head" style="padding: calc(var(--header-height) + var(--space-xl)) 0 var(--space-xl);" id="product-detail-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="{{ url_for('products_page') }}">Products</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>{{ product.name }}</span>
+    </nav>
+    <h1 style="font-size: clamp(1.25rem, 2.5vw, 1.6rem);">{{ product.name }}</h1>
+  </div>
+</section>
+
+<!-- Product Detail -->
+<section class="product-detail-section" id="product-detail-section">
+  <div class="container">
+    <div class="product-detail-layout">
+
+      <!-- Left: Image -->
+      <div class="product-detail-media" id="product-image-container">
+        {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
+        <div class="product-main-image">
           <picture>
             <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
-            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" loading="eager" fetchpriority="high" decoding="async">
+            <img src="{{ url_for('static', filename=product.img) }}"
+                 alt="{{ product.name }}"
+                 loading="eager"
+                 fetchpriority="high"
+                 decoding="async">
           </picture>
         </div>
 
-        <div class="product-detail-info">
-          <h1>{{ product.name }}</h1>
-          <span class="product-detail-category muted">{{ product.category }}</span>
-          <p class="product-detail-price">{{ product.price | safe }}</p>
-          <p class="lead">{{ product.long_description }}</p>
+        <!-- Quick CTA on image -->
+        <div style="margin-top: var(--space-lg);">
+          <a href="{{ url_for('request_quote') }}?product={{ product.name | urlencode }}"
+             class="btn btn--primary"
+             style="width: 100%; justify-content: center; margin-bottom: var(--space-sm);"
+             id="product-quote-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Request a Quote
+          </a>
+          <a href="{{ url_for('contact') }}"
+             class="btn btn--secondary"
+             style="width: 100%; justify-content: center;"
+             id="product-contact-btn">
+            Ask a Technical Question
+          </a>
+        </div>
 
-          <a href="{{ url_for('request_quote') }}" class="btn primary">Request a Quote</a>
-
-          <h3 class="specs-title">Technical Specifications</h3>
-          <table class="specs-table">
-            <caption>Specifications for {{ product.name }}</caption>
-            <tbody>
-              {% if product.specs %}
-                {% for key, value in product.specs.items() %}
-                <tr>
-                  <td>{{ key }}</td>
-                  <td>{{ value }}</td>
-                </tr>
-                {% endfor %}
-              {% else %}
-                <tr><td colspan="2">Specifications not available.</td></tr>
-              {% endif %}
-            </tbody>
-          </table>
-
-          {% if product.datasheet %}
-          <div class="download-section" style="margin-top: 2rem;">
-            <a href="{{ url_for('static', filename='datasheets/' + product.datasheet) }}"
-               class="btn ghost"
-               download="{{ product.name | replace(' ', '_') }}_Datasheet.pdf">
-              Download Datasheet (PDF)
-            </a>
-          </div>
-          {% endif %}
-
+        <!-- WhatsApp shortcut -->
+        <div style="margin-top: var(--space-md); text-align: center;">
+          <a href="https://wa.me/918108544045?text=Hi%2C%20I%20would%20like%20a%20quote%20for%3A%20{{ product.name | urlencode }}"
+             class="btn btn--sm"
+             style="background: #25D366; color: #fff; border-color: #25D366; width: 100%; justify-content: center;"
+             target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enquire via WhatsApp
+          </a>
         </div>
       </div>
+
+      <!-- Right: Info -->
+      <div class="product-detail-info" id="product-info">
+        <span class="product-detail-category">{{ product.category }}</span>
+        <h1 style="font-size: clamp(1.3rem, 3vw, 1.85rem); margin-bottom: var(--space-md);">{{ product.name }}</h1>
+
+        {% if product.manufacturer %}
+        <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: var(--space-lg);">
+          Manufactured by: <strong>{{ product.manufacturer }}</strong>
+          &nbsp;·&nbsp; Available through AXFLO Pump Solution
+        </p>
+        {% endif %}
+
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-xl);">
+          <p style="font-size: 0.95rem; line-height: 1.85; color: var(--text-secondary); margin: 0;">{{ product.long_description }}</p>
+        </div>
+
+        <!-- Applications -->
+        {% if product.applications %}
+        <h3 class="specs-title" style="margin-top: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Suitable Applications
+        </h3>
+        <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem var(--space-md); margin-bottom: var(--space-xl);">
+          {% for app in product.applications %}
+          <li style="display: flex; align-items: flex-start; gap: 0.4rem; font-size: 0.87rem; color: var(--text-secondary);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" style="flex-shrink:0; margin-top: 2px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            {{ app }}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <!-- Construction Materials -->
+        {% if product.construction_materials %}
+        <h3 class="specs-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          Available Construction Materials
+        </h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--space-xl);">
+          {% for mat in product.construction_materials %}
+          <span style="padding: 0.25rem 0.7rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-full); font-size: 0.78rem; color: var(--text-secondary); font-weight: 500;">{{ mat }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Technical Specifications -->
+        {% if product.specs %}
+        <h3 class="specs-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><rect x="1" y="3" width="15" height="13"/><path d="M16 8h6v13H2v-5"/></svg>
+          Technical Specifications
+        </h3>
+        <table class="specs-table" id="specs-table" aria-label="Technical specifications for {{ product.name }}">
+          <caption class="sr-only">Technical specifications for {{ product.name }}</caption>
+          <tbody>
+            {% for key, value in product.specs.items() %}
+            <tr>
+              <td>{{ key }}</td>
+              <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+
+        <!-- Diaphragm materials if applicable -->
+        {% if product.diaphragm_materials %}
+        <div style="margin-top: var(--space-lg);">
+          <strong style="font-size: 0.83rem; color: var(--navy); display: block; margin-bottom: var(--space-sm);">Diaphragm / Elastomer Options:</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            {% for mat in product.diaphragm_materials %}
+            <span style="padding: 0.25rem 0.7rem; background: var(--primary-bg); border: 1px solid rgba(18,104,179,0.2); border-radius: var(--radius-full); font-size: 0.78rem; color: var(--primary); font-weight: 500;">{{ mat }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Datasheet download -->
+        {% if product.datasheet %}
+        <div style="margin-top: var(--space-xl);">
+          <a href="{{ url_for('static', filename='datasheets/' + product.datasheet) }}"
+             class="btn btn--secondary btn--icon"
+             download="{{ product.name | replace(' ', '_') }}_Datasheet.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            Download Datasheet (PDF)
+          </a>
+        </div>
+        {% endif %}
+
+        <!-- Selection help callout -->
+        <div class="product-schema-info" style="margin-top: var(--space-2xl);" id="product-application-info">
+          <h3 style="font-size: 0.95rem;">Not sure if this is the right pump?</h3>
+          <p>
+            Our team can review your fluid, flow, pressure, and temperature requirements and advise on
+            the most suitable option from the BSK range.
+            <a href="{{ url_for('contact') }}">Contact our technical team</a> or
+            <a href="{{ url_for('request_quote') }}?product={{ product.name | urlencode }}">request a quote</a>
+            and include your application details.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- .product-detail-layout -->
+  </div>
+</section>
+
+<!-- Related Products -->
+{% set all_products = [] %}
+{% if product.related_ids %}
+<section class="related-products" id="related-products">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: var(--space-xl);">
+      <h2>Related Products</h2>
+      <p class="subtitle">Other pump options you may want to consider.</p>
     </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section footer-brand">
-          <div class="brand"><a href="{{ url_for('home') }}">AX<span>FLO</span></a></div>
-          <p class="footer-description">Leading manufacturer of high-quality water pumps in India. Specializing in submersible, centrifugal, and powder pumps with 15+ years of experience.</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="Twitter" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/company/axflo-pump-solution/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="Instagram" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="YouTube" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-        
-        <div class="footer-section">
-          <h4>Quick Links</h4>
-          <nav class="footer-nav" aria-label="Footer Navigation">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('products_page') }}">Products</a>
-            <a href="{{ url_for('events_page') }}">Events</a>
-            <a href="{{ url_for('about') }}">About Us</a>
-            <a href="{{ url_for('contact') }}">Contact</a>
-          </nav>
-        </div>
-        
-        <div class="footer-section">
-          <h4>Products</h4>
-          <nav class="footer-nav">
-            <a href="{{ url_for('products_page') }}">Submersible Pumps</a>
-            <a href="{{ url_for('products_page') }}">Centrifugal Pumps</a>
-            <a href="{{ url_for('products_page') }}">Powder Pumps</a>
-            <a href="{{ url_for('products_page') }}">Chemical Pumps</a>
-            <a href="{{ url_for('request_quote') }}">Custom Solutions</a>
-          </nav>
-        </div>
-        
-        <div class="footer-section">
-          <h4>Contact Info</h4>
-          <div class="contact-info">
-            <p><strong>Phone:</strong>+91 81085 44045</p>
-            <p><strong>Email:</strong> <a href="mailto:info@axflo.in">info@axflo.in</a> | <a href="mailto:sales@axflo.in">sales@axflo.in</a></p>
-            <p><strong>Address:</strong> Shop No. 2, near Motiram Dama Patil Chawl No. 3, Kalyan Shil Road, Sonarpada, Dombivli (East), Maharashtra 421204, India</p>
-            <p><strong>Hours:</strong> Mon-Sat 9:00 AM - 6:00 PM</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="footer-bottom">
-        <p>© 2026 AXFLO — All rights reserved. | <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a> | <a href="{{ url_for('terms_of_service') }}">Terms of Service</a></p>
-      </div>
+    <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+      {# We pass products from view but only display related ones #}
+      {# Since we don't have a direct related lookup here, we show a CTA to browse all #}
     </div>
-  </footer>
+    <div style="text-align: center;">
+      <a href="{{ url_for('products_page') }}" class="btn btn--primary">Browse All Products</a>
+    </div>
+  </div>
+</section>
+{% endif %}
 
-  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
+<!-- Final CTA -->
+<section class="cta-banner" id="product-detail-cta" style="padding: var(--space-4xl) 0;">
+  <div class="container">
+    <h2>Ready to Discuss This Product?</h2>
+    <p>Share your application requirements and we will prepare a technical quotation for the {{ product.category }} that suits your process.</p>
+    <div class="cta-actions">
+      <a href="{{ url_for('request_quote') }}?product={{ product.name | urlencode }}"
+         class="btn btn--white btn--lg"
+         id="cta-quote-btn">Request a Quote</a>
+      <a href="{{ url_for('products_page') }}"
+         class="btn btn--ghost btn--lg"
+         id="cta-browse-btn">Browse All Products</a>
+    </div>
+  </div>
+</section>
 
-</html>
-
-
+{% endblock %}

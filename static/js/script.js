@@ -1,349 +1,563 @@
 /* ============================================================
-   AXFLO - Main JavaScript File (Final)
+   AXFLO Pump Solution — Main JavaScript v11.0
+   Mobile nav, header scroll, product filters + search,
+   lazy backgrounds, scroll reveal, back-to-top,
+   scroll progress, form validation, theme toggle,
+   quote checkboxes, accessibility
    ============================================================ */
+
+"use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
+  initCookieConsent();
   initMobileMenu();
   initHeaderScroll();
-  initBuyModal();
   initProductFiltering();
   initLazyBackgrounds();
   initRevealOnScroll();
+  initBackToTop();
+  initScrollProgress();
+  initQuoteCheckboxes();
+  initFormValidation();
 });
 
-/**
- * --- 1. Theme (Dark/Light) ---
- * Manages the dark/light mode toggle using a common class.
- * Saves preference in localStorage.
- */
+/* ============================================================
+   1. COOKIE CONSENT
+   ============================================================ */
+function initCookieConsent() {
+  const banner = document.getElementById("cookie-consent");
+  const accept = document.getElementById("cookie-accept");
+  const CONSENT_KEY = "axflo_cookie_consent";
+  if (!banner || !accept) return;
+
+  if (localStorage.getItem(CONSENT_KEY) !== "accepted") {
+    banner.hidden = false;
+  }
+
+  accept.addEventListener("click", () => {
+    localStorage.setItem(CONSENT_KEY, "accepted");
+    banner.hidden = true;
+  });
+}
+
+/* ============================================================
+   2. THEME TOGGLE (dark / light)
+   ============================================================ */
 function initThemeToggle() {
-  const THEME_KEY = "axflow_theme";
-  // Use class selector for all theme buttons
-  const themeToggles = document.querySelectorAll(".theme-toggle-btn");
+  const THEME_KEY = "axflo_theme";
+  const toggleBtns = document.querySelectorAll(".theme-toggle-btn");
+  if (!toggleBtns.length) return;
 
-  if (themeToggles.length === 0) return; // No buttons found
-
-  function setTheme(theme) {
-    document.body.classList.toggle("dark-mode", theme === "dark");
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.body.classList.toggle("dark-mode", dark);
     localStorage.setItem(THEME_KEY, theme);
-    updateButtonIcons(theme === "dark");
+    toggleBtns.forEach(btn => { btn.textContent = dark ? "☀️" : "🌙"; });
   }
 
-  function updateButtonIcons(isDark) {
-    themeToggles.forEach(btn => {
-      btn.textContent = isDark ? "☀️" : "🌙";
-    });
-  }
-
-  themeToggles.forEach(btn => {
+  toggleBtns.forEach(btn => {
     btn.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-      updateButtonIcons(isDark);
+      const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
+      applyTheme(next);
     });
   });
 
-  // Set initial theme on page load
-  const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-  setTheme(savedTheme);
+  // Respect saved preference, fallback to OS preference
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved) {
+    applyTheme(saved);
+  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    applyTheme("dark");
+  } else {
+    applyTheme("light");
+  }
 }
 
-/**
- * --- 2. Mobile (Hamburger) Menu ---
- * Toggles the visibility of the mobile navigation menu
- * and animates the hamburger icon.
- */
+/* ============================================================
+   2. MOBILE MENU
+   ============================================================ */
 function initMobileMenu() {
-  const nav = document.querySelector(".nav");
-  const navToggle = document.querySelector(".nav-toggle");
+  const nav       = document.getElementById("main-nav");
+  const toggle    = document.getElementById("nav-toggle");
+  const header    = document.getElementById("site-header");
+  if (!nav || !toggle) return;
 
-  if (!nav || !navToggle) return;
+  function openMenu() {
+    nav.classList.add("nav-visible");
+    toggle.classList.add("active");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("noscroll");
+    // Move focus into nav for keyboard users
+    const firstLink = nav.querySelector("a, button");
+    if (firstLink) firstLink.focus();
+  }
 
-  navToggle.addEventListener("click", () => {
-    const isVisible = nav.classList.toggle("nav-visible");
-    
-    // Toggle the 'active' class on the hamburger button
-    navToggle.classList.toggle("active"); 
-    
-    // Update ARIA attribute for accessibility
-    navToggle.setAttribute("aria-expanded", isVisible); 
-    
-    // ADD THIS LINE: Toggles scroll-lock on the body
-    document.body.classList.toggle("noscroll", isVisible);
+  function closeMenu() {
+    nav.classList.remove("nav-visible");
+    toggle.classList.remove("active");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("noscroll");
+  }
+
+  toggle.addEventListener("click", () => {
+    if (nav.classList.contains("nav-visible")) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  // Close when a nav link is clicked
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("nav-visible")) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+
+  // Close when clicking outside the nav on mobile
+  document.addEventListener("click", e => {
+    if (
+      nav.classList.contains("nav-visible") &&
+      !nav.contains(e.target) &&
+      !toggle.contains(e.target)
+    ) {
+      closeMenu();
+    }
   });
 }
 
-/**
- * --- 3. Header Scroll Effect ---
- * Changes header from transparent to solid on scroll (homepage).
- */
+/* ============================================================
+   3. HEADER SCROLL BEHAVIOUR
+   ============================================================ */
 function initHeaderScroll() {
   const header = document.querySelector(".site-header-transparent");
   if (!header) return;
 
-  let isScrolled = false;
-  const scrollThreshold = 50; // Pixels to scroll before changing header
+  let ticking = false;
 
-  const handleScroll = () => {
-    if (window.scrollY > scrollThreshold && !isScrolled) {
-      header.classList.add("header-scrolled");
-      isScrolled = true;
-    } else if (window.scrollY <= scrollThreshold && isScrolled) {
-      header.classList.remove("header-scrolled");
-      isScrolled = false;
+  function update() {
+    const scrolled = window.scrollY > 48;
+    header.classList.toggle("header-scrolled", scrolled);
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
     }
-  };
+  }, { passive: true });
 
-  // Run on initial load in case page is already scrolled
-  handleScroll();
-
-  // Attach listener
-  window.addEventListener("scroll", handleScroll, { passive: true }); // Use passive for performance
+  update(); // run once on load
 }
 
-
-/**
- * --- 4. "Buy Now" Modal ---
- * Handles opening the modal and submitting the order form via API.
- * Note: Modal is primarily on index.html, if used.
- */
-function initBuyModal() {
-  const modal = document.getElementById("buy-modal");
-  if (!modal) return; // No modal on this page
-
-  // Select elements within the modal once
-  const buyBtns = document.querySelectorAll(".buy-btn"); // Buttons that trigger the modal
-  const modalClose = modal.querySelector(".modal-close");
-  const modalCancel = modal.querySelector("#modal-cancel");
-  const modalImg = modal.querySelector("#modal-img");
-  const modalTitle = modal.querySelector("#modal-title");
-  const modalDesc = modal.querySelector("#modal-desc");
-  const modalPrice = modal.querySelector("#modal-price");
-  const buyForm = modal.querySelector("#buy-form");
-  const firstInput = buyForm?.querySelector("input[name='buyer']"); // Optional chaining
-
-  function openModalFromCard(card) {
-    const name = card.getAttribute("data-name") || "Product";
-    const price = card.getAttribute("data-price") || "";
-    const desc = card.getAttribute("data-desc") || "";
-    const img = card.getAttribute("data-img") || "";
-
-    // Safely update elements only if they exist
-    if (modalImg) { modalImg.src = img; modalImg.alt = name; }
-    if (modalTitle) modalTitle.textContent = name;
-    if (modalDesc) modalDesc.textContent = desc;
-    if (modalPrice) modalPrice.innerHTML = price; // Use innerHTML for HTML entities like &#8377;
-
-    modal.classList.add("show");
-    modal.setAttribute("aria-hidden", "false");
-
-    // Focus first input for accessibility
-    firstInput?.focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove("show");
-    modal.setAttribute("aria-hidden", "true");
-  }
-
-  // Attach listeners to all "Buy Now" buttons
-  buyBtns.forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      const card = ev.currentTarget.closest(".product-card");
-      if (card) openModalFromCard(card);
-    });
-  });
-
-  // Form submission logic
-  if (buyForm) {
-    buyForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const buyer = buyForm.buyer?.value;
-      const contact = buyForm.contact?.value;
-      const productName = modalTitle?.textContent || "Unknown Product";
-
-      const orderData = { productName, buyer, contact };
-
-      // Send data to the Flask API using fetch
-      fetch('/api/order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(orderData),
-      })
-      .then(response => {
-        if (!response.ok) {
-          // Throw an error if response status is not 2xx
-          throw new Error(`Network response was not ok: ${response.statusText}`);
-        }
-        return response.json();
-      })
-      .then(data => {
-        if (data.success) {
-          alert(`Thank you, ${buyer}! Your order inquiry for ${productName} has been received.`);
-        } else {
-          // Use server message if available, otherwise generic
-          alert(data.message || 'Something went wrong. Please try again.');
-        }
-        closeModal();
-        buyForm.reset();
-      })
-      .catch(error => {
-        console.error('Fetch Error:', error);
-        // Provide a more user-friendly error message
-        alert('Failed to submit order. Please check your internet connection or try again later.');
-      });
-    });
-  }
-
-  // Close modal listeners
-  modalClose?.addEventListener("click", closeModal);
-  modalCancel?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); }); // Backdrop click
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
-}
-
-/**
- * --- 5. Product Filtering ---
- * Filters products on the /products page based on category.
- * Includes a "no results" message.
- */
+/* ============================================================
+   4. PRODUCT FILTERING + LIVE SEARCH
+   ============================================================ */
 function initProductFiltering() {
   const filterContainer = document.querySelector(".filter-container");
-  const productGrid = document.getElementById("product-grid");
-  const noResultsMessage = document.getElementById("no-results-message");
+  const productGrid     = document.getElementById("product-grid");
+  const noResults       = document.getElementById("no-results-message");
+  const countEl         = document.getElementById("product-count");
+  const searchInput     = document.getElementById("product-search");
 
-  // If essential elements don't exist, exit
   if (!filterContainer || !productGrid) return;
 
-  const filterButtons = filterContainer.querySelectorAll(".filter-btn");
-  const productCards = productGrid.querySelectorAll(".product-card");
+  const filterBtns  = filterContainer.querySelectorAll(".filter-btn");
+  const cards       = Array.from(productGrid.querySelectorAll(".product-card"));
+  if (!cards.length) return;
 
-  if (filterButtons.length === 0 || productCards.length === 0) return; // Nothing to filter
+  let activeFilter = "all";
+  let searchTerm   = "";
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const filterValue = button.getAttribute("data-filter");
+  // Activate filter from URL param on load
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlCategory = urlParams.get("category");
+  if (urlCategory) {
+    activeFilter = urlCategory.toLowerCase();
+    filterBtns.forEach(btn => {
+      const match = btn.getAttribute("data-filter") === activeFilter;
+      btn.classList.toggle("active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+  }
 
-      // Update active button style
-      filterButtons.forEach(btn => btn.classList.remove("active"));
-      button.classList.add("active");
+  function applyFilters() {
+    let visible = 0;
 
-      let visibleCount = 0;
-      // Show/Hide products based on category
-      productCards.forEach(card => {
-        const cardCategory = card.getAttribute("data-category");
-        const shouldShow = (filterValue === "all" || cardCategory === filterValue);
+    cards.forEach((card, i) => {
+      const cat  = (card.getAttribute("data-category") || "").toLowerCase();
+      const name = (card.getAttribute("data-name") || "").toLowerCase();
+      const desc = (card.getAttribute("data-desc") || "").toLowerCase();
 
-        // Toggle visibility
-        card.style.display = shouldShow ? "flex" : "none";
+      const categoryMatch = activeFilter === "all" || cat === activeFilter;
+      const searchMatch   = !searchTerm ||
+        name.includes(searchTerm) ||
+        desc.includes(searchTerm) ||
+        cat.includes(searchTerm);
 
-        if (shouldShow) visibleCount++;
-      });
-
-      // Show or hide the "no results" message
-      if (noResultsMessage) {
-        noResultsMessage.style.display = (visibleCount === 0) ? 'block' : 'none';
+      const show = categoryMatch && searchMatch;
+      card.style.display = show ? "" : "none";
+      if (show) {
+        visible++;
+        // Stagger animation for visible cards
+        card.style.animationDelay = (visible * 0.04) + "s";
       }
     });
+
+    if (noResults) {
+      noResults.style.display = visible === 0 ? "block" : "none";
+    }
+
+    if (countEl) {
+      const total = cards.length;
+      countEl.textContent = visible === total
+        ? `Showing all ${total} products`
+        : `Showing ${visible} of ${total} products`;
+    }
+  }
+
+  // Filter button clicks
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.getAttribute("data-filter");
+      filterBtns.forEach(b => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      applyFilters();
+    });
   });
+
+  // Search input
+  if (searchInput) {
+    let debounceTimer;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        searchTerm = searchInput.value.trim().toLowerCase();
+        applyFilters();
+      }, 200);
+    });
+
+    // Clear search on Escape
+    searchInput.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        searchInput.value = "";
+        searchTerm = "";
+        applyFilters();
+      }
+    });
+  }
+
+  // Run on load (handles URL param)
+  applyFilters();
 }
 
-/**
- * --- 6. Lazy Background Images ---
- * Delays loading of heavy CSS background images until cards enter viewport.
- */
+/* ============================================================
+   5. LAZY BACKGROUND IMAGES
+   ============================================================ */
 function initLazyBackgrounds() {
-  const lazyBackgrounds = document.querySelectorAll("[data-bg]");
-  if (lazyBackgrounds.length === 0) return;
+  const elements = document.querySelectorAll("[data-bg]");
+  if (!elements.length) return;
+
+  // Detect WebP support
   const supportsWebP = (() => {
-    const canvas = document.createElement("canvas");
-    if (!canvas.getContext) return false;
-    return canvas.toDataURL("image/webp").indexOf("data:image/webp") === 0;
+    try {
+      const canvas = document.createElement("canvas");
+      if (!canvas.getContext) return false;
+      return canvas.toDataURL("image/webp").startsWith("data:image/webp");
+    } catch (_) {
+      return false;
+    }
   })();
 
-  const resolveBackgroundUrl = el => {
-    const primary = el.getAttribute("data-bg");
+  function resolveUrl(el) {
+    const webp     = el.getAttribute("data-bg");
     const fallback = el.getAttribute("data-bg-fallback");
-    return supportsWebP ? (primary || fallback) : (fallback || primary);
-  };
+    return supportsWebP ? (webp || fallback) : (fallback || webp);
+  }
 
-  const applyBackground = el => {
-    const bgUrl = resolveBackgroundUrl(el);
-    if (bgUrl) {
-      el.style.backgroundImage = `url('${bgUrl}')`;
+  function loadBg(el) {
+    const url = resolveUrl(el);
+    if (url) {
+      el.style.backgroundImage = `url('${url}')`;
       el.removeAttribute("data-bg");
       el.removeAttribute("data-bg-fallback");
       el.removeAttribute("data-bg-eager");
     }
-  };
-
-  lazyBackgrounds.forEach(el => {
-    if (el.getAttribute("data-bg-eager") === "true") {
-      applyBackground(el);
-    }
-  });
-
-  if (!("IntersectionObserver" in window)) {
-    lazyBackgrounds.forEach(el => {
-      if (el.hasAttribute("data-bg")) applyBackground(el);
-    });
-    return;
   }
 
-  const bgObserver = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      applyBackground(el);
-      obs.unobserve(el);
-    });
-  }, { threshold: 0.05, rootMargin: "200px 0px" });
-
-  lazyBackgrounds.forEach(el => {
-    if (el.hasAttribute("data-bg")) bgObserver.observe(el);
+  // Load eager elements immediately
+  elements.forEach(el => {
+    if (el.getAttribute("data-bg-eager") === "true") loadBg(el);
   });
+
+  // Lazy-load the rest via IntersectionObserver
+  if ("IntersectionObserver" in window) {
+    const bgObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          loadBg(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "300px 0px", threshold: 0 });
+
+    document.querySelectorAll("[data-bg]").forEach(el => bgObserver.observe(el));
+  } else {
+    // Fallback: load all immediately
+    document.querySelectorAll("[data-bg]").forEach(el => loadBg(el));
+  }
 }
 
-
-/**
- * --- 7. Reveal on Scroll Animation ---
- * Uses IntersectionObserver for fade-in effect.
- */
+/* ============================================================
+   6. SCROLL REVEAL
+   ============================================================ */
 function initRevealOnScroll() {
-  const elementsToAnimate = document.querySelectorAll(
-    ".hero-copy, .hero-media, .product-card, .key-feature-card, " +
-    ".testimonial-card, .cta-banner, .about-section, .contact-section, " +
-    ".event-card, .product-detail-layout, .page-head, .section-head, .hero-gallery, .client-logos"
-  );
+  // Respect reduced-motion preference
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Check if IntersectionObserver is supported
-  if (!("IntersectionObserver" in window)) {
-    elementsToAnimate.forEach(el => { if (el) el.style.opacity = 1; });
-    console.warn("IntersectionObserver not supported, reveal animations disabled.");
-    return;
-  }
+  const selectors = [
+    ".hero-copy", ".hero-products",
+    ".product-card", ".feature-card", ".key-feature-card",
+    ".bsk-card", ".industry-card", ".resource-card",
+    ".testimonial-card",
+    ".section-head", ".selection-step", ".category-chip",
+    ".contact-item", ".footer-section",
+    ".event-card",
+  ];
+
+  const elements = document.querySelectorAll(selectors.join(", "));
+  if (!elements.length || !("IntersectionObserver" in window)) return;
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.style.opacity = 1;
-        entry.target.style.transform = "translateY(0)";
-        obs.unobserve(entry.target); // Unobserve after animating
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
       }
     });
-  }, {
-       threshold: 0.1, // Start when 10% visible
-       rootMargin: "0px 0px -50px 0px" // Start a bit early
-      });
+  }, { threshold: 0.07, rootMargin: "0px 0px -40px 0px" });
 
-  elementsToAnimate.forEach(el => {
-    if (el) {
-      el.style.opacity = 0;
-      el.style.transform = "translateY(20px)";
-      el.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
-      el.style.willChange = "opacity, transform"; // Performance hint
-      observer.observe(el);
+  elements.forEach(el => {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+}
+
+/* ============================================================
+   7. BACK TO TOP
+   ============================================================ */
+function initBackToTop() {
+  const btn = document.getElementById("back-to-top");
+  if (!btn) return;
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        btn.classList.toggle("visible", window.scrollY > 500);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Move focus to top of page for keyboard users
+    const skipLink = document.getElementById("main-content") || document.body;
+    skipLink.focus({ preventScroll: true });
+  });
+}
+
+/* ============================================================
+   8. SCROLL PROGRESS BAR
+   ============================================================ */
+function initScrollProgress() {
+  const indicator = document.createElement("div");
+  indicator.className = "scroll-indicator";
+  indicator.innerHTML = '<div class="scroll-progress" role="progressbar" aria-hidden="true"></div>';
+  document.body.prepend(indicator);
+
+  const bar = indicator.querySelector(".scroll-progress");
+  let ticking = false;
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min((window.scrollY / maxScroll) * 100, 100) : 0;
+        bar.style.width = pct + "%";
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+/* ============================================================
+   9. QUOTE FORM CHECKBOX VISUAL STATE
+   ============================================================ */
+function initQuoteCheckboxes() {
+  document.querySelectorAll(".product-check-item").forEach(item => {
+    const cb = item.querySelector('input[type="checkbox"]');
+    if (!cb) return;
+
+    // Sync initial state (e.g. from URL param)
+    item.classList.toggle("checked", cb.checked);
+
+    item.addEventListener("click", e => {
+      if (e.target === cb) return; // native input handles its own click
+      cb.checked = !cb.checked;
+      item.classList.toggle("checked", cb.checked);
+    });
+
+    cb.addEventListener("change", () => {
+      item.classList.toggle("checked", cb.checked);
+    });
+  });
+}
+
+/* ============================================================
+   10. FORM VALIDATION (contact + quote forms)
+   ============================================================ */
+function initFormValidation() {
+  // ---- Contact form ----
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    setupFormValidation(contactForm, {
+      name:    { required: true, label: "Name" },
+      email:   { required: true, type: "email", label: "Email" },
+      phone:   { required: false, type: "tel", label: "Phone" },
+      message: { required: true, label: "Message" },
+    });
+  }
+
+  // ---- Quote form ----
+  const quoteForm = document.getElementById("quote-form");
+  if (quoteForm) {
+    setupFormValidation(quoteForm, {
+      name:    { required: true, label: "Name" },
+      email:   { required: true, type: "email", label: "Email" },
+      phone:   { required: false, type: "tel", label: "Phone" },
+      details: { required: true, label: "Enquiry details" },
+    });
+
+    // Additional: at least one product OR details filled
+    quoteForm.addEventListener("submit", e => {
+      const checked = quoteForm.querySelectorAll('input[name="products"]:checked');
+      const details = quoteForm.querySelector("#details");
+      if (checked.length === 0 && details && !details.value.trim()) {
+        e.preventDefault();
+        showFormError(
+          details.closest(".form-group") || details,
+          "Please select at least one product or describe your requirements."
+        );
+        details.focus();
+        return false;
+      }
+      // Privacy consent
+      const consent = quoteForm.querySelector("#privacy-consent");
+      if (consent && !consent.checked) {
+        e.preventDefault();
+        consent.focus();
+        return false;
+      }
+    });
+  }
+}
+
+function setupFormValidation(form, rules) {
+  const inputs = form.querySelectorAll("input, textarea, select");
+
+  // Real-time blur validation
+  inputs.forEach(input => {
+    input.addEventListener("blur", () => validateInput(input, rules));
+    input.addEventListener("input", () => {
+      if (input.closest(".form-group")?.classList.contains("error")) {
+        validateInput(input, rules);
+      }
+    });
+  });
+
+  // Full validation on submit
+  form.addEventListener("submit", e => {
+    let firstError = null;
+    inputs.forEach(input => {
+      const valid = validateInput(input, rules);
+      if (!valid && !firstError) firstError = input;
+    });
+    if (firstError) {
+      e.preventDefault();
+      firstError.focus();
+    } else {
+      // Loading state
+      const submitBtn = form.querySelector('[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
     }
   });
+}
+
+function validateInput(input, rules) {
+  const name = input.name;
+  const rule = rules[name];
+  if (!rule) return true;
+
+  const fg  = input.closest(".form-group");
+  const val = input.value.trim();
+
+  clearFieldError(fg);
+
+  if (rule.required && !val) {
+    showFormError(fg, `${rule.label} is required.`);
+    return false;
+  }
+
+  if (rule.type === "email" && val) {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(val)) {
+      showFormError(fg, "Please enter a valid email address.");
+      return false;
+    }
+  }
+
+  if (rule.type === "tel" && val) {
+    const telRe = /^[\+]?[\d\s\-\(\)]{7,}$/;
+    if (!telRe.test(val)) {
+      showFormError(fg, "Please enter a valid phone number.");
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function showFormError(fg, message) {
+  if (!fg) return;
+  fg.classList.add("error");
+  // Remove existing error msg if any
+  fg.querySelectorAll(".error-message").forEach(el => el.remove());
+  const err = document.createElement("p");
+  err.className = "error-message";
+  err.setAttribute("role", "alert");
+  err.textContent = message;
+  fg.appendChild(err);
+}
+
+function clearFieldError(fg) {
+  if (!fg) return;
+  fg.classList.remove("error");
+  fg.querySelectorAll(".error-message").forEach(el => el.remove());
 }

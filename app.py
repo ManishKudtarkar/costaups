@@ -40,10 +40,10 @@ def favicon():
 def robots():
     content = """User-agent: *
 Allow: /
-Allow: /static/
-Allow: /static/css/
-Allow: /static/js/
-Allow: /static/images/
+
+# Disallow admin/API endpoints from indexing
+Disallow: /api/
+Disallow: /health
 
 Sitemap: https://www.axflo.in/sitemap.xml
 """
@@ -52,25 +52,36 @@ Sitemap: https://www.axflo.in/sitemap.xml
 
 @app.route("/sitemap.xml")
 def sitemap():
+    today = datetime.utcnow().strftime("%Y-%m-%d")
     pages = []
 
-    # Static pages with priorities
-    pages.append({"url": "https://www.axflo.in/", "priority": "1.0", "changefreq": "weekly"})
-    pages.append({"url": "https://www.axflo.in/products", "priority": "0.9", "changefreq": "weekly"})
-    pages.append({"url": "https://www.axflo.in/about", "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/privacy-policy", "priority": "0.5", "changefreq": "yearly"})
-    pages.append({"url": "https://www.axflo.in/terms-of-service", "priority": "0.5", "changefreq": "yearly"})
-    pages.append({"url": "https://www.axflo.in/contact", "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/events", "priority": "0.7", "changefreq": "weekly"})
-    pages.append({"url": "https://www.axflo.in/request-quote", "priority": "0.8", "changefreq": "monthly"})
+    # Core pages
+    pages.append({"url": "https://www.axflo.in/",                    "priority": "1.0", "changefreq": "weekly"})
+    pages.append({"url": "https://www.axflo.in/products",             "priority": "0.9", "changefreq": "weekly"})
+    pages.append({"url": "https://www.axflo.in/catalogue",            "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/product-compare",      "priority": "0.6", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/pump-finder",          "priority": "0.7", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/about",                "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/contact",              "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/request-quote",        "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/events",               "priority": "0.7", "changefreq": "weekly"})
+    pages.append({"url": "https://www.axflo.in/industries",           "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/resources",            "priority": "0.7", "changefreq": "monthly"})
+    pages.append({"url": "https://www.axflo.in/privacy-policy",       "priority": "0.3", "changefreq": "yearly"})
+    pages.append({"url": "https://www.axflo.in/terms-of-service",     "priority": "0.3", "changefreq": "yearly"})
+
+    # Industry detail pages
+    industry_slugs = ["chemical-processing", "pharmaceuticals", "food-and-beverage", "paint-and-coatings", "mining"]
+    for slug in industry_slugs:
+        pages.append({"url": f"https://www.axflo.in/industries/{slug}", "priority": "0.7", "changefreq": "monthly"})
 
     # Dynamic product pages
     products = load_products()
     for product in products:
         if product.get("id"):
             pages.append({
-                "url": f"https://www.axflo.in/product/{product['id']}", 
-                "priority": "0.7", 
+                "url": f"https://www.axflo.in/product/{product['id']}",
+                "priority": "0.8",
                 "changefreq": "monthly"
             })
 
@@ -79,27 +90,23 @@ def sitemap():
     for event in events:
         if event.get("id"):
             pages.append({
-                "url": f"https://www.axflo.in/event/{event['id']}", 
-                "priority": "0.6", 
+                "url": f"https://www.axflo.in/event/{event['id']}",
+                "priority": "0.6",
                 "changefreq": "weekly"
             })
 
     xml = ['<?xml version="1.0" encoding="UTF-8"?>']
     xml.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-
     for page in pages:
-        xml.append(f"""
-  <url>
+        xml.append(f"""  <url>
     <loc>{page['url']}</loc>
-    <lastmod>2025-02-09</lastmod>
+    <lastmod>{today}</lastmod>
     <changefreq>{page['changefreq']}</changefreq>
     <priority>{page['priority']}</priority>
-  </url>
-""")
-
+  </url>""")
     xml.append('</urlset>')
 
-    return Response("".join(xml), mimetype="application/xml")
+    return Response("\n".join(xml), mimetype="application/xml")
 
 
 # Disable template caching for development
@@ -189,6 +196,23 @@ def load_products():
         print(f"ERROR: data/products.json contains invalid JSON: {e}")
         return []
 
+def load_catalogue():
+    """Loads the verified catalogue index and source-page references."""
+    catalogue_path = os.path.join(BASE_DIR, "data", "catalogue.json")
+    try:
+        with open(catalogue_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError) as e:
+        print(f"ERROR: catalogue index unavailable: {e}")
+        return {
+            "title": "Axflo AODD Product Catalogue",
+            "page_count": 23,
+            "sections": [],
+            "families": [],
+            "accessories": [],
+            "wear_part_materials": []
+        }
+
 def load_events():
     """Loads event data from the JSON file with caching."""
     global _events_cache
@@ -268,6 +292,48 @@ def products_page():
     products = load_products()
     return render_template("products.html", products=products)
 
+@app.route("/catalogue")
+def catalogue_page():
+    return render_template("catalogue.html", catalogue=load_catalogue(), products=load_products())
+
+@app.route("/product-compare")
+def product_compare():
+    products = load_products()
+    selected_ids = []
+    for value in request.args.getlist("product"):
+        try:
+            selected_ids.append(int(value))
+        except ValueError:
+            continue
+    selected = [product for product in products if product.get("id") in selected_ids]
+    return render_template("product_compare.html", products=products, selected=selected)
+
+@app.route("/pump-finder")
+def pump_finder():
+    products = load_products()
+    category = request.args.get("category", "").strip().lower()
+    application = request.args.get("application", "").strip().lower()
+    recommendations = products
+    if category:
+        recommendations = [
+            product for product in recommendations
+            if product.get("category_filter", "").lower() == category
+        ]
+    if application:
+        recommendations = [
+            product for product in recommendations
+            if application in " ".join([
+                product.get("name", ""),
+                product.get("description", ""),
+                *product.get("applications", [])
+            ]).lower()
+        ]
+    return render_template(
+        "pump_finder.html",
+        products=products,
+        recommendations=recommendations if category or application else []
+    )
+
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
     product = get_product_by_id(product_id)
@@ -300,6 +366,64 @@ def privacy_policy():
 @app.route("/terms-of-service")
 def terms_of_service():
     return render_template("terms.html")
+
+@app.route("/industries")
+def industries_page():
+    return render_template("industries.html")
+
+INDUSTRY_DATA = {
+    "chemical-processing": {
+        "name": "Chemical Processing",
+        "headline": "Pumps for Chemical Processing Applications",
+        "description": "Corrosive-fluid handling requires pumps constructed from compatible wetted materials. AODD and centrifugal pump options are available in PVDF, polypropylene, and stainless steel for a wide range of chemical transfer applications.",
+        "img": "images/BSK-pump-01.jpg",
+        "applications": ["Acid transfer", "Solvent handling", "Chemical dosing", "Filter press feed", "Drum decanting"],
+        "suitable_products": ["AODD Pumps", "Centrifugal Pumps (PP/PVDF-lined)", "High-Pressure Pumps", "Drum & Container Systems"],
+    },
+    "pharmaceuticals": {
+        "name": "Pharmaceutical Manufacturing",
+        "headline": "Hygienic Pumps for Pharmaceutical Applications",
+        "description": "FDA and 3-A compliant sanitary AODD pumps with polished stainless steel wetted parts and Tri-Clamp connections support CIP/SIP requirements in pharmaceutical manufacturing environments.",
+        "img": "images/sanitary-pump.jpg",
+        "applications": ["API transfer", "Slurry handling", "WFI distribution", "Ingredient dosing", "Viscous fluid transfer"],
+        "suitable_products": ["Sanitary Pumps (FDA/3-A)", "AODD Pumps (SS)", "Dosing & Drum Pumps"],
+    },
+    "food-and-beverage": {
+        "name": "Food & Beverage",
+        "headline": "Sanitary Pumps for Food & Beverage Processing",
+        "description": "Sanitary diaphragm pumps with FDA-compliant wetted materials and self-draining design support hygienic fluid transfer in food and beverage production.",
+        "img": "images/sanitary-pump.jpg",
+        "applications": ["Beverage transfer", "Sauce and paste handling", "Flavour dosing", "Syrup transfer", "CIP cleaning circuits"],
+        "suitable_products": ["Sanitary Pumps (FDA/3-A)", "AODD Pumps (SS)"],
+    },
+    "paint-and-coatings": {
+        "name": "Paints & Coatings",
+        "headline": "Pumps for Paint, Coatings & Adhesive Transfer",
+        "description": "Air-operated diaphragm pumps handle high-viscosity paints, coatings, and adhesives reliably without shear damage. Available in metallic and non-metallic construction.",
+        "img": "images/BSK-pump-01.jpg",
+        "applications": ["Paint transfer", "Adhesive dispensing", "Ink circulation", "Resin handling", "Coating supply"],
+        "suitable_products": ["AODD Pumps (Metallic)", "AODD Pumps (Non-Metallic)", "Drum & Container Systems"],
+    },
+    "mining": {
+        "name": "Mining & Dewatering",
+        "headline": "Heavy-Duty Pumps for Mining Applications",
+        "description": "Mining-grade AODD pumps with flap-valve design handle abrasive slurries, solids-laden fluids, and dewatering applications in the toughest environments.",
+        "img": "images/mining-pump.jpg",
+        "applications": ["Mine dewatering", "Tailings transfer", "Slurry handling", "Concentrate pumping", "Acid mine drainage"],
+        "suitable_products": ["Mining Pumps (AODD)", "High-Pressure Pumps"],
+    },
+}
+
+@app.route("/industries/<slug>")
+def industry_detail(slug):
+    industry = INDUSTRY_DATA.get(slug)
+    if not industry:
+        abort(404)
+    return render_template("industry_detail.html", industry=industry, slug=slug)
+
+@app.route("/resources")
+def resources_page():
+    return render_template("resources.html")
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
@@ -343,12 +467,20 @@ def request_quote():
     products = load_products() # Load products for the dropdown
 
     if request.method == "POST":
-        name = request.form.get("name", "N/A")
-        email = request.form.get("email", "N/A")
+        name = request.form.get("name", "N/A").strip()
+        email = request.form.get("email", "N/A").strip()
         phone = request.form.get("phone", "").strip()
-        company = request.form.get("company", "N/A")
+        company = request.form.get("company", "N/A").strip()
         selected_products = request.form.getlist("products")
-        details = request.form.get("details", "N/A")
+        details = request.form.get("details", "N/A").strip()
+        # New application-detail fields
+        industry = request.form.get("industry", "").strip()
+        fluid = request.form.get("fluid", "").strip()
+        flow_rate = request.form.get("flow_rate", "").strip()
+        pressure = request.form.get("pressure", "").strip()
+        temperature = request.form.get("temperature", "").strip()
+        quantity = request.form.get("quantity", "").strip()
+
         product_str = ", ".join(selected_products) if selected_products else "None Selected"
         contact_info = email if not phone else f"{email} | {phone}"
 
@@ -366,6 +498,12 @@ def request_quote():
                     "selected_products": selected_products,
                     "details": details,
                     "selected_products_text": product_str,
+                    "industry": industry,
+                    "fluid": fluid,
+                    "flow_rate": flow_rate,
+                    "pressure": pressure,
+                    "temperature": temperature,
+                    "quantity": quantity,
                 })
                 print("Quote request saved to MongoDB.")
             else:
@@ -375,13 +513,24 @@ def request_quote():
         # ---
 
         # --- SEND DETAILED TELEGRAM NOTIFICATION ---
+        app_details = []
+        if industry: app_details.append(f"Industry: {industry}")
+        if fluid: app_details.append(f"Fluid: {fluid}")
+        if flow_rate: app_details.append(f"Flow Rate: {flow_rate}")
+        if pressure: app_details.append(f"Pressure: {pressure}")
+        if temperature: app_details.append(f"Temperature: {temperature}")
+        if quantity: app_details.append(f"Quantity: {quantity}")
+        app_summary = "\n".join(app_details) if app_details else "Not provided"
         product_list_md = "\n - ".join(selected_products) if selected_products else "None Selected"
-        telegram_text = (f"📝 *New Quote Request on AxFlo:*\n\n"
-                         f"*Name:* {name}\n"
-                         f"*Contact:* {contact_info}\n"
-                         f"*Company:* {company}\n\n"
-                         f"*Products Interested In:*\n - {product_list_md}\n\n"
-                         f"*Project Details:*\n{details}")
+        telegram_text = (
+            f"📝 *New Quote Request — AXFLO*\n\n"
+            f"*Name:* {name}\n"
+            f"*Contact:* {contact_info}\n"
+            f"*Company:* {company}\n\n"
+            f"*Products:*\n - {product_list_md}\n\n"
+            f"*Application Details:*\n{app_summary}\n\n"
+            f"*Requirements:*\n{details}"
+        )
         send_telegram_message(telegram_text)
         # ---
 
@@ -511,8 +660,6 @@ if __name__ == "__main__":
             file_observer.stop()
             file_observer.join()
             print("File watcher stopped")
-
-
 
 
 

@@ -1,370 +1,538 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+{% extends "base.html" %}
 
-  <title>AXFLO PUMP SOLUTION - BSK FLUID TECHNOLOGY AODD PUMPS INDIA.</title>
-  <meta name="description" content="AXFLO is the leading BSK pumps distributor in India. We supply BSK pneumatic diaphragm pumps, centrifugal pumps, and powder pumps with nationwide delivery. Authorized BSK pump dealer for industrial applications." />
-  <meta name="keywords" content="BSK pumps India,BSK INDIA, BSK india,BSK pump distributor India, BSK pneumatic diaphragm pump, BSK centrifugal pump, AXFLO BSK pumps, BSK pump dealer India, BSK industrial pumps India, BSK pump supplier" />
-  <meta name="author" content="AXFLO" />
+{% set active_page = "home" %}
 
-  <meta property="og:title" content="AXFLO PUMP SOLUTION - BSK Pumps Distributor India" />
-  <meta property="og:description" content="Leading BSK pumps distributor in India. AXFLO supplies premium BSK pneumatic diaphragm pumps and centrifugal pumps for industrial applications." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://axflo.in/" /> 
-  <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg') }}" />
-  <link rel="preload" as="image" href="{{ url_for('static', filename='images/hero-bg.webp') }}" fetchpriority="high" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='9.0') }}" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{% block title %}AXFLO Pump Solution — BSK Fluid Technology AODD Pumps India{% endblock %}
+{% block meta_description %}AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology in India. We supply pneumatic diaphragm pumps, centrifugal pumps, powder pumps, and fluid-handling equipment for chemical, pharmaceutical, mining, and industrial applications.{% endblock %}
+{% block canonical %}https://www.axflo.in/{% endblock %}
+{% block header_class %}site-header-transparent{% endblock %}
 
-  <!-- Favicon - Updated -->
-<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
-<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+{% block preload %}
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/hero-bg.webp') }}" fetchpriority="high" />
+{% endblock %}
+
+{% block structured_data %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "AXFLO Pump Solution - BSK Pumps India",
+  "name": "AXFLO Pump Solution",
   "url": "https://www.axflo.in/",
-  "logo": "https://www.axflo.in/favicon.ico",
-  "description": "Leading BSK pumps distributor in India offering pneumatic diaphragm pumps, centrifugal pumps, and powder pumps",
+  "logo": "https://www.axflo.in/static/favicon.ico",
+  "description": "Authorized channel partner of BSK Fluid Technology in India. Supplying pneumatic diaphragm pumps, centrifugal pumps, and powder pumps for industrial applications.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Shop No. 2, near Motiram Dama Patil Chawl No. 3, Kalyan Shil Road, Sonarpada",
-    "addressLocality": "Dombivli (East)",
+    "addressLocality": "Dombivli East",
     "addressRegion": "Maharashtra",
     "postalCode": "421204",
     "addressCountry": "IN"
   },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+91-XXXXXXXXXX",
-    "contactType": "sales",
-    "availableLanguage": ["English", "Hindi"]
-  },
-  "sameAs": [
-    "https://www.axflo.in/"
-  ],
-  "makesOffer": [
+  "contactPoint": [
     {
-      "@type": "Offer",
-      "name": "BSK Pneumatic Diaphragm Pumps Distribution",
-      "description": "High-quality BSK pneumatic diaphragm pumps for industrial applications",
-      "url": "https://www.axflo.in/product/1",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "INR",
-      "category": "Industrial Pumps",
-      "seller": {
-        "@type": "Organization",
-        "name": "AXFLO Pump Solution"
-      }
-    },
-    {
-      "@type": "Offer",
-      "name": "BSK Centrifugal Pumps Distribution", 
-      "description": "Reliable BSK centrifugal pumps for various industrial needs",
-      "url": "https://www.axflo.in/products",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "INR",
-      "category": "Industrial Pumps",
-      "seller": {
-        "@type": "Organization",
-        "name": "AXFLO Pump Solution"
-      }
+      "@type": "ContactPoint",
+      "telephone": "+91-8108544045",
+      "contactType": "sales",
+      "availableLanguage": ["English", "Hindi", "Marathi"]
     }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/axflo-pump-solution/"
   ]
 }
 </script>
-</head>
-<body>
+{% endblock %}
 
-  <header class="site-header site-header-transparent">
-    <div class="container header-inner">
-      <div class="brand">
-        <a href="{{ url_for('home') }}">AXFLO PUMP SOLUTION</a>
+{% block content %}
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section class="hero-main" aria-label="Hero" id="hero-section">
+  <div class="hero-bg"
+       data-bg="{{ url_for('static', filename='images/hero-bg.webp') }}"
+       data-bg-fallback="{{ url_for('static', filename='images/hero-bg.jpg') }}"
+       data-bg-eager="true"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <!-- Left: copy -->
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 11l3 3L22 4"/></svg>
+        Authorized BSK Fluid Technology Partner · India
       </div>
-      <nav class="nav" aria-label="Main Navigation">
-        <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
-        <a href="{{ url_for('products_page') }}" class="nav-link">Products</a>
-        <a href="{{ url_for('events_page') }}" class="nav-link">Events</a>
-        <a href="{{ url_for('about') }}" class="nav-link">About</a>
-        <a href="{{ url_for('contact') }}" class="nav-link">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <a href="{{ url_for('request_quote') }}" class="btn primary btn-header-cta">Get a Quote</a>
-        <button class="btn ghost theme-toggle-btn" aria-label="Toggle theme">🌙</button> <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
-  <span></span>
-  <span></span>
-  <span></span>
-</button>
+
+      <h1>Industrial Pump Solutions <span class="highlight">Engineered for Demanding Applications</span></h1>
+
+      <p class="lead">
+        Pneumatic diaphragm pumps, centrifugal pumps, and fluid-handling equipment
+        for chemical processing, pharmaceuticals, mining, and industrial manufacturing.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">9+</div>
+          <div class="hero-stat-label">Product Families</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">¼"–3"</div>
+          <div class="hero-stat-label">Pump Sizes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">5+</div>
+          <div class="hero-stat-label">Industries Served</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="{{ url_for('products_page') }}" class="btn btn--primary btn--lg btn--icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          Explore Products
+        </a>
+        <a href="{{ url_for('request_quote') }}" class="btn btn--ghost btn--lg">
+          Request a Quote
+        </a>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section class="hero-main" aria-label="Hero Section">
-      <div class="hero-background-img" data-bg="{{ url_for('static', filename='images/hero-bg.webp') }}" data-bg-fallback="{{ url_for('static', filename='images/hero-bg.jpg') }}" data-bg-eager="true">
-        </div>
-      <div class="hero-overlay"></div>
+    <!-- Right: product image grid -->
+    <div class="hero-products" aria-hidden="true">
+      {% for product in products %}
+      {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
+      <a href="{{ url_for('product_detail', product_id=product.id) }}" class="hero-product-card">
+        <picture>
+          <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
+          <img src="{{ url_for('static', filename=product.img) }}"
+               alt="{{ product.name }}"
+               {% if loop.index <= 2 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+               decoding="async">
+        </picture>
+        <span class="hero-product-label">{{ product.category }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-      <div class="container hero-main-content">
-        <div class="hero-copy">
-          <h1>FLUID TECHNOLOGIES, EMBRACING FUTURE!</h1>
-          <p class="lead">Leading distributor of BSK pumps in India. We specialize in BSK pneumatic diaphragm pumps, centrifugal pumps, and powder pumps for industrial applications across India.</p>
-          <ul class="trust-list">
-            <li><span aria-hidden="true">✅</span> Authorized BSK Distributor</li>
-            <li><span aria-hidden="true">✅</span> 15+ years experience</li>
-            <li><span aria-hidden="true">✅</span> ISO-certified BSK products</li>
-            <li><span aria-hidden="true">✅</span> Nationwide delivery</li>
-          </ul>
-        </div>
+<!-- ===== CATEGORY STRIP ===== -->
+<section class="category-strip" aria-label="Product categories">
+  <div class="container">
+    <div class="category-strip-grid">
+      <a href="{{ url_for('products_page') }}?category=aodd" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+        </span>
+        <span class="category-chip-label">AODD Pumps</span>
+      </a>
+      <a href="{{ url_for('products_page') }}?category=powder" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </span>
+        <span class="category-chip-label">Powder Pumps</span>
+      </a>
+      <a href="{{ url_for('products_page') }}?category=mining" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <span class="category-chip-label">Mining Pumps</span>
+      </a>
+      <a href="{{ url_for('products_page') }}?category=sanitary" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <span class="category-chip-label">Sanitary Pumps</span>
+      </a>
+      <a href="{{ url_for('products_page') }}?category=highpressure" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+        <span class="category-chip-label">High-Pressure</span>
+      </a>
+      <a href="{{ url_for('products_page') }}?category=centrifugal" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </span>
+        <span class="category-chip-label">Centrifugal</span>
+      </a>
+      <a href="{{ url_for('products_page') }}?category=drum" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
+        </span>
+        <span class="category-chip-label">Drum &amp; Dosing</span>
+      </a>
+      <a href="{{ url_for('products_page') }}" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </span>
+        <span class="category-chip-label">All Products</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-        <div class="hero-gallery">
-          {% for product in products %}
-          {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
-          <a href="{{ url_for('product_detail', product_id=product.id) }}" class="hero-gallery-item">
+<!-- ===== SECTION 2: FEATURED PRODUCTS ===== -->
+<section id="featured-products" style="padding: var(--space-5xl) 0; background: var(--bg);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Product Range</span>
+      <h2>BSK Industrial Pump Families</h2>
+      <p class="subtitle">
+        Air-operated diaphragm pumps, centrifugal, and powder-handling solutions
+        from BSK Fluid Technology — available through AXFLO across India.
+      </p>
+    </div>
+    <div class="product-grid" id="featured-product-grid">
+      {% for product in products %}
+      {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
+      <article class="product-card" id="home-product-{{ product.id }}">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
+          <div class="product-card-image">
             <picture>
               <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
-              <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}"
-                   {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+              <img src="{{ url_for('static', filename=product.img) }}"
+                   alt="{{ product.name }}"
+                   loading="lazy" decoding="async">
             </picture>
-            <span>{{ product.name }}</span>
-          </a>
-          {% endfor %}
+          </div>
+        </a>
+        <div class="product-card-body">
+          <p class="product-card-category">{{ product.category }}</p>
+          <h3 class="product-card-title">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a>
+          </h3>
+          <p class="product-card-desc">{{ product.description }}</p>
+          <div class="product-card-footer">
+            <span class="product-price">{{ product.price }}</span>
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--sm">View Details</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </article>
+      {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: var(--space-2xl);">
+      <a href="{{ url_for('products_page') }}" class="btn btn--primary btn--lg">View All Products</a>
+    </div>
+  </div>
+</section>
 
-    <!-- BSK Pumps India Section -->
-    <section class="bsk-pumps-section" style="padding: 4rem 0; background: var(--bg);">
-      <div class="container">
-        <div class="section-head">
-          <h2>Leading BSK Pumps Distributor in India</h2>
-          <p class="muted">AXFLO is your trusted partner for BSK pumps across India with comprehensive industrial pump solutions</p>
+<!-- ===== SECTION 3: WHY AXFLO ===== -->
+<section class="features-section" id="why-axflo">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why AXFLO</span>
+      <h2>What We Offer</h2>
+      <p class="subtitle">
+        We focus on matching the right pump to your application, providing technical
+        guidance, and supporting your procurement and after-sales requirements.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
         </div>
-        <div style="text-align: center; margin-bottom: 3rem;">
-          <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text); max-width: 800px; margin: 0 auto;">
-            As an authorized distributor of BSK pumps in India, AXFLO provides premium quality BSK pneumatic diaphragm pumps, BSK centrifugal pumps, and BSK powder pumps. Our BSK pump solutions serve industries across India including chemical processing, pharmaceuticals, mining, water treatment, and manufacturing sectors.
-          </p>
-        </div>
-        <div class="bsk-cards-grid">
-          <div class="bsk-card" data-bg="{{ url_for('static', filename='images/BSKtesting.webp') }}" data-bg-fallback="{{ url_for('static', filename='images/BSKtesting.jpg') }}" style="background-size: cover; background-position: center;">
-            <div class="bsk-card-overlay">
-              <div class="bsk-card-content">
-                <h3>Authorized BSK Distributor</h3>
-                <p>AXFLO is the official authorized distributor of BSK pumps in India. We maintain direct partnerships with BSK manufacturers, ensuring genuine products and factory support for all our customers.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bsk-card" data-bg="{{ url_for('static', filename='images/BSKcustomer.webp') }}" data-bg-fallback="{{ url_for('static', filename='images/BSKcustomer.jpg') }}" style="background-size: cover; background-position: center;">
-            <div class="bsk-card-overlay">
-              <div class="bsk-card-content">
-                <h3>Expert Technical Support</h3>
-                <p>Our certified engineers provide comprehensive technical consultation, installation guidance, and maintenance support for all BSK pump systems across India with 15+ years of industry experience.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bsk-card" data-bg="{{ url_for('static', filename='images/BSKinventory.webp') }}" data-bg-fallback="{{ url_for('static', filename='images/BSKinventory.jpg') }}" style="background-size: cover; background-position: center;">
-            <div class="bsk-card-overlay">
-              <div class="bsk-card-content">
-                <h3>Nationwide Inventory</h3>
-                <p>AXFLO maintains extensive BSK pump inventory across major Indian cities. We ensure quick delivery, genuine spare parts availability, and immediate replacement support for critical applications.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="bsk-card" data-bg="{{ url_for('static', filename='images/BSKService.webp') }}" data-bg-fallback="{{ url_for('static', filename='images/BSKService.jpg') }}" style="background-size: cover; background-position: center;">
-            <div class="bsk-card-overlay">
-              <div class="bsk-card-content">
-                <h3>Customer Partnership</h3>
-                <p>AXFLO builds long-term relationships with clients through personalized service, competitive pricing, extended warranties, and 24/7 customer support for all BSK pump solutions in India.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="text-align: center; margin-top: 3rem;">
-          <p style="font-style: italic; color: var(--muted);">
-            "AXFLO - Your reliable BSK pumps partner in India for over 15 years. Contact us for BSK pump quotations, technical specifications, and expert consultation."
-          </p>
-        </div>
+        <h3>Authorized Channel Partner</h3>
+        <p>AXFLO is an authorized channel partner of BSK Fluid Technology in India, providing access to genuine BSK pump products and manufacturer support.</p>
       </div>
-    </section>
-
-    <section class="key-features">
-      <div class="container">
-        <div class="section-head">
-          <h2>Why Choose AXFLO?</h2>
-          <p class="muted">We provide more than just pumps; we deliver reliable solutions.</p>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
         </div>
-        <div class="key-feature-grid">
-          <div class="key-feature-card">
-            <div class="feature-icon">⚙️</div>
-            <h3>Durable Build</h3>
-            <p>Industrial-grade materials ensure long-lasting performance and minimal maintenance.</p>
-          </div>
-          <div class="key-feature-card">
-            <div class="feature-icon">⚡️</div>
-            <h3>Energy Efficient</h3>
-            <p>High-efficiency motors reduce operational costs while being environmentally friendly.</p>
-          </div>
-          <div class="key-feature-card">
-            <div class="feature-icon">🛠️</div>
-            <h3>Expert Support</h3>
-            <p>Pre-sales guidance and 24/7 post-sales support from pump specialists.</p>
-          </div>
-          <div class="key-feature-card">
-            <div class="feature-icon">🚚</div>
-            <h3>Fast Delivery</h3>
-            <p>Reliable nationwide delivery ensures your pumps arrive safely and on time.</p>
-          </div>
-        </div>
+        <h3>Application Guidance</h3>
+        <p>Our team helps you identify suitable pump options based on your fluid, flow, pressure, temperature, and material compatibility requirements.</p>
       </div>
-    </section>
-
-    <section class="testimonials">
-      <div class="container">
-        <div class="section-head">
-          <h2>What Our Customers Say</h2>
-          <p class="muted">Trusted by leading factories, farms, and homeowners across India.</p>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         </div>
-        <div class="testimonial-grid">
-          <figure class="testimonial-card">
-            <blockquote>
-              <p>"The Centrifugal pump we bought has been running flawlessly for over a year. Excellent build quality and great support from the AXFLO team."</p>
-            </blockquote>
-            <figcaption>
-              <strong>R. Sharma</strong>
-              <cite>Factory Manager, Pune</cite>
-            </figcaption>
-          </figure>
-          <figure class="testimonial-card">
-            <blockquote>
-              <p>"I was impressed with the fast delivery... The submersible pump is quiet and has significantly improved our water pressure."</p>
-            </blockquote>
-            <figcaption>
-              <strong>A. Joshi</strong>
-              <cite>Homeowner, Dombivli</cite>
-            </figcaption>
-          </figure>
-          <figure class="testimonial-card">
-            <blockquote>
-              <p>"The powder pump has been a game-changer for our facility. It's reliable and handles our materials perfectly. Highly recommended."</p>
-            </blockquote>
-            <figcaption>
-              <strong>S. Patel</strong>
-              <cite>Plant Operator, Gujarat</cite>
-            </figcaption>
-          </figure>
-        </div>
+        <h3>Quotation Assistance</h3>
+        <p>Share your operating conditions and we will work with you to prepare a relevant technical quotation for your procurement process.</p>
       </div>
-    </section>
-
-    <section class="cta-banner">
-      <div class="container">
-        <h2>Need a Custom Solution?</h2>
-        <p>Our engineers are ready to help you find the perfect pump for your specific needs.</p>
-        <a href="{{ url_for('request_quote') }}" class="btn primary">Get a Free Consultation</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section footer-brand">
-          <div class="brand"><a href="{{ url_for('home') }}">AX<span>FLO</span></a></div>
-          <p class="footer-description">Leading manufacturer of high-quality water pumps in India. Specializing in submersible, centrifugal, and powder pumps with 15+ years of experience.</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="Twitter" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-              </svg>
-            </a>
-             <a href="https://www.linkedin.com/company/axflo-pump-solution/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="Instagram" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="YouTube" class="social-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </a>
-          </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
         </div>
-        
-        <div class="footer-section">
-          <h4>Quick Links</h4>
-          <nav class="footer-nav" aria-label="Footer Navigation">
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('products_page') }}">Products</a>
-            <a href="{{ url_for('events_page') }}">Events</a>
-            <a href="{{ url_for('about') }}">About Us</a>
-            <a href="{{ url_for('contact') }}">Contact</a>
-          </nav>
-        </div>
-        
-        <div class="footer-section">
-          <h4>Products</h4>
-          <nav class="footer-nav">
-            <a href="{{ url_for('products_page') }}">Submersible Pumps</a>
-            <a href="{{ url_for('products_page') }}">Centrifugal Pumps</a>
-            <a href="{{ url_for('products_page') }}">Powder Pumps</a>
-            <a href="{{ url_for('products_page') }}">Chemical Pumps</a>
-            <a href="{{ url_for('request_quote') }}">Custom Solutions</a>
-          </nav>
-        </div>
-        
-        <div class="footer-section">
-          <h4>Contact Info</h4>
-          <div class="contact-info">
-            <p><strong>Phone:</strong>+91 81085 44045</p>
-            <p><strong>Email:</strong> <a href="mailto:info@axflo.in">info@axflo.in</a> | <a href="mailto:sales@axflo.in">sales@axflo.in</a></p>
-            <p><strong>Address:</strong> Shop No. 2, near Motiram Dama Patil Chawl No. 3, Kalyan Shil Road, Sonarpada, Dombivli (East), Maharashtra 421204, India</p>
-            <p><strong>Hours:</strong> Mon-Sat 9:00 AM - 6:00 PM</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="footer-bottom">
-        <p>© 2026 AXFLO — All rights reserved. | <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a> | <a href="{{ url_for('terms_of_service') }}">Terms of Service</a></p>
+        <h3>Spare Parts Support</h3>
+        <p>We can assist with sourcing replacement diaphragms, valve balls, seats, and other wear parts for BSK pump models.</p>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
+<!-- ===== SECTION 4: BSK RELATIONSHIP ===== -->
+<section class="bsk-pumps-section" id="bsk-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Manufacturer Relationship</span>
+      <h2>BSK Fluid Technology</h2>
+      <p class="subtitle">
+        AXFLO Pump Solution operates as an authorized channel partner of BSK Fluid Technology
+        in India, connecting Indian industries with BSK's industrial pump range.
+      </p>
+    </div>
+    <div class="bsk-cards-grid">
+      <div class="bsk-card"
+           data-bg="{{ url_for('static', filename='images/BSKtesting.webp') }}"
+           data-bg-fallback="{{ url_for('static', filename='images/BSKtesting.jpg') }}">
+        <div class="bsk-card-overlay">
+          <div class="bsk-card-content">
+            <h3>BSK Core Air Motor</h3>
+            <p>The BSK air-operated diaphragm pump range is built around a proprietary air motor design, supporting reliable operation across demanding fluid-transfer applications.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bsk-card"
+           data-bg="{{ url_for('static', filename='images/BSKService.webp') }}"
+           data-bg-fallback="{{ url_for('static', filename='images/BSKService.jpg') }}">
+        <div class="bsk-card-overlay">
+          <div class="bsk-card-content">
+            <h3>Multiple Pump Series</h3>
+            <p>BSK manufactures metallic, non-metallic, mining-grade, sanitary, high-pressure, and powder pump series — covering a broad range of industrial applications.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bsk-card"
+           data-bg="{{ url_for('static', filename='images/BSKinventory.webp') }}"
+           data-bg-fallback="{{ url_for('static', filename='images/BSKinventory.jpg') }}">
+        <div class="bsk-card-overlay">
+          <div class="bsk-card-content">
+            <h3>Product Enquiry Support</h3>
+            <p>AXFLO can assist with product selection, quotation requests, and spare-parts enquiries for the BSK pump range available in India.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bsk-card"
+           data-bg="{{ url_for('static', filename='images/BSKcustomer.webp') }}"
+           data-bg-fallback="{{ url_for('static', filename='images/BSKcustomer.jpg') }}">
+        <div class="bsk-card-overlay">
+          <div class="bsk-card-content">
+            <h3>Wetted Material Options</h3>
+            <p>BSK pumps are available in aluminium, stainless steel, PVDF, polypropylene, and other materials to match your fluid compatibility requirements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: var(--space-xl); font-size: 0.82rem; color: var(--muted);">
+      AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology.
+      All product names and specifications belong to their respective manufacturer.
+      <a href="{{ url_for('about') }}">Learn more about our relationship.</a>
+    </p>
+  </div>
+</section>
 
-</html>
+<!-- ===== SECTION 5: INDUSTRIES ===== -->
+<section class="industries-section" id="industries-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Applications</span>
+      <h2>Industries We Serve</h2>
+      <p class="subtitle">
+        The BSK pump range addresses fluid-handling requirements across a wide range of
+        industrial sectors. Select your industry to see relevant product options.
+      </p>
+    </div>
+    <div class="industry-grid">
 
+      <a href="{{ url_for('industry_detail', slug='chemical-processing') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/BSK-pump-01.jpg') }}"
+               alt="Chemical processing pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Chemical</p>
+          <h3>Chemical Processing</h3>
+          <p>Corrosive-fluid transfer, acid handling, solvent dosing, and filter press feed.</p>
+        </div>
+      </a>
 
+      <a href="{{ url_for('industry_detail', slug='pharmaceuticals') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/sanitary-pump.jpg') }}"
+               alt="Pharmaceutical pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Pharma</p>
+          <h3>Pharmaceuticals</h3>
+          <p>Hygienic fluid handling with FDA-compliant pump materials and CIP-capable design.</p>
+        </div>
+      </a>
 
+      <a href="{{ url_for('industry_detail', slug='food-and-beverage') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/sanitary-pump.jpg') }}"
+               alt="Food and beverage pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Food &amp; Beverage</p>
+          <h3>Food &amp; Beverage</h3>
+          <p>Sanitary pump solutions for hygienic beverage and food ingredient transfer.</p>
+        </div>
+      </a>
 
+      <a href="{{ url_for('industry_detail', slug='paint-and-coatings') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/barrel-pumps.jpg') }}"
+               alt="Paints and coatings pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Coatings</p>
+          <h3>Paints &amp; Coatings</h3>
+          <p>Viscous fluid and adhesive transfer with metallic or non-metallic AODD pumps.</p>
+        </div>
+      </a>
 
+      <a href="{{ url_for('industry_detail', slug='mining') }}" class="industry-card">
+        <div class="industry-card-image">
+          <img src="{{ url_for('static', filename='images/mining-pump.jpg') }}"
+               alt="Mining pump application" loading="lazy" decoding="async">
+        </div>
+        <div class="industry-card-body">
+          <p class="industry-label">Mining</p>
+          <h3>Mining &amp; Dewatering</h3>
+          <p>Heavy-duty flap-valve pumps for slurry, tailings, and mine dewatering.</p>
+        </div>
+      </a>
 
+      <a href="{{ url_for('industries_page') }}" class="industry-card" style="background: var(--primary); border-color: var(--primary);">
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-2xl); text-align: center; min-height: 160px;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" style="margin-bottom: 1rem;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <h3 style="color: #fff; font-size: 1.05rem; margin-bottom: 0.5rem;">View All Industries</h3>
+          <p style="color: rgba(255,255,255,0.75); font-size: 0.85rem;">See the full list of application areas</p>
+        </div>
+      </a>
 
+    </div>
+  </div>
+</section>
 
+<!-- ===== SECTION 6: PUMP SELECTION GUIDE ===== -->
+<section class="selection-section" id="selection-guide">
+  <div class="container">
+    <div class="selection-grid">
+      <div>
+        <div style="margin-bottom: var(--space-2xl);">
+          <span class="eyebrow" style="display:inline-block; margin-bottom: var(--space-md);">Technical Guidance</span>
+          <h2>How to Select the Right Pump</h2>
+          <p style="margin-top: var(--space-md);">
+            Selecting the correct pump depends on several application-specific parameters.
+            Share these details when requesting a quote and our team can help identify
+            suitable options from the BSK range.
+          </p>
+        </div>
+        <div class="selection-steps">
+          <div class="selection-step">
+            <div class="step-number" aria-hidden="true">1</div>
+            <div class="step-content">
+              <strong>Fluid or Material</strong>
+              <span>What liquid, slurry, or powder is being transferred? Is it corrosive, abrasive, or flammable?</span>
+            </div>
+          </div>
+          <div class="selection-step">
+            <div class="step-number" aria-hidden="true">2</div>
+            <div class="step-content">
+              <strong>Required Flow Rate</strong>
+              <span>How many litres per minute or cubic metres per hour does your process require?</span>
+            </div>
+          </div>
+          <div class="selection-step">
+            <div class="step-number" aria-hidden="true">3</div>
+            <div class="step-content">
+              <strong>Discharge Pressure</strong>
+              <span>What is the required discharge head or back-pressure? Is filter press feed involved?</span>
+            </div>
+          </div>
+          <div class="selection-step">
+            <div class="step-number" aria-hidden="true">4</div>
+            <div class="step-content">
+              <strong>Viscosity &amp; Solids</strong>
+              <span>Is the fluid viscous? Does it contain suspended solids, and if so, what size?</span>
+            </div>
+          </div>
+          <div class="selection-step">
+            <div class="step-number" aria-hidden="true">5</div>
+            <div class="step-content">
+              <strong>Operating Temperature</strong>
+              <span>What is the fluid temperature? This affects material selection for wetted parts.</span>
+            </div>
+          </div>
+          <div class="selection-step">
+            <div class="step-number" aria-hidden="true">6</div>
+            <div class="step-content">
+              <strong>Available Power Source</strong>
+              <span>Is compressed air available? What inlet pressure and consumption are acceptable?</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div class="selection-cta">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" style="margin: 0 auto var(--space-lg);" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <h3>Discuss Your Application</h3>
+        <p>
+          Share your operating requirements with our team. We can discuss suitable pump
+          options from the BSK range and help prepare a technical quotation.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
+          <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
+        </div>
+        <p style="margin-top: var(--space-lg); font-size: 0.78rem; color: rgba(255,255,255,0.4);">
+          No purchase obligation. We will respond within one business day.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ===== SECTION 7: TECHNICAL RESOURCES ===== -->
+<section id="resources-section" style="padding: var(--space-5xl) 0; background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Resources</span>
+      <h2>Technical Resources</h2>
+      <p class="subtitle">Guides and information to help with pump selection and application planning.</p>
+    </div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <h3>Pump Selection Guide</h3>
+        <p>Understand the key parameters involved in selecting the right pump for your application — fluid type, flow, pressure, and materials.</p>
+        <a href="{{ url_for('resources_page') }}#pump-selection" class="btn btn--secondary btn--sm">Read Guide</a>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Material Compatibility</h3>
+        <p>Overview of wetted materials available in the BSK pump range — aluminium, stainless steel, PVDF, polypropylene, and others — and their chemical compatibility.</p>
+        <a href="{{ url_for('resources_page') }}#material-compatibility" class="btn btn--secondary btn--sm">View Materials</a>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        </div>
+        <h3>AODD Pump Principles</h3>
+        <p>How air-operated double diaphragm pumps work, their key components, and why they are suited to challenging fluid-transfer applications.</p>
+        <a href="{{ url_for('resources_page') }}#aodd-principles" class="btn btn--secondary btn--sm">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ===== SECTION 8: FINAL CTA ===== -->
+<section class="cta-banner" id="cta-section">
+  <div class="container">
+    <h2>Looking for the Right Pump for Your Application?</h2>
+    <p>
+      Share your operating requirements with our team to discuss suitable pump options
+      from the BSK range. We will respond within one business day.
+    </p>
+    <div class="cta-actions">
+      <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
+      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
+    </div>
+  </div>
+</section>
 
-
-
-
-
-
-
+{% endblock %}

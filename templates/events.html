@@ -6,7 +6,7 @@
   <title>Events — AxFlo Pumps</title>
   <meta name="description" content="See AxFlow at upcoming trade shows, exhibitions, and events across India." />
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='2.0') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='2.3') }}" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico', v='1.0') }}">
@@ -15,20 +15,26 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand"><a href="{{ url_for('home') }}">AXFLO PUMP SOLUTION</a></div>
-      <nav class="nav" aria-label="Main Navigation">
-        <a href="{{ url_for('home') }}" class="nav-link">Home</a>
-        <a href="{{ url_for('products_page') }}" class="nav-link">Products</a>
-        <a href="{{ url_for('events_page') }}" class="nav-link active">Events</a>
-        <a href="{{ url_for('about') }}" class="nav-link">About</a>
-        <a href="{{ url_for('contact') }}" class="nav-link">Contact</a>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="{{ url_for('home') }}" aria-label="AXFLO Pump Solution — Home">
+          <span class="brand-logo-text">Axflo Pump Solution</span>
+        </a>
+      </div>
+      <nav class="nav" id="main-nav" aria-label="Main Navigation">
+        <div class="nav-item"><a href="{{ url_for('home') }}" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link">About</a></div>
+        <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link">Products</a></div>
+        <div class="nav-item"><a href="{{ url_for('industries_page') }}" class="nav-link">Industries</a></div>
+        <div class="nav-item"><a href="{{ url_for('resources_page') }}" class="nav-link">Resources</a></div>
+        <div class="nav-item"><a href="{{ url_for('events_page') }}" class="nav-link active">Events</a></div>
+        <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link">Contact</a></div>
       </nav>
       <div class="header-actions">
-        <a href="{{ url_for('request_quote') }}" class="btn primary btn-header-cta">Get a Quote</a>
-        <button class="btn ghost theme-toggle-btn" aria-label="Toggle theme">🌙</button> 
-        <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
+        <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta">Request a Quote</a>
+        <button class="btn theme-toggle-btn" aria-label="Toggle colour theme" id="theme-toggle">🌙</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
           <span></span>
           <span></span>
           <span></span>
@@ -90,7 +96,7 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-section footer-brand">
-          <div class="brand"><a href="{{ url_for('home') }}">AX<span>FLO</span></a></div>
+          <div class="brand"><a href="{{ url_for('home') }}">Axflo Pump Solution</a></div>
           <p class="footer-description">Leading manufacturer of high-quality water pumps in India. Specializing in submersible, centrifugal, and powder pumps with 15+ years of experience.</p>
           <div class="social-links">
             <a href="#" aria-label="Facebook" class="social-link">
@@ -160,10 +166,17 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <div class="cookie-consent" id="cookie-consent" role="dialog" aria-label="Cookie consent" aria-live="polite" hidden>
+    <div class="cookie-consent-content">
+      <p>
+        We use essential cookies and browser storage to keep AXFLO working properly and remember your preferences.
+        <a href="{{ url_for('privacy_policy') }}">Learn more in our Privacy Policy</a>.
+      </p>
+      <button class="btn btn--primary btn--sm" type="button" id="cookie-accept">Accept</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js', v='11.1') }}"></script>
 </body>
 
 </html>
-
-
-
