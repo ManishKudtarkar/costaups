@@ -2903,7 +2903,10 @@ body.dark-mode .catalogue-note {
   .cta-buttons { flex-direction: column; }
 
   .brand-tagline { display: none; }
-  .header-actions .theme-toggle-btn { display: none; }
+  .header-actions .theme-toggle-btn {
+    display: flex;
+    flex-shrink: 0;
+  }
 
   .event-card {
     grid-template-columns: 1fr;
