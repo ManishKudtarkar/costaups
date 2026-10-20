@@ -100,6 +100,10 @@ html {
 }
 
 body {
+  overflow-x: hidden;
+}
+
+body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
@@ -2308,6 +2312,30 @@ body.dark-mode .cookie-consent {
 .about-text { max-width: 100%; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: start; }
 
+.bsk-relationship {
+  background: var(--primary-bg);
+  border: 1px solid rgba(18,104,179,0.15);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  margin: var(--space-4xl) 0;
+}
+
+.bsk-relationship-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.bsk-manufacturer-card {
+  text-align: center;
+  padding: var(--space-xl);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  min-width: 160px;
+}
+
 /* ============================================================
    EVENTS
    ============================================================ */
@@ -2741,6 +2769,8 @@ body.dark-mode .catalogue-note {
 
   .contact-grid { grid-template-columns: 1fr; }
   .about-layout { grid-template-columns: 1fr; }
+  .bsk-relationship-grid { grid-template-columns: 1fr; }
+  .bsk-manufacturer-card { min-width: 0; }
   .contact-grid { grid-template-columns: 1fr; }
   .selection-grid { grid-template-columns: 1fr; }
   .manufacturer-inner { flex-direction: column; align-items: flex-start; gap: var(--space-xl); }
@@ -2755,6 +2785,27 @@ body.dark-mode .catalogue-note {
   section { padding: var(--space-3xl) 0; }
 
   .container { padding: 0 var(--space-md); }
+
+  .header-inner {
+    gap: var(--space-sm);
+    padding: 0 var(--space-md);
+  }
+
+  .brand-logo-text {
+    font-size: 1.2rem;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .header-actions .btn-header-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
 
   .hero-copy h1 { font-size: 1.9rem; }
   .hero-stats { flex-wrap: wrap; gap: var(--space-md); }
@@ -2787,11 +2838,41 @@ body.dark-mode .catalogue-note {
   .brand-tagline { display: none; }
   .header-actions .theme-toggle-btn { display: none; }
 
+  .event-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .event-date {
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    gap: var(--space-sm);
+    justify-content: flex-start;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .event-date .day {
+    font-size: 1.35rem;
+  }
+
+  .event-actions {
+    flex-wrap: wrap;
+  }
+
+  .footer-content + .footer-bottom p,
+  .footer-bottom p {
+    overflow-wrap: anywhere;
+  }
+
   .whatsapp-float { right: var(--space-md); bottom: calc(var(--space-md) + 52px); }
   .back-to-top { right: var(--space-md); bottom: var(--space-md); }
 }
 
 @media (max-width: 400px) {
+  .brand-logo-text { font-size: 1.05rem; }
+  .header-inner { padding: 0 var(--space-sm); }
   .hero-products { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; justify-content: center; }
 }
