@@ -17,7 +17,7 @@
       <label for="finder-category">Product category</label>
       <select id="finder-category" name="category">
         <option value="">Any category</option>
-        {% for category, label in [('aodd','AODD pumps'),('powder','Powder pumps'),('mining','Mining pumps'),('sanitary','Sanitary pumps'),('highpressure','High-pressure pumps'),('centrifugal','Centrifugal pumps'),('drum','Drum and container systems')] %}
+        {% for category, label in [('aodd','AODD pumps'),('powder','Powder pumps'),('mining','Mining pumps'),('sanitary','Sanitary pumps'),('highpressure','High-pressure pumps'),('centrifugal','Centrifugal pumps'),('drum','Drum and container systems'),('gear','Gear pumps')] %}
         <option value="{{ category }}" {% if request.args.get('category') == category %}selected{% endif %}>{{ label }}</option>
         {% endfor %}
       </select>

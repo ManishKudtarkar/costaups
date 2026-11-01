@@ -281,5 +281,50 @@
     },
     "datasheet": null,
     "related_ids": [1, 6]
+  },
+  {
+    "id": 10,
+    "name": "SS Gear Pump",
+    "slug": "ss-gear-pump",
+    "category": "Stainless Steel Gear Pump",
+    "category_filter": "gear",
+    "manufacturer": "Contact for brand details",
+    "price": "On Request",
+    "contact_phone": "+918652603254",
+    "description": "Corrosion-resistant stainless-steel gear pumps for hygienic, viscous, and corrosive liquid transfer.",
+    "long_description": "The SS Gear Pump is a continuous rotary positive-displacement pump with a simple, compact design and limited moving parts. Universal Product Line Series 127A and 4127A stainless-steel construction provides reliable medium-capacity delivery at higher pressure for chemical plants, pharmaceutical processing, food and beverage production, dairy, and other allied industries. These pumps are easy to maintain and clean, require no lubrication, and are suitable for transferring corrosive, hygienic, and viscous liquids across a wide range of applications.",
+    "img": "images/ssgear.png",
+    "applications": [
+      "Fuel oils and lubricating oils",
+      "Chemical additive and polymer metering",
+      "Chemical mixing and blending",
+      "Industrial and mobile hydraulic applications",
+      "Acids and caustic liquids",
+      "Low-volume liquid transfer",
+      "Food, beverage, and dairy products",
+      "Surfactants, pigments, inks, and resins"
+    ],
+    "features_benefits": [
+      "Corrosion-resistant all-stainless-steel construction over a wider pH range",
+      "Enhanced bearing housing for packing, component, and most cartridge mechanical seals without modification",
+      "Universal bracket design for consistent flow and longer performance",
+      "Customised internals available for abrasive liquids",
+      "End-clearance flow adjustment to compensate for axial wear and tear",
+      "Easy maintenance, easy cleaning, and no lubrication required"
+    ],
+    "construction_materials": ["Stainless Steel"],
+    "diaphragm_materials": [],
+    "specs": {
+      "Pump Type": "Continuous rotary positive-displacement gear pump",
+      "Product Line": "127A and 4127A",
+      "Construction": "Stainless steel",
+      "Capacity": "Medium capacity",
+      "Pressure": "Higher-pressure delivery",
+      "Fluid Compatibility": "Corrosive, hygienic, and viscous liquids",
+      "Flow Adjustment": "End-clearance setting for axial wear compensation",
+      "Lubrication": "Not required"
+    },
+    "datasheet": null,
+    "related_ids": [6, 8, 9]
   }
 ]
