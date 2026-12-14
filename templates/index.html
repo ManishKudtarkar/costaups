@@ -2,203 +2,131 @@
 
 {% set active_page = "home" %}
 
-{% block title %}AXFLO Pump Solution — BSK Fluid Technology AODD Pumps India{% endblock %}
-{% block meta_description %}AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology in India. We supply pneumatic diaphragm pumps, centrifugal pumps, powder pumps, and fluid-handling equipment for chemical, pharmaceutical, mining, and industrial applications.{% endblock %}
-{% block canonical %}https://www.axflo.in/{% endblock %}
+{% block title %}Costa Power | UPS, Batteries &amp; Power Solutions in Mumbai{% endblock %}
+{% block meta_description %}Costa Power Industries provides online and industrial UPS, batteries, inverters, stabilizers and critical-power services in Mumbai and Maharashtra.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/{% endblock %}
 {% block header_class %}site-header-transparent{% endblock %}
-
-{% block preload %}
-<link rel="preload" as="image" href="{{ url_for('static', filename='images/hero-bg.webp') }}" fetchpriority="high" />
-{% endblock %}
 
 {% block structured_data %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "AXFLO Pump Solution",
-  "url": "https://www.axflo.in/",
-  "logo": "https://www.axflo.in/static/favicon.ico",
-  "description": "Authorized channel partner of BSK Fluid Technology in India. Supplying pneumatic diaphragm pumps, centrifugal pumps, and powder pumps for industrial applications.",
+  "name": "Costa Power Industries Pvt. Ltd.",
+  "url": "https://www.upsbatteriesindia.com/",
+  "description": "UPS systems, batteries, inverters, voltage stabilizers and critical-power services.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Shop No. 2, near Motiram Dama Patil Chawl No. 3, Kalyan Shil Road, Sonarpada",
+    "streetAddress": "209, 2nd Floor, Infinity Business Park, MIDC Phase 1",
     "addressLocality": "Dombivli East",
-    "addressRegion": "Maharashtra",
-    "postalCode": "421204",
+    "addressRegion": "Thane, Maharashtra",
+    "postalCode": "421203",
     "addressCountry": "IN"
   },
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "telephone": "+91-8108544045",
-      "contactType": "sales",
-      "availableLanguage": ["English", "Hindi", "Marathi"]
-    }
-  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-9820710392",
+    "contactType": "sales",
+    "availableLanguage": ["English", "Hindi", "Marathi"]
+  },
   "sameAs": [
-    "https://www.linkedin.com/company/axflo-pump-solution/"
+    "https://www.facebook.com/costa.power.77",
+    "https://linkedin.com/in/costa-power-19174a181",
+    "https://www.youtube.com/channel/UCZz6Z2YEzpLmRUy9BVCcd8g?view_as=subscriber"
   ]
 }
 </script>
 {% endblock %}
 
 {% block content %}
-
-<!-- ===== SECTION 1: HERO ===== -->
-<section class="hero-main" aria-label="Hero" id="hero-section">
-  <div class="hero-bg"
-       data-bg="{{ url_for('static', filename='images/hero-bg.webp') }}"
-       data-bg-fallback="{{ url_for('static', filename='images/hero-bg.jpg') }}"
-       data-bg-eager="true"></div>
+<section class="hero-main battery-hero" aria-label="Battery solutions">
+  <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
-
   <div class="container hero-content">
-    <!-- Left: copy -->
     <div class="hero-copy">
       <div class="hero-eyebrow">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 11l3 3L22 4"/></svg>
-        Authorized BSK Fluid Technology Partner · India
+        COSTA POWER INDUSTRIES PVT. LTD. · Dombivli, Maharashtra
       </div>
-
-      <h1>Industrial Pump Solutions <span class="highlight">Engineered for Demanding Applications</span></h1>
-
-      <p class="lead">
-        Pneumatic diaphragm pumps, centrifugal pumps, and fluid-handling equipment
-        for chemical processing, pharmaceuticals, mining, and industrial manufacturing.
-      </p>
-
+      <h1>Power continuity for your business <span class="highlight">and critical operations.</span></h1>
+      <p class="lead">Explore UPS systems, batteries, inverters, voltage stabilizers and site-support services for commercial and industrial power requirements.</p>
       <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-value">9+</div>
-          <div class="hero-stat-label">Product Families</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">¼"–3"</div>
-          <div class="hero-stat-label">Pump Sizes</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">5+</div>
-          <div class="hero-stat-label">Industries Served</div>
-        </div>
+        <div class="hero-stat"><div class="hero-stat-value">UPS</div><div class="hero-stat-label">Backup systems</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">Power</div><div class="hero-stat-label">Protection products</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">AMC</div><div class="hero-stat-label">Service enquiries</div></div>
       </div>
-
       <div class="hero-actions">
-        <a href="{{ url_for('products_page') }}" class="btn btn--primary btn--lg btn--icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          Explore Products
-        </a>
-        <a href="{{ url_for('request_quote') }}" class="btn btn--ghost btn--lg">
-          Request a Quote
-        </a>
+        <a href="{{ url_for('catalogue_page') }}" class="btn btn--primary btn--lg">Explore Power Portfolio</a>
+        <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Talk to Costa Power</a>
       </div>
     </div>
+    <div class="battery-hero-visual">
+      <div class="battery-hero-glow"></div>
+      <img src="{{ url_for('static', filename='costa-power.svg') }}" alt="Costa Power Industries" fetchpriority="high">
+      <div class="battery-hero-note"><span class="battery-pulse"></span><span><strong>Critical power support</strong><small>Products and service enquiries</small></span></div>
+      <div class="battery-hero-chip battery-chip-top">UPS · Batteries · Inverters</div>
+      <div class="battery-hero-chip battery-chip-bottom">Mumbai · Thane</div>
+    </div>
+  </div>
+</section>
 
-    <!-- Right: product image grid -->
-    <div class="hero-products" aria-hidden="true">
-      {% for product in products %}
-      {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
-      <a href="{{ url_for('product_detail', product_id=product.id) }}" class="hero-product-card">
-        <picture>
-          <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
-          <img src="{{ url_for('static', filename=product.img) }}"
-               alt="{{ product.name }}"
-               {% if loop.index <= 2 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
-               decoding="async">
-        </picture>
-        <span class="hero-product-label">{{ product.category }}</span>
+<section class="category-strip" aria-label="Battery categories">
+  <div class="container">
+    <div class="category-strip-grid">
+      {% for category, label, icon in [
+        ('inverter', 'Inverter Batteries', '⌂'),
+        ('ups', 'UPS Batteries', 'ϟ'),
+        ('lithium', 'Lithium Batteries', '▣'),
+        ('solar', 'Solar Batteries', '☼'),
+        ('industrial', 'Industrial', '▤'),
+        ('automotive', 'Automotive', '↗')
+      ] %}
+      <a href="{{ url_for('products_page') }}?category={{ category }}" class="category-chip">
+        <span class="category-chip-icon" aria-hidden="true">{{ icon }}</span>
+        <span class="category-chip-label">{{ label }}</span>
       </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- ===== CATEGORY STRIP ===== -->
-<section class="category-strip" aria-label="Product categories">
+<section class="battery-portfolio-preview">
   <div class="container">
-    <div class="category-strip-grid">
-      <a href="{{ url_for('products_page') }}?category=aodd" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
-        </span>
-        <span class="category-chip-label">AODD Pumps</span>
-      </a>
-      <a href="{{ url_for('products_page') }}?category=powder" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </span>
-        <span class="category-chip-label">Powder Pumps</span>
-      </a>
-      <a href="{{ url_for('products_page') }}?category=mining" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </span>
-        <span class="category-chip-label">Mining Pumps</span>
-      </a>
-      <a href="{{ url_for('products_page') }}?category=sanitary" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </span>
-        <span class="category-chip-label">Sanitary Pumps</span>
-      </a>
-      <a href="{{ url_for('products_page') }}?category=highpressure" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </span>
-        <span class="category-chip-label">High-Pressure</span>
-      </a>
-      <a href="{{ url_for('products_page') }}?category=centrifugal" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        </span>
-        <span class="category-chip-label">Centrifugal</span>
-      </a>
-      <a href="{{ url_for('products_page') }}?category=drum" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
-        </span>
-        <span class="category-chip-label">Drum &amp; Dosing</span>
-      </a>
-      <a href="{{ url_for('products_page') }}" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        </span>
-        <span class="category-chip-label">All Products</span>
-      </a>
+    <div class="section-head">
+      <span class="eyebrow">Beyond batteries</span>
+      <h2>One place for your backup-power needs</h2>
+      <p class="subtitle">Explore UPS systems, batteries, inverters, voltage stabilizers and support services from Costa Power.</p>
     </div>
+    <div class="battery-portfolio-preview-grid">
+      {% for item in portfolio %}
+      <a class="battery-portfolio-preview-card" href="{{ url_for('catalogue_page') }}#{{ item.id }}">
+        <span>{{ "%02d"|format(loop.index) }}</span>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.summary }}</p>
+        <strong>Explore range <b aria-hidden="true">→</b></strong>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="battery-center-action"><a href="{{ url_for('catalogue_page') }}" class="btn btn--secondary">View the Full Power Portfolio</a></div>
   </div>
 </section>
 
-<!-- ===== SECTION 2: FEATURED PRODUCTS ===== -->
-<section id="featured-products" style="padding: var(--space-5xl) 0; background: var(--bg);">
+<section id="featured-products" class="battery-section">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Product Range</span>
-      <h2>BSK Industrial Pump Families</h2>
-      <p class="subtitle">
-        Air-operated diaphragm pumps, centrifugal, and powder-handling solutions
-        from BSK Fluid Technology — available through AXFLO across India.
-      </p>
+      <span class="eyebrow">Our battery range</span>
+      <h2>Find a battery for your kind of backup</h2>
+      <p class="subtitle">From everyday inverter backup to UPS battery banks, start with the use case and we'll help narrow the options.</p>
     </div>
-    <div class="product-grid" id="featured-product-grid">
+    <div class="product-grid">
       {% for product in products %}
-      {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
-      <article class="product-card" id="home-product-{{ product.id }}">
+      <article class="product-card">
         <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
-          <div class="product-card-image">
-            <picture>
-              <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
-              <img src="{{ url_for('static', filename=product.img) }}"
-                   alt="{{ product.name }}"
-                   loading="lazy" decoding="async">
-            </picture>
-          </div>
+          <div class="product-card-image"><img src="{{ url_for('static', filename=product.img) }}" alt="" loading="lazy" decoding="async"></div>
         </a>
         <div class="product-card-body">
           <p class="product-card-category">{{ product.category }}</p>
-          <h3 class="product-card-title">
-            <a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a>
-          </h3>
+          <h3 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
           <p class="product-card-desc">{{ product.description }}</p>
           <div class="product-card-footer">
             <span class="product-price">{{ product.price }}</span>
@@ -208,331 +136,84 @@
       </article>
       {% endfor %}
     </div>
-    <div style="text-align: center; margin-top: var(--space-2xl);">
-      <a href="{{ url_for('products_page') }}" class="btn btn--primary btn--lg">View All Products</a>
-    </div>
+    <div class="battery-center-action"><a href="{{ url_for('products_page') }}" class="btn btn--primary btn--lg">View All Batteries</a></div>
   </div>
 </section>
 
-<!-- ===== SECTION 3: WHY AXFLO ===== -->
-<section class="features-section" id="why-axflo">
+<section class="battery-why-section">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Why AXFLO</span>
-      <h2>What We Offer</h2>
-      <p class="subtitle">
-        We focus on matching the right pump to your application, providing technical
-        guidance, and supporting your procurement and after-sales requirements.
-      </p>
+      <span class="eyebrow">A better buying experience</span>
+      <h2>Good backup starts with the right match</h2>
+      <p class="subtitle">Battery chemistry, capacity and charging compatibility matter. Get the details checked before you buy.</p>
     </div>
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        </div>
-        <h3>Authorized Channel Partner</h3>
-        <p>AXFLO is an authorized channel partner of BSK Fluid Technology in India, providing access to genuine BSK pump products and manufacturer support.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
-        </div>
-        <h3>Application Guidance</h3>
-        <p>Our team helps you identify suitable pump options based on your fluid, flow, pressure, temperature, and material compatibility requirements.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        </div>
-        <h3>Quotation Assistance</h3>
-        <p>Share your operating conditions and we will work with you to prepare a relevant technical quotation for your procurement process.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <h3>Spare Parts Support</h3>
-        <p>We can assist with sourcing replacement diaphragms, valve balls, seats, and other wear parts for BSK pump models.</p>
-      </div>
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">01</div><h3>Start with your system</h3><p>Share your UPS or inverter make and model, or a photo of the existing battery label.</p></article>
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">02</div><h3>Size for real backup</h3><p>Tell us which appliances or equipment need power and the backup time you are aiming for.</p></article>
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">03</div><h3>Check compatibility</h3><p>Confirm battery type, voltage, capacity, dimensions and charging requirements for your setup.</p></article>
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">04</div><h3>Get a clear quote</h3><p>Compare available options and request pricing for the battery category that suits your needs.</p></article>
     </div>
   </div>
 </section>
 
-<!-- ===== SECTION 4: BSK RELATIONSHIP ===== -->
-<section class="bsk-pumps-section" id="bsk-section">
+<section class="battery-use-cases">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Manufacturer Relationship</span>
-      <h2>BSK Fluid Technology</h2>
-      <p class="subtitle">
-        AXFLO Pump Solution operates as an authorized channel partner of BSK Fluid Technology
-        in India, connecting Indian industries with BSK's industrial pump range.
-      </p>
+      <span class="eyebrow">Designed around your use</span>
+      <h2>Backup for the places that depend on power</h2>
     </div>
-    <div class="bsk-cards-grid">
-      <div class="bsk-card"
-           data-bg="{{ url_for('static', filename='images/BSKtesting.webp') }}"
-           data-bg-fallback="{{ url_for('static', filename='images/BSKtesting.jpg') }}">
-        <div class="bsk-card-overlay">
-          <div class="bsk-card-content">
-            <h3>BSK Core Air Motor</h3>
-            <p>The BSK air-operated diaphragm pump range is built around a proprietary air motor design, supporting reliable operation across demanding fluid-transfer applications.</p>
-          </div>
-        </div>
-      </div>
-      <div class="bsk-card"
-           data-bg="{{ url_for('static', filename='images/BSKService.webp') }}"
-           data-bg-fallback="{{ url_for('static', filename='images/BSKService.jpg') }}">
-        <div class="bsk-card-overlay">
-          <div class="bsk-card-content">
-            <h3>Multiple Pump Series</h3>
-            <p>BSK manufactures metallic, non-metallic, mining-grade, sanitary, high-pressure, and powder pump series — covering a broad range of industrial applications.</p>
-          </div>
-        </div>
-      </div>
-      <div class="bsk-card"
-           data-bg="{{ url_for('static', filename='images/BSKinventory.webp') }}"
-           data-bg-fallback="{{ url_for('static', filename='images/BSKinventory.jpg') }}">
-        <div class="bsk-card-overlay">
-          <div class="bsk-card-content">
-            <h3>Product Enquiry Support</h3>
-            <p>AXFLO can assist with product selection, quotation requests, and spare-parts enquiries for the BSK pump range available in India.</p>
-          </div>
-        </div>
-      </div>
-      <div class="bsk-card"
-           data-bg="{{ url_for('static', filename='images/BSKcustomer.webp') }}"
-           data-bg-fallback="{{ url_for('static', filename='images/BSKcustomer.jpg') }}">
-        <div class="bsk-card-overlay">
-          <div class="bsk-card-content">
-            <h3>Wetted Material Options</h3>
-            <p>BSK pumps are available in aluminium, stainless steel, PVDF, polypropylene, and other materials to match your fluid compatibility requirements.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p style="text-align:center; margin-top: var(--space-xl); font-size: 0.82rem; color: var(--muted);">
-      AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology.
-      All product names and specifications belong to their respective manufacturer.
-      <a href="{{ url_for('about') }}">Learn more about our relationship.</a>
-    </p>
-  </div>
-</section>
-
-<!-- ===== SECTION 5: INDUSTRIES ===== -->
-<section class="industries-section" id="industries-section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Applications</span>
-      <h2>Industries We Serve</h2>
-      <p class="subtitle">
-        The BSK pump range addresses fluid-handling requirements across a wide range of
-        industrial sectors. Select your industry to see relevant product options.
-      </p>
-    </div>
-    <div class="industry-grid">
-
-      <a href="{{ url_for('industry_detail', slug='chemical-processing') }}" class="industry-card">
-        <div class="industry-card-image">
-          <img src="{{ url_for('static', filename='images/BSK-pump-01.jpg') }}"
-               alt="Chemical processing pump application" loading="lazy" decoding="async">
-        </div>
-        <div class="industry-card-body">
-          <p class="industry-label">Chemical</p>
-          <h3>Chemical Processing</h3>
-          <p>Corrosive-fluid transfer, acid handling, solvent dosing, and filter press feed.</p>
-        </div>
-      </a>
-
-      <a href="{{ url_for('industry_detail', slug='pharmaceuticals') }}" class="industry-card">
-        <div class="industry-card-image">
-          <img src="{{ url_for('static', filename='images/sanitary-pump.jpg') }}"
-               alt="Pharmaceutical pump application" loading="lazy" decoding="async">
-        </div>
-        <div class="industry-card-body">
-          <p class="industry-label">Pharma</p>
-          <h3>Pharmaceuticals</h3>
-          <p>Hygienic fluid handling with FDA-compliant pump materials and CIP-capable design.</p>
-        </div>
-      </a>
-
-      <a href="{{ url_for('industry_detail', slug='food-and-beverage') }}" class="industry-card">
-        <div class="industry-card-image">
-          <img src="{{ url_for('static', filename='images/sanitary-pump.jpg') }}"
-               alt="Food and beverage pump application" loading="lazy" decoding="async">
-        </div>
-        <div class="industry-card-body">
-          <p class="industry-label">Food &amp; Beverage</p>
-          <h3>Food &amp; Beverage</h3>
-          <p>Sanitary pump solutions for hygienic beverage and food ingredient transfer.</p>
-        </div>
-      </a>
-
-      <a href="{{ url_for('industry_detail', slug='paint-and-coatings') }}" class="industry-card">
-        <div class="industry-card-image">
-          <img src="{{ url_for('static', filename='images/barrel-pumps.jpg') }}"
-               alt="Paints and coatings pump application" loading="lazy" decoding="async">
-        </div>
-        <div class="industry-card-body">
-          <p class="industry-label">Coatings</p>
-          <h3>Paints &amp; Coatings</h3>
-          <p>Viscous fluid and adhesive transfer with metallic or non-metallic AODD pumps.</p>
-        </div>
-      </a>
-
-      <a href="{{ url_for('industry_detail', slug='mining') }}" class="industry-card">
-        <div class="industry-card-image">
-          <img src="{{ url_for('static', filename='images/mining-pump.jpg') }}"
-               alt="Mining pump application" loading="lazy" decoding="async">
-        </div>
-        <div class="industry-card-body">
-          <p class="industry-label">Mining</p>
-          <h3>Mining &amp; Dewatering</h3>
-          <p>Heavy-duty flap-valve pumps for slurry, tailings, and mine dewatering.</p>
-        </div>
-      </a>
-
-      <a href="{{ url_for('industries_page') }}" class="industry-card" style="background: var(--primary); border-color: var(--primary);">
-        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-2xl); text-align: center; min-height: 160px;">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" style="margin-bottom: 1rem;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          <h3 style="color: #fff; font-size: 1.05rem; margin-bottom: 0.5rem;">View All Industries</h3>
-          <p style="color: rgba(255,255,255,0.75); font-size: 0.85rem;">See the full list of application areas</p>
-        </div>
-      </a>
-
+    <div class="battery-use-grid">
+      <a href="{{ url_for('industry_detail', slug='home-office-backup') }}"><span>01</span><strong>Homes &amp; offices</strong><small>Inverter and standby backup</small></a>
+      <a href="{{ url_for('industry_detail', slug='data-centres') }}"><span>02</span><strong>IT &amp; data</strong><small>UPS and critical loads</small></a>
+      <a href="{{ url_for('industry_detail', slug='solar-energy') }}"><span>03</span><strong>Solar energy</strong><small>Storage for solar systems</small></a>
+      <a href="{{ url_for('industry_detail', slug='telecom-infrastructure') }}"><span>04</span><strong>Telecom &amp; industry</strong><small>Stationary battery systems</small></a>
     </div>
   </div>
 </section>
 
-<!-- ===== SECTION 6: PUMP SELECTION GUIDE ===== -->
-<section class="selection-section" id="selection-guide">
-  <div class="container">
-    <div class="selection-grid">
-      <div>
-        <div style="margin-bottom: var(--space-2xl);">
-          <span class="eyebrow" style="display:inline-block; margin-bottom: var(--space-md);">Technical Guidance</span>
-          <h2>How to Select the Right Pump</h2>
-          <p style="margin-top: var(--space-md);">
-            Selecting the correct pump depends on several application-specific parameters.
-            Share these details when requesting a quote and our team can help identify
-            suitable options from the BSK range.
-          </p>
-        </div>
-        <div class="selection-steps">
-          <div class="selection-step">
-            <div class="step-number" aria-hidden="true">1</div>
-            <div class="step-content">
-              <strong>Fluid or Material</strong>
-              <span>What liquid, slurry, or powder is being transferred? Is it corrosive, abrasive, or flammable?</span>
-            </div>
-          </div>
-          <div class="selection-step">
-            <div class="step-number" aria-hidden="true">2</div>
-            <div class="step-content">
-              <strong>Required Flow Rate</strong>
-              <span>How many litres per minute or cubic metres per hour does your process require?</span>
-            </div>
-          </div>
-          <div class="selection-step">
-            <div class="step-number" aria-hidden="true">3</div>
-            <div class="step-content">
-              <strong>Discharge Pressure</strong>
-              <span>What is the required discharge head or back-pressure? Is filter press feed involved?</span>
-            </div>
-          </div>
-          <div class="selection-step">
-            <div class="step-number" aria-hidden="true">4</div>
-            <div class="step-content">
-              <strong>Viscosity &amp; Solids</strong>
-              <span>Is the fluid viscous? Does it contain suspended solids, and if so, what size?</span>
-            </div>
-          </div>
-          <div class="selection-step">
-            <div class="step-number" aria-hidden="true">5</div>
-            <div class="step-content">
-              <strong>Operating Temperature</strong>
-              <span>What is the fluid temperature? This affects material selection for wetted parts.</span>
-            </div>
-          </div>
-          <div class="selection-step">
-            <div class="step-number" aria-hidden="true">6</div>
-            <div class="step-content">
-              <strong>Available Power Source</strong>
-              <span>Is compressed air available? What inlet pressure and consumption are acceptable?</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="battery-selection-section" id="selection-guide">
+  <div class="container battery-selection-grid">
+    <div>
+      <span class="eyebrow">Battery selection guide</span>
+      <h2>What should you know before choosing?</h2>
+      <p class="lead">A few details help us recommend an option that fits your system instead of guessing at capacity.</p>
+      <ul class="battery-checklist">
+        <li>UPS or inverter make, model and voltage</li>
+        <li>Existing battery type, capacity and dimensions</li>
+        <li>Equipment or appliances to keep running</li>
+        <li>Desired backup time and operating conditions</li>
+      </ul>
+      <a href="{{ url_for('resources_page') }}" class="btn btn--secondary">Read the Battery Guide</a>
+    </div>
+    <aside class="battery-selection-card">
+      <span class="battery-selection-icon">ϟ</span>
+      <p class="eyebrow">Need a quick recommendation?</p>
+      <h3>Tell us what you need to keep powered.</h3>
+      <p>Use the battery finder to narrow options by application, or send your requirements for a quote.</p>
+      <a href="{{ url_for('battery_finder') }}" class="btn btn--white">Find a Battery</a>
+    </aside>
+  </div>
+</section>
 
-      <div class="selection-cta">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" style="margin: 0 auto var(--space-lg);" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        <h3>Discuss Your Application</h3>
-        <p>
-          Share your operating requirements with our team. We can discuss suitable pump
-          options from the BSK range and help prepare a technical quotation.
-        </p>
-        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-          <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-          <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
-        </div>
-        <p style="margin-top: var(--space-lg); font-size: 0.78rem; color: rgba(255,255,255,0.4);">
-          No purchase obligation. We will respond within one business day.
-        </p>
-      </div>
+<section class="battery-faq-section">
+  <div class="container">
+    <div class="section-head" id="battery-faq"><span class="eyebrow">Good to know</span><h2>Battery questions, answered</h2></div>
+    <div class="battery-faq-grid">
+      <article><h3>How do I estimate backup time?</h3><p>It depends on battery capacity, system voltage, inverter efficiency and the load. Share these details for a practical estimate.</p></article>
+      <article><h3>Can I replace my UPS battery with lithium?</h3><p>Only when the UPS supports the battery's chemistry, voltage range, charging profile and communications requirements.</p></article>
+      <article><h3>What battery details should I send?</h3><p>A clear photo of the battery label and the UPS or inverter model are a useful starting point.</p></article>
     </div>
   </div>
 </section>
 
-<!-- ===== SECTION 7: TECHNICAL RESOURCES ===== -->
-<section id="resources-section" style="padding: var(--space-5xl) 0; background: var(--bg-alt);">
+<section class="cta-banner">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Resources</span>
-      <h2>Technical Resources</h2>
-      <p class="subtitle">Guides and information to help with pump selection and application planning.</p>
-    </div>
-    <div class="resource-grid">
-      <div class="resource-card">
-        <div class="resource-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        </div>
-        <h3>Pump Selection Guide</h3>
-        <p>Understand the key parameters involved in selecting the right pump for your application — fluid type, flow, pressure, and materials.</p>
-        <a href="{{ url_for('resources_page') }}#pump-selection" class="btn btn--secondary btn--sm">Read Guide</a>
-      </div>
-      <div class="resource-card">
-        <div class="resource-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        </div>
-        <h3>Material Compatibility</h3>
-        <p>Overview of wetted materials available in the BSK pump range — aluminium, stainless steel, PVDF, polypropylene, and others — and their chemical compatibility.</p>
-        <a href="{{ url_for('resources_page') }}#material-compatibility" class="btn btn--secondary btn--sm">View Materials</a>
-      </div>
-      <div class="resource-card">
-        <div class="resource-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
-        </div>
-        <h3>AODD Pump Principles</h3>
-        <p>How air-operated double diaphragm pumps work, their key components, and why they are suited to challenging fluid-transfer applications.</p>
-        <a href="{{ url_for('resources_page') }}#aodd-principles" class="btn btn--secondary btn--sm">Learn More</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SECTION 8: FINAL CTA ===== -->
-<section class="cta-banner" id="cta-section">
-  <div class="container">
-    <h2>Looking for the Right Pump for Your Application?</h2>
-    <p>
-      Share your operating requirements with our team to discuss suitable pump options
-      from the BSK range. We will respond within one business day.
-    </p>
+    <h2>Ready to find your backup battery?</h2>
+    <p>Share your equipment, site and uptime requirements. Costa Power can help you explore suitable products and service options.</p>
     <div class="cta-actions">
       <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
+      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Talk to Our Team</a>
     </div>
   </div>
 </section>
-
 {% endblock %}

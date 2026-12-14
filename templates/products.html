@@ -1,189 +1,80 @@
 {% extends "base.html" %}
-
 {% set active_page = "products" %}
-
-{% block title %}Industrial Pump Products — AXFLO Pump Solution India{% endblock %}
-{% block meta_description %}Browse AXFLO's complete range of BSK industrial pumps: AODD pumps, powder pumps, mining pumps, sanitary pumps, high-pressure pumps, centrifugal pumps, and drum transfer systems. Authorized BSK channel partner in India.{% endblock %}
-{% block canonical %}https://www.axflo.in/products{% endblock %}
-{% block og_title %}Industrial Pump Products — AXFLO Pump Solution India{% endblock %}
-{% block og_url %}https://www.axflo.in/products{% endblock %}
-
-{% block structured_data %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "AXFLO Industrial Pump Products",
-  "description": "Complete catalogue of industrial pumps available from AXFLO Pump Solution in India",
-  "numberOfItems": {{ products|length }},
-  "itemListElement": [
-    {% for product in products %}
-    {
-      "@type": "ListItem",
-      "position": {{ loop.index }},
-      "item": {
-        "@type": "Product",
-        "name": "{{ product.name }}",
-        "description": "{{ product.description }}",
-        "category": "{{ product.category }}",
-        "url": "https://www.axflo.in/product/{{ product.id }}",
-        "image": "https://www.axflo.in/static/{{ product.img }}",
-        "brand": { "@type": "Brand", "name": "BSK Fluid Technology" },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock",
-          "seller": { "@type": "Organization", "name": "AXFLO Pump Solution" }
-        }
-      }
-    }{% if not loop.last %},{% endif %}
-    {% endfor %}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.axflo.in/" },
-    { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.axflo.in/products" }
-  ]
-}
-</script>
-{% endblock %}
-
+{% block title %}UPS &amp; Battery Products | Costa Power{% endblock %}
+{% block meta_description %}Explore UPS batteries, inverter batteries, SMF VRLA, tubular and lithium battery options from Costa Power Industries.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/products{% endblock %}
+{% block og_title %}UPS &amp; Battery Products | Costa Power{% endblock %}
+{% block og_url %}https://www.upsbatteriesindia.com/products{% endblock %}
 {% block content %}
-
-<!-- Page Header -->
 <section class="page-head" id="products-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>Products</span>
-    </nav>
-    <h1>Industrial Pump Products</h1>
-    <p class="subtitle">BSK fluid-handling equipment available through AXFLO across India. {{ products|length }} product families across all major pump categories.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Batteries</span></nav>
+    <h1>Battery range</h1>
+    <p class="subtitle">Explore batteries for home inverter backup, UPS, solar storage, industrial systems and vehicles. {{ products|length }} categories to help you get started.</p>
   </div>
 </section>
-
-<!-- Filter Bar -->
-<div class="product-filters" id="product-filters" role="search" aria-label="Filter products by category">
+<div class="product-filters" id="product-filters" role="search" aria-label="Filter batteries">
   <div class="container">
     <div class="filter-bar">
       <span class="filter-label" id="filter-label">Filter:</span>
       <div class="filter-container" role="group" aria-labelledby="filter-label">
         <button class="filter-btn active" data-filter="all" aria-pressed="true">All ({{ products|length }})</button>
-        <button class="filter-btn" data-filter="aodd" aria-pressed="false">AODD Pumps</button>
-        <button class="filter-btn" data-filter="powder" aria-pressed="false">Powder</button>
-        <button class="filter-btn" data-filter="mining" aria-pressed="false">Mining</button>
-        <button class="filter-btn" data-filter="sanitary" aria-pressed="false">Sanitary</button>
-        <button class="filter-btn" data-filter="highpressure" aria-pressed="false">High-Pressure</button>
-        <button class="filter-btn" data-filter="centrifugal" aria-pressed="false">Centrifugal</button>
-        <button class="filter-btn" data-filter="drum" aria-pressed="false">Drum &amp; Dosing</button>
-        <button class="filter-btn" data-filter="gear" aria-pressed="false">Gear Pumps</button>
+        <button class="filter-btn" data-filter="inverter" aria-pressed="false">Inverter</button>
+        <button class="filter-btn" data-filter="ups" aria-pressed="false">UPS</button>
+        <button class="filter-btn" data-filter="lithium" aria-pressed="false">Lithium</button>
+        <button class="filter-btn" data-filter="solar" aria-pressed="false">Solar</button>
+        <button class="filter-btn" data-filter="industrial" aria-pressed="false">Industrial</button>
+        <button class="filter-btn" data-filter="automotive" aria-pressed="false">Automotive</button>
       </div>
-
-      <div class="container product-tools" aria-label="Product tools">
-        <a class="btn btn--secondary btn--sm" href="{{ url_for('catalogue_page') }}">View full catalogue</a>
-        <a class="btn btn--secondary btn--sm" href="{{ url_for('product_compare') }}">Compare products</a>
-        <a class="btn btn--secondary btn--sm" href="{{ url_for('pump_finder') }}">Pump finder</a>
+      <div class="product-tools" aria-label="Battery tools">
+        <a class="btn btn--secondary btn--sm" href="{{ url_for('product_compare') }}">Compare batteries</a>
+        <a class="btn btn--secondary btn--sm" href="{{ url_for('battery_finder') }}">Battery finder</a>
       </div>
       <div class="product-search-wrap" role="search">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search"
-               class="product-search-input"
-               id="product-search"
-               placeholder="Search products…"
-               aria-label="Search products"
-               autocomplete="off">
+        <input type="search" class="product-search-input" id="product-search" placeholder="Search batteries…" aria-label="Search batteries" autocomplete="off">
       </div>
     </div>
   </div>
 </div>
-
-<!-- Products Grid -->
 <section class="products-section" id="products-section" style="padding: var(--space-3xl) 0 var(--space-5xl);">
   <div class="container">
-    <div class="product-grid" id="product-grid" aria-live="polite" aria-label="Product list">
+    <div class="product-grid" id="product-grid" aria-live="polite" aria-label="Battery list">
       {% for product in products %}
-      {% set product_webp = product.img.rsplit('.', 1)[0] ~ '.webp' %}
-      <article class="product-card"
-               data-category="{{ product.category_filter if product.category_filter else product.category | lower | replace(' ', '') }}"
-               data-name="{{ product.name | lower }}"
-               data-desc="{{ product.description | lower }}"
-               id="product-card-{{ product.id }}"
-               aria-label="{{ product.name }}">
-        <a href="{{ url_for('product_detail', product_id=product.id) }}"
-           class="product-card-link"
-           tabindex="-1"
-           aria-hidden="true">
-          <div class="product-card-image">
-            <picture>
-              <source srcset="{{ url_for('static', filename=product_webp) }}" type="image/webp">
-              <img src="{{ url_for('static', filename=product.img) }}"
-                   alt="{{ product.name }}"
-                   loading="lazy"
-                   decoding="async">
-            </picture>
-          </div>
+      <article class="product-card" data-category="{{ product.category_filter }}" data-name="{{ product.name|lower }}" data-desc="{{ product.description|lower }}" id="product-card-{{ product.id }}" aria-label="{{ product.name }}">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
+          <div class="product-card-image"><img src="{{ url_for('static', filename=product.img) }}" alt="" loading="lazy" decoding="async"></div>
         </a>
         <div class="product-card-body">
           <p class="product-card-category">{{ product.category }}</p>
-          <h2 class="product-card-title" style="font-size: 0.95rem;">
-            <a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a>
-          </h2>
+          <h2 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
           <p class="product-card-desc">{{ product.description }}</p>
-          {% if product.construction_materials %}
-          <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: var(--space-sm);">
-            Materials: {{ product.construction_materials | join(', ') }}
-          </p>
-          {% endif %}
           <div class="product-card-footer">
             <span class="product-price">{{ product.price }}</span>
-            <div style="display:flex; gap: 0.4rem;">
-              <a href="{{ url_for('product_detail', product_id=product.id) }}"
-                 class="btn btn--secondary btn--sm"
-                 aria-label="View details for {{ product.name }}">Details</a>
-              <a href="{{ url_for('request_quote') }}?product={{ product.name | urlencode }}"
-                 class="btn btn--primary btn--sm"
-                 aria-label="Request quote for {{ product.name }}">Quote</a>
+            <div style="display:flex; gap:0.4rem;">
+              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--sm">Details</a>
+              <a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--primary btn--sm">Quote</a>
             </div>
           </div>
         </div>
       </article>
       {% endfor %}
     </div>
-
-    <!-- No Results -->
-    <div id="no-results-message"
-         role="status"
-         aria-live="polite"
-         style="display: none; text-align: center; padding: var(--space-4xl) 0; color: var(--muted);">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto var(--space-md); opacity: 0.4;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <p style="font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: var(--space-sm);">No products found</p>
-      <p style="font-size: 0.88rem;">Try a different category filter or search term.</p>
+    <div id="no-results-message" role="status" aria-live="polite" style="display:none; text-align:center; padding:var(--space-4xl) 0; color:var(--muted);">
+      <p style="font-size:1rem; font-weight:600; color:var(--text);">No batteries found</p>
+      <p>Try a different category or search term.</p>
     </div>
-
-    <!-- Product count status -->
-    <p id="product-count" style="text-align: center; margin-top: var(--space-xl); font-size: 0.82rem; color: var(--muted);"
-       aria-live="polite">
-      Showing all {{ products|length }} products
-    </p>
+    <p id="product-count" style="text-align:center; margin-top:var(--space-xl); font-size:0.82rem; color:var(--muted);" aria-live="polite">Showing all {{ products|length }} batteries</p>
   </div>
 </section>
-
-<!-- CTA -->
-<section class="cta-banner" id="products-cta" style="padding: var(--space-4xl) 0;">
+<section class="cta-banner" id="products-cta">
   <div class="container">
-    <h2>Can't Find What You Need?</h2>
-    <p>Describe your application requirements and our team will identify suitable pump options from the BSK range.</p>
+    <h2>Need help choosing a battery?</h2>
+    <p>Send your UPS or inverter model, existing battery details and expected backup time. We will help check suitable options.</p>
     <div class="cta-actions">
       <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
+      <a href="{{ url_for('battery_finder') }}" class="btn btn--ghost btn--lg">Find a Battery</a>
     </div>
   </div>
 </section>
-
 {% endblock %}

@@ -1,246 +1,77 @@
 {% extends "base.html" %}
-
 {% set active_page = "quote" %}
-
-{% block title %}Request a Quote — AXFLO Pump Solution India{% endblock %}
-{% block meta_description %}Request a technical quotation for industrial pumps from AXFLO Pump Solution. Describe your application requirements and we will identify suitable options from the BSK range.{% endblock %}
-{% block canonical %}https://www.axflo.in/request-quote{% endblock %}
-{% block og_url %}https://www.axflo.in/request-quote{% endblock %}
-
-{% block structured_data %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.axflo.in/" },
-    { "@type": "ListItem", "position": 2, "name": "Request a Quote", "item": "https://www.axflo.in/request-quote" }
-  ]
-}
-</script>
-{% endblock %}
-
+{% block title %}Request a Product Quote | Costa Power{% endblock %}
+{% block meta_description %}Request pricing and availability for inverter, UPS, solar, lithium or industrial batteries. Share your system details for a compatibility check.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/request-quote{% endblock %}
+{% block og_url %}https://www.upsbatteriesindia.com/request-quote{% endblock %}
 {% block content %}
-
-<section class="page-head" id="quote-head">
+<section class="page-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>Request a Quote</span>
-    </nav>
-    <h1>Request a Quote</h1>
-    <p class="subtitle">Describe your application and product requirements. We will respond within one business day with suitable options and pricing information.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Request a Quote</span></nav>
+    <h1>Tell us what you need powered</h1>
+    <p class="subtitle">Share your battery and backup requirements. We will follow up to confirm suitable options, availability and pricing.</p>
   </div>
 </section>
-
-<section class="quote-section" id="quote-section" style="padding: var(--space-3xl) 0 var(--space-5xl);">
+<section class="quote-section" style="padding:var(--space-3xl) 0 var(--space-5xl);">
   <div class="container--narrow">
-    <div class="quote-form-wrap" id="quote-form-wrap">
-
+    <div class="quote-form-wrap">
       {% if success %}
-      <div class="success-message" id="quote-success-msg" role="alert">
-        <div class="success-icon" aria-hidden="true">✓</div>
-        <div class="success-content">
-          <h4>Quote Request Received</h4>
-          <p>Our team will review your requirements and respond within one business day with suitable product options and pricing.</p>
-        </div>
-      </div>
+      <div class="success-message" role="alert"><div class="success-icon" aria-hidden="true">✓</div><div class="success-content"><h4>Quote request received</h4><p>Thank you. Our team will review your requirements and contact you.</p></div></div>
       {% endif %}
-
-      <form class="contact-form" method="post" id="quote-form" novalidate>
-
-        <!-- SECTION: Contact Details -->
-        <fieldset style="border: none; padding: 0; margin: 0 0 var(--space-xl) 0;">
-          <legend style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--border); width: 100%;">Contact Information</legend>
+      <form class="contact-form" method="post" id="quote-form">
+        <fieldset class="battery-form-fieldset">
+          <legend>Contact details</legend>
           <div class="form-row">
-            <div class="form-group" id="fg-name">
-              <label for="name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
-              <input type="text" id="name" name="name"
-                     placeholder="Your full name"
-                     required autocomplete="name" aria-required="true">
-            </div>
-            <div class="form-group" id="fg-company">
-              <label for="company">Company Name <span class="optional-label">(optional)</span></label>
-              <input type="text" id="company" name="company"
-                     placeholder="Your company or organisation"
-                     autocomplete="organization">
-            </div>
+            <div class="form-group"><label for="name">Full name <span class="required-mark">*</span></label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
+            <div class="form-group"><label for="company">Company <span class="optional-label">(optional)</span></label><input id="company" name="company" autocomplete="organization" placeholder="Company or organisation"></div>
           </div>
           <div class="form-row">
-            <div class="form-group" id="fg-email">
-              <label for="email">Business Email <span class="required-mark" aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email"
-                     placeholder="your@company.com"
-                     required autocomplete="email" aria-required="true">
-            </div>
-            <div class="form-group" id="fg-phone">
-              <label for="phone">Phone Number <span class="optional-label">(optional)</span></label>
-              <input type="tel" id="phone" name="phone"
-                     placeholder="+91 81085 44045"
-                     autocomplete="tel">
-            </div>
+            <div class="form-group"><label for="email">Email <span class="required-mark">*</span></label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+            <div class="form-group"><label for="phone">Phone <span class="optional-label">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
           </div>
         </fieldset>
-
-        <!-- SECTION: Product Selection -->
-        <fieldset style="border: none; padding: 0; margin: 0 0 var(--space-xl) 0;">
-          <legend style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--border); width: 100%;">Products of Interest</legend>
+        <fieldset class="battery-form-fieldset">
+          <legend>Battery options</legend>
           <div class="form-group">
-            <label id="products-label">Select one or more products <span class="required-mark" aria-hidden="true">*</span></label>
-            <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: var(--space-md);">Select all that apply, or describe in the enquiry details below if unsure.</p>
-            <div class="product-checklist" role="group" aria-labelledby="products-label" id="product-checklist">
+            <span class="form-field-label">Choose products you're interested in</span>
+            <div class="product-checklist" role="group" aria-label="Battery products">
               {% for product in products %}
-              <label class="product-check-item" id="check-item-{{ product.id }}">
-                <input type="checkbox" name="products" value="{{ product.name }}"
-                  {% if request.args.get('product') == product.name %}checked{% endif %}>
-                {{ product.name }}
-              </label>
+              <label class="product-check-item"><input type="checkbox" name="products" value="{{ product.name }}" {% if request.args.get('product') == product.name %}checked{% endif %}>{{ product.name }}</label>
               {% endfor %}
             </div>
           </div>
-        </fieldset>
-
-        <!-- SECTION: Application Details -->
-        <fieldset style="border: none; padding: 0; margin: 0 0 var(--space-xl) 0;">
-          <legend style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--border); width: 100%;">Application Details <span style="font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 0.75rem;">(provide as much detail as available)</span></legend>
-
           <div class="form-row">
-            <div class="form-group">
-              <label for="industry">Industry <span class="optional-label">(optional)</span></label>
+            <div class="form-group"><label for="industry">Application</label>
               <select id="industry" name="industry">
-                <option value="">Select industry…</option>
-                <option value="chemical-processing">Chemical Processing</option>
-                <option value="pharmaceuticals">Pharmaceuticals</option>
-                <option value="food-beverage">Food &amp; Beverage</option>
-                <option value="paint-coatings">Paints &amp; Coatings</option>
-                <option value="mining">Mining &amp; Dewatering</option>
-                <option value="manufacturing">General Manufacturing</option>
-                <option value="water-treatment">Water &amp; Effluent Treatment</option>
+                <option value="">Select an application…</option>
+                <option value="home-office-backup">Home &amp; office backup</option>
+                <option value="data-centres">Data centres &amp; IT</option>
+                <option value="solar-energy">Solar energy</option>
+                <option value="telecom-infrastructure">Telecom &amp; infrastructure</option>
+                <option value="mobility">Mobility &amp; vehicles</option>
                 <option value="other">Other</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="fluid">Fluid / Material to be Pumped <span class="optional-label">(optional)</span></label>
-              <input type="text" id="fluid" name="fluid"
-                     placeholder="e.g. sulphuric acid, water, paint, powder">
-            </div>
+            <div class="form-group"><label for="system_voltage">System voltage</label><input id="system_voltage" name="system_voltage" placeholder="e.g. 12 V, 48 V"></div>
           </div>
-
           <div class="form-row">
-            <div class="form-group">
-              <label for="flow_rate">Required Flow Rate <span class="optional-label">(optional)</span></label>
-              <input type="text" id="flow_rate" name="flow_rate"
-                     placeholder="e.g. 50 L/min, 10 m³/hr">
-            </div>
-            <div class="form-group">
-              <label for="pressure">Required Discharge Pressure <span class="optional-label">(optional)</span></label>
-              <input type="text" id="pressure" name="pressure"
-                     placeholder="e.g. 6 bar, 60 m head">
-            </div>
+            <div class="form-group"><label for="capacity">Battery capacity or model</label><input id="capacity" name="capacity" placeholder="e.g. Ah rating or model from label"></div>
+            <div class="form-group"><label for="backup_time">Desired backup time</label><input id="backup_time" name="backup_time" placeholder="e.g. 2 hours"></div>
           </div>
-
           <div class="form-row">
-            <div class="form-group">
-              <label for="temperature">Operating Temperature <span class="optional-label">(optional)</span></label>
-              <input type="text" id="temperature" name="temperature"
-                     placeholder="e.g. 25 °C, up to 80 °C">
-            </div>
-            <div class="form-group">
-              <label for="quantity">Quantity Required <span class="optional-label">(optional)</span></label>
-              <input type="text" id="quantity" name="quantity"
-                     placeholder="e.g. 2 units, 1 set">
-            </div>
+            <div class="form-group"><label for="quantity">Quantity</label><input id="quantity" name="quantity" placeholder="Number of batteries or sets"></div>
+            <div class="form-group"><label for="application">Equipment / load details</label><input id="application" name="application" value="{{ request.args.get('application', '') }}" placeholder="UPS, inverter, appliances or equipment"></div>
           </div>
-
-          <div class="form-group" id="fg-details">
-            <label for="details">Enquiry Details &amp; Additional Requirements <span class="required-mark" aria-hidden="true">*</span></label>
-            <textarea id="details" name="details" rows="5"
-                      placeholder="Describe your application, any specific material requirements, timeline, or other details that will help us prepare a relevant quotation…"
-                      required aria-required="true"></textarea>
-          </div>
+          <div class="form-group"><label for="details">Additional requirements <span class="required-mark">*</span></label><textarea id="details" name="details" rows="5" required placeholder="Share the equipment make/model, current battery label, installation constraints or anything else we should know."></textarea></div>
         </fieldset>
-
-        <!-- Privacy Consent -->
-        <div class="form-group" style="display: flex; align-items: flex-start; gap: var(--space-sm);">
-          <input type="checkbox" id="privacy-consent" name="privacy_consent" required
-                 style="width: auto; margin-top: 2px; accent-color: var(--primary);"
-                 aria-required="true">
-          <label for="privacy-consent" style="font-weight: 400; font-size: 0.83rem; color: var(--muted); cursor: pointer;">
-            I agree to the <a href="{{ url_for('privacy_policy') }}" target="_blank">Privacy Policy</a> and consent to AXFLO Pump Solution using this information to respond to my quotation request. <span class="required-mark" aria-hidden="true">*</span>
-          </label>
+        <div class="form-group battery-consent">
+          <input type="checkbox" id="privacy-consent" name="privacy_consent" required>
+          <label for="privacy-consent">I agree to the <a href="{{ url_for('privacy_policy') }}" target="_blank">Privacy Policy</a> and consent to Costa Power Industries using this information to respond to my enquiry.</label>
         </div>
-
-        <div class="form-actions" style="margin-top: var(--space-lg);">
-          <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; justify-content: center;" id="submit-quote-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Submit Quote Request
-          </button>
-        </div>
-        <p class="form-privacy-note" style="text-align: center; margin-top: var(--space-md);">
-          No purchase obligation. We will respond within one business day.
-        </p>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%; justify-content:center;">Send Quote Request</button>
+        <p class="form-privacy-note">Specifications and compatibility are confirmed for the selected battery model before purchase.</p>
       </form>
-
     </div>
   </div>
 </section>
-
-{% endblock %}
-
-{% block extra_scripts %}
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  // Auto-check product from URL param
-  const params = new URLSearchParams(window.location.search);
-  const productParam = params.get('product');
-  if (productParam) {
-    document.querySelectorAll('#product-checklist input[type="checkbox"]').forEach(function (cb) {
-      if (cb.value === productParam) {
-        cb.checked = true;
-        var item = cb.closest('.product-check-item');
-        if (item) item.classList.add('checked');
-      }
-    });
-  }
-
-  // Form validation
-  var form = document.getElementById('quote-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      var checked = form.querySelectorAll('input[name="products"]:checked');
-      var details = document.getElementById('details');
-      var consent = document.getElementById('privacy-consent');
-      var errors = [];
-
-      if (checked.length === 0 && details && !details.value.trim()) {
-        errors.push('Please select at least one product or describe your requirements.');
-      }
-      if (consent && !consent.checked) {
-        errors.push('Please accept the privacy policy to submit your request.');
-      }
-
-      if (errors.length > 0) {
-        e.preventDefault();
-        alert(errors.join('\n'));
-      }
-    });
-  }
-
-  // Checkbox visual state
-  document.querySelectorAll('.product-check-item').forEach(function (item) {
-    var cb = item.querySelector('input[type="checkbox"]');
-    if (!cb) return;
-    if (cb.checked) item.classList.add('checked');
-    item.addEventListener('click', function (e) {
-      if (e.target === cb) return;
-      cb.checked = !cb.checked;
-      item.classList.toggle('checked', cb.checked);
-    });
-    cb.addEventListener('change', function () {
-      item.classList.toggle('checked', cb.checked);
-    });
-  });
-});
-</script>
 {% endblock %}

@@ -1,58 +1,51 @@
 {% extends "base.html" %}
-
-{% set active_page = "resources" %}
-
-{% block title %}Axflo AODD Product Catalogue — AXFLO Pump Solution{% endblock %}
-{% block meta_description %}Browse the verified Axflo AODD catalogue index, BSK pump families, applications, materials, accessories, and installation references.{% endblock %}
-
+{% set active_page = "portfolio" %}
+{% block title %}UPS, Batteries, Inverters &amp; Services | Costa Power{% endblock %}
+{% block meta_description %}Explore Costa Power's portfolio: UPS systems, batteries, inverters, voltage stabilizers, maintenance and critical facility support.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/catalogue{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Catalogue</span>
-    </nav>
-    <h1>Axflo AODD Product Catalogue</h1>
-    <p class="subtitle">The complete {{ catalogue.page_count }}-page catalogue is the source for model families, technical tables, diagrams, and performance curves.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Power Portfolio</span></nav>
+    <h1>Power systems, batteries &amp; support</h1>
+    <p class="subtitle">Explore Costa Power's equipment and service categories. Share your application and site requirements to check exact product models, compatibility and availability.</p>
   </div>
 </section>
-
-<section style="padding: var(--space-4xl) 0;">
+<section class="power-portfolio-section">
   <div class="container">
-    <div class="catalogue-actions">
-      <a class="btn btn--primary btn--lg" href="{{ url_for('static', filename=catalogue.source_file) }}" download>Download complete catalogue (PDF)</a>
-      <a class="btn btn--secondary btn--lg" href="{{ url_for('products_page') }}">Browse product families</a>
-      <a class="btn btn--secondary btn--lg" href="{{ url_for('pump_finder') }}">Find a pump</a>
-    </div>
-
-    <div class="catalogue-grid">
-      {% for section in catalogue.sections %}
-      <article class="catalogue-card">
-        <span class="catalogue-page">Source page{% if section.printed_pages|length > 1 %}s{% endif %}: {{ section.printed_pages|join(', ') }}</span>
-        <h2>{{ section.title }}</h2>
-        <p>{{ section.summary }}</p>
-        <a href="{{ url_for('static', filename=catalogue.source_file) }}#page={{ section.pdf_pages[0] }}">Open source page {{ section.pdf_pages[0] }}</a>
+    <div class="power-portfolio-grid">
+      {% for item in catalogue.portfolio %}
+      <article class="power-portfolio-card" id="{{ item.id }}">
+        <div class="power-portfolio-card-top">
+          <span class="power-portfolio-number">{{ "%02d"|format(loop.index) }}</span>
+          <span class="power-portfolio-mark" aria-hidden="true">ϟ</span>
+        </div>
+        <h2>{{ item.name }}</h2>
+        <p>{{ item.summary }}</p>
+        <h3>Product &amp; service categories</h3>
+        <ul class="power-portfolio-list">
+          {% for offering in item.offerings %}<li>{{ offering }}</li>{% endfor %}
+        </ul>
+        {% if item.brands %}
+        <h3>Brand enquiries</h3>
+        <div class="power-brand-list">
+          {% for brand in item.brands %}<span>{{ brand }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        <a href="{{ url_for('request_quote') }}?application={{ item.name|urlencode }}" class="btn btn--secondary btn--sm">Enquire about {{ item.name }}</a>
       </article>
       {% endfor %}
     </div>
-
-    <div class="catalogue-split">
-      <section class="catalogue-panel">
-        <h2>Product families</h2>
-        {% for family in catalogue.families %}
-        <div class="family-row">
-          <div><strong>{{ family.name }}</strong><span>Source pages {{ family.source_pages|join(', ') }}</span></div>
-          {% if family.models %}<span class="family-models">{{ family.models|join(' · ') }}</span>{% endif %}
-        </div>
-        {% endfor %}
-      </section>
-      <section class="catalogue-panel">
-        <h2>Materials and accessories</h2>
-        <h3>Wear-part materials</h3>
-        <p>{{ catalogue.wear_part_materials|join(', ') }}</p>
-        <h3>Common accessories</h3>
-        <p>{{ catalogue.accessories|join(', ') }}</p>
-        <p class="catalogue-note">{{ catalogue.verification_note }}</p>
-      </section>
+    <p class="power-portfolio-note">{{ catalogue.brand_note }}</p>
+  </div>
+</section>
+<section class="cta-banner">
+  <div class="container">
+    <h2>Need a solution for a complete site?</h2>
+    <p>Tell us what equipment you need to protect, your power requirements and location. We can discuss the next steps for a product or service enquiry.</p>
+    <div class="cta-actions">
+      <a href="{{ url_for('contact') }}" class="btn btn--white btn--lg">Discuss Your Requirements</a>
+      <a href="{{ url_for('request_quote') }}" class="btn btn--ghost btn--lg">Request a Quote</a>
     </div>
   </div>
 </section>

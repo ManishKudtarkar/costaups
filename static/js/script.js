@@ -1,5 +1,5 @@
 /* ============================================================
-   AXFLO Pump Solution — Main JavaScript v11.0
+   Costa Power — Main JavaScript v12.0
    Mobile nav, header scroll, product filters + search,
    lazy backgrounds, scroll reveal, back-to-top,
    scroll progress, form validation, theme toggle,
@@ -324,13 +324,11 @@ function initRevealOnScroll() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const selectors = [
-    ".hero-copy", ".hero-products",
+    ".hero-copy", ".battery-hero-visual",
     ".product-card", ".feature-card", ".key-feature-card",
-    ".bsk-card", ".industry-card", ".resource-card",
-    ".testimonial-card",
-    ".section-head", ".selection-step", ".category-chip",
+    ".battery-application-card", ".battery-guide-grid article", ".battery-faq-grid article",
+    ".battery-use-grid a", ".section-head", ".category-chip",
     ".contact-item", ".footer-section",
-    ".event-card",
   ];
 
   const elements = document.querySelectorAll(selectors.join(", "));

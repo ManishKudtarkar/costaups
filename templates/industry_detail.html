@@ -1,104 +1,44 @@
 {% extends "base.html" %}
-
 {% set active_page = "industries" %}
-
-{% block title %}{{ industry.name }} Pumps — AXFLO Pump Solution India{% endblock %}
-{% block meta_description %}BSK pump solutions for {{ industry.name | lower }} applications. AXFLO supplies suitable pump options including {{ industry.suitable_products | join(', ') }} for {{ industry.name | lower }} fluid handling.{% endblock %}
-{% block canonical %}https://www.axflo.in/industries/{{ slug }}{% endblock %}
-
-{% block structured_data %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.axflo.in/" },
-    { "@type": "ListItem", "position": 2, "name": "Industries", "item": "https://www.axflo.in/industries" },
-    { "@type": "ListItem", "position": 3, "name": "{{ industry.name }}", "item": "https://www.axflo.in/industries/{{ slug }}" }
-  ]
-}
-</script>
-{% endblock %}
-
+{% block title %}{{ industry.name }} Power Options | Costa Power{% endblock %}
+{% block meta_description %}Explore battery options for {{ industry.name|lower }}. Review common use cases and request help checking voltage, capacity and equipment compatibility.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/industries/{{ slug }}{% endblock %}
 {% block content %}
-
-<section class="page-head" id="industry-head">
+<section class="page-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <a href="{{ url_for('industries_page') }}">Industries</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>{{ industry.name }}</span>
-    </nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><a href="{{ url_for('industries_page') }}">Applications</a><span class="sep">/</span><span>{{ industry.name }}</span></nav>
     <h1>{{ industry.headline }}</h1>
     <p class="subtitle">{{ industry.description }}</p>
   </div>
 </section>
-
-<section class="industry-detail-section" id="industry-detail">
+<section class="industry-detail-section">
   <div class="container">
     <div class="industry-detail-layout">
-
-      <div class="industry-detail-media">
-        <img src="{{ url_for('static', filename=industry.img) }}"
-             alt="{{ industry.name }} pump application"
-             loading="eager"
-             decoding="async">
-        <div class="industry-detail-media-caption">
-          <span class="industry-detail-media-dot" aria-hidden="true"></span>
-          Pump solutions for {{ industry.name | lower }} applications
-        </div>
+      <div class="industry-detail-media battery-detail-media">
+        <img src="{{ url_for('static', filename=industry.img) }}" alt="Battery backup for {{ industry.name|lower }}" loading="eager">
+        <div class="industry-detail-media-caption"><span class="industry-detail-media-dot"></span>Battery options for {{ industry.name|lower}}</div>
       </div>
-
       <div class="industry-detail-content">
-        <span class="eyebrow" style="display:inline-block; margin-bottom: var(--space-md);">{{ industry.name }}</span>
-        <h2 style="margin-bottom: var(--space-lg);">Application Overview</h2>
-        <p style="margin-bottom: var(--space-xl);">{{ industry.description }}</p>
-
-        <h3 style="font-size: 1rem; margin-bottom: var(--space-md);">Typical Applications</h3>
-        <ul style="list-style: none; margin-bottom: var(--space-xl);">
-          {% for app in industry.applications %}
-          <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; color: var(--text-secondary);">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" style="flex-shrink:0; margin-top: 2px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            {{ app }}
-          </li>
-          {% endfor %}
+        <span class="eyebrow">{{ industry.name }}</span>
+        <h2>Application overview</h2>
+        <p>{{ industry.description }}</p>
+        <h3>Common requirements</h3>
+        <ul class="battery-checklist">
+          {% for app in industry.applications %}<li>{{ app }}</li>{% endfor %}
         </ul>
-
-        <h3 style="font-size: 1rem; margin-bottom: var(--space-md);">Suitable Pump Options</h3>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--space-xl);">
-          {% for prod in industry.suitable_products %}
-          <span style="padding: 0.3rem 0.8rem; background: var(--primary-bg); border: 1px solid rgba(18,104,179,0.2); border-radius: var(--radius-full); font-size: 0.8rem; color: var(--primary); font-weight: 600;">{{ prod }}</span>
-          {% endfor %}
-        </div>
-
-        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-xl);">
-          <p style="font-size: 0.82rem; color: var(--muted); font-style: italic; margin: 0;">
-            Pump suitability for a specific chemical or process must be confirmed for the exact model,
-            construction material, and operating conditions. Contact us to verify applicability before selection.
-          </p>
-        </div>
-
-        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
-          <a href="{{ url_for('request_quote') }}" class="btn btn--primary">Request a Quote</a>
-          <a href="{{ url_for('products_page') }}" class="btn btn--secondary">Browse All Products</a>
-        </div>
+        <h3>Battery categories to consider</h3>
+        <div class="battery-tag-list">{% for product in industry.suitable_products %}<span>{{ product }}</span>{% endfor %}</div>
+        <div class="battery-safety-note">The suitable battery depends on exact equipment requirements, load profile, charging settings, installation conditions and model availability. Confirm these details before purchase or installation.</div>
+        <div class="battery-detail-actions"><a href="{{ url_for('request_quote') }}" class="btn btn--primary">Request a Quote</a><a href="{{ url_for('products_page') }}" class="btn btn--secondary">Browse Batteries</a></div>
       </div>
-
     </div>
   </div>
 </section>
-
 <section class="cta-banner">
   <div class="container">
-    <h2>Need a Pump for {{ industry.name }}?</h2>
-    <p>Share your process requirements and our team will identify suitable pump options for your application.</p>
-    <div class="cta-actions">
-      <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
-    </div>
+    <h2>Need help with {{ industry.name|lower }} backup?</h2>
+    <p>Send your equipment details and backup requirement. We can help you check matching battery options.</p>
+    <div class="cta-actions"><a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a><a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a></div>
   </div>
 </section>
-
 {% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set active_page = "products" %}
+{% block title %}Battery Finder | Costa Power{% endblock %}
+{% block meta_description %}Narrow battery options by application and use case. Check UPS, inverter, solar, lithium and industrial battery categories with Costa Power.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/battery-finder{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Battery Finder</span></nav>
+    <h1>Find a battery for your system</h1>
+    <p class="subtitle">Choose an application and add a search phrase to browse the closest matches. Final compatibility should be confirmed against your equipment.</p>
+  </div>
+</section>
+<section style="padding:var(--space-4xl) 0;">
+  <div class="container">
+    <form class="finder-form" method="get">
+      <label for="finder-category">Battery category</label>
+      <select id="finder-category" name="category">
+        <option value="">Any category</option>
+        {% for category, label in [('inverter','Inverter batteries'),('ups','UPS batteries'),('lithium','Lithium batteries'),('solar','Solar batteries'),('industrial','Industrial batteries'),('automotive','Automotive batteries')] %}
+        <option value="{{ category }}" {% if request.args.get('category') == category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <label for="finder-application">Application or keyword</label>
+      <input id="finder-application" name="application" value="{{ request.args.get('application', '') }}" placeholder="e.g. home backup, solar, server UPS">
+      <button class="btn btn--primary" type="submit">Show matching batteries</button>
+    </form>
+    {% if recommendations %}
+    <div class="product-grid finder-results">
+      {% for product in recommendations %}
+      <article class="product-card">
+        <div class="product-card-image"><img src="{{ url_for('static', filename=product.img) }}" alt="" loading="lazy"></div>
+        <div class="product-card-body">
+          <p class="product-card-category">{{ product.category }}</p>
+          <h2 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+          <p class="product-card-desc">{{ product.description }}</p>
+          <a class="btn btn--secondary btn--sm" href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}">Request a quote</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% elif request.args %}
+    <p class="empty-state">No batteries match those filters. Contact us with your equipment model, battery label and backup-time requirement.</p>
+    {% endif %}
+    <p class="battery-finder-note">Finder results are a starting point only. Check the voltage, chemistry, dimensions and charging profile required by your UPS or inverter before purchase.</p>
+  </div>
+</section>
+{% endblock %}

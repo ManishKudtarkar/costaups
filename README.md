@@ -1,4 +1,6 @@
-# axflo
+# Costa Power Industries Pvt. Ltd.
+
+Costa Power's website presents UPS systems, batteries, inverters, voltage stabilizers, maintenance and critical-facility support.
 
 ## Deploy on Vercel (Flask)
 
@@ -41,8 +43,8 @@ Important:
 
 In **Project Settings -> Domains**:
 
-1. Add your domain (example: `axflo.in`).
-2. Add `www` subdomain (example: `www.axflo.in`).
+1. Add your domain (example: `upsbatteriesindia.com`).
+2. Add the `www` subdomain (`www.upsbatteriesindia.com`).
 3. In your DNS provider, configure records exactly as shown by Vercel:
 	- Usually `A` record for apex (`@`) to `76.76.21.21`
 	- Usually `CNAME` for `www` to `cname.vercel-dns.com`

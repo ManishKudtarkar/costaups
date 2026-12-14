@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://www.axflo.in/sitemap.xml
+Disallow: /api/
+Disallow: /health
+
+Sitemap: https://www.upsbatteriesindia.com/sitemap.xml
 
 # Allow common static assets explicitly
 Allow: /static/

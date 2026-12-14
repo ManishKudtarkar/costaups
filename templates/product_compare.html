@@ -2,19 +2,19 @@
 
 {% set active_page = "products" %}
 
-{% block title %}Compare Pump Products — AXFLO Pump Solution{% endblock %}
+{% block title %}Compare Batteries — Costa Power{% endblock %}
 
 {% block content %}
 <section class="page-head">
   <div class="container">
-    <h1>Compare Pump Products</h1>
-    <p class="subtitle">Select products from the verified product data to compare applications, materials, and available specifications.</p>
+    <h1>Compare Batteries</h1>
+    <p class="subtitle">Select battery categories to compare common applications and available product details.</p>
   </div>
 </section>
 <section style="padding: var(--space-4xl) 0;">
   <div class="container">
     <form class="compare-picker" method="get">
-      <label for="compare-products">Products to compare</label>
+      <label for="compare-products">Batteries to compare</label>
       <select id="compare-products" name="product" multiple size="6">
         {% for product in products %}
         <option value="{{ product.id }}" {% if product in selected %}selected{% endif %}>{{ product.name }}</option>
@@ -29,7 +29,7 @@
         <tbody>
           <tr><th scope="row">Category</th>{% for product in selected %}<td>{{ product.category }}</td>{% endfor %}</tr>
           <tr><th scope="row">Applications</th>{% for product in selected %}<td>{{ product.applications|join(', ') }}</td>{% endfor %}</tr>
-          <tr><th scope="row">Construction materials</th>{% for product in selected %}<td>{{ product.construction_materials|join(', ') or 'Not listed' }}</td>{% endfor %}</tr>
+          <tr><th scope="row">Battery chemistry</th>{% for product in selected %}<td>{{ product.battery_chemistry|join(', ') or 'Not listed' }}</td>{% endfor %}</tr>
           {% for key in selected[0].specs.keys() %}
           <tr><th scope="row">{{ key }}</th>{% for product in selected %}<td>{{ product.specs.get(key, 'Not listed') }}</td>{% endfor %}</tr>
           {% endfor %}
@@ -37,7 +37,7 @@
       </table>
     </div>
     {% else %}
-    <p class="empty-state">Choose two or more products to compare their available data.</p>
+    <p class="empty-state">Choose batteries to compare the available product details.</p>
     {% endif %}
   </div>
 </section>

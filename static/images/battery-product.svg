@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">Battery storage product illustration</title>
+  <desc id="desc">Stylized deep blue backup battery with bright energy indicator.</desc>
+  <defs>
+    <linearGradient id="body" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#dce8f4"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#173a5e"/>
+      <stop offset="1" stop-color="#10243a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#10243a" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <ellipse cx="320" cy="404" rx="190" ry="28" fill="#10243a" opacity=".1"/>
+  <g filter="url(#shadow)" transform="translate(144 56)">
+    <path d="M56 34h240l56 30v255H56z" fill="url(#body)"/>
+    <path d="M296 34l56 30v255l-56-26z" fill="#c7d7e7"/>
+    <path d="M56 64h296v255H56z" fill="url(#face)"/>
+    <path d="M80 44h192v20H80z" fill="#c7d7e7"/>
+    <rect x="96" y="18" width="48" height="28" rx="5" fill="#193c60"/>
+    <rect x="258" y="18" width="48" height="28" rx="5" fill="#ef8f38"/>
+    <path d="M120 32h20m-10-10v20m150-10h20" stroke="#f4f8fc" stroke-width="5" stroke-linecap="round"/>
+    <rect x="86" y="98" width="236" height="130" rx="13" fill="#fff" opacity=".08" stroke="#fff" stroke-opacity=".22"/>
+    <path d="M222 111l-66 75h44l-13 48 72-83h-46z" fill="#f3a347"/>
+    <text x="204" y="273" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle">BACKUP POWER</text>
+    <circle cx="126" cy="300" r="7" fill="#4dd6a0"/>
+    <path d="M149 300h112" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M72 319h280" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  </g>
+</svg>

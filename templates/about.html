@@ -1,171 +1,60 @@
 {% extends "base.html" %}
-
 {% set active_page = "about" %}
-
-{% block title %}About AXFLO Pump Solution — BSK Fluid Technology Partner India{% endblock %}
-{% block meta_description %}AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology in India, supplying pneumatic diaphragm pumps and fluid-handling equipment to industrial customers. Learn about our business and how we work.{% endblock %}
-{% block canonical %}https://www.axflo.in/about{% endblock %}
-{% block og_url %}https://www.axflo.in/about{% endblock %}
-
-{% block structured_data %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.axflo.in/" },
-    { "@type": "ListItem", "position": 2, "name": "About", "item": "https://www.axflo.in/about" }
-  ]
-}
-</script>
-{% endblock %}
-
+{% block title %}About Costa Power | Costa Power Industries Pvt. Ltd.{% endblock %}
+{% block meta_description %}Learn about Costa Power Industries Pvt. Ltd., providing UPS, battery, inverter and power-management products and services in Mumbai and Thane.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/about{% endblock %}
+{% block og_url %}https://www.upsbatteriesindia.com/about{% endblock %}
 {% block content %}
-
-<section class="page-head" id="about-head">
+<section class="page-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>About</span>
-    </nav>
-    <h1>About AXFLO Pump Solution</h1>
-    <p class="subtitle">Authorized channel partner of BSK Fluid Technology — supplying industrial fluid-handling equipment across India.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>About Costa Power</span></nav>
+    <h1>Costa Power Industries Pvt. Ltd.</h1>
+    <p class="subtitle">Power continuity products and services for commercial, industrial and critical environments.</p>
   </div>
 </section>
-
-<section class="about-section" id="about-main">
+<section class="about-section">
   <div class="container">
-
-    <!-- Main about content -->
     <div class="about-layout">
       <div class="about-text">
-        <span class="eyebrow" style="display:inline-block; margin-bottom: var(--space-md);">Who We Are</span>
-        <h2>Connecting Indian Industry with Industrial Pump Solutions</h2>
-        <p>
-          AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology in India.
-          We supply BSK's range of pneumatic diaphragm pumps, centrifugal pumps, and fluid-handling
-          equipment to industrial customers across chemical processing, pharmaceuticals, food and
-          beverage, mining, and general manufacturing sectors.
-        </p>
-        <p>
-          Our role is to help industrial buyers identify the right pump for their application,
-          provide accurate technical information, and support the procurement and after-sales process.
-          We work with engineering teams and procurement departments to match product capabilities
-          with real process requirements.
-        </p>
-
-        <h3>What We Do</h3>
-        <p>
-          We focus on a few things: helping you understand which pump is right for your application,
-          providing technical specifications from the BSK product range, preparing quotations,
-          and helping you source spare parts and replacement components when needed.
-        </p>
-        <p>
-          We do not manufacture pumps. Our role is as a knowledgeable channel partner — someone
-          who understands the BSK product range, your industry requirements, and how to bridge the two.
-        </p>
-
-        <h3>Our Business Address</h3>
-        <p>
-          AXFLO Pump Solution<br>
-          Shop No. 2, near Motiram Dama Patil Chawl No. 3,<br>
-          Kalyan Shil Road, Sonarpada,<br>
-          Dombivli (East), Maharashtra 421204, India
-        </p>
-        <p>
-          <strong>Phone:</strong> <a href="tel:+918108544045">+91 81085 44045</a><br>
-          <strong>Email:</strong> <a href="mailto:info@axflo.in">info@axflo.in</a> &nbsp;|&nbsp; <a href="mailto:sales@axflo.in">sales@axflo.in</a>
-        </p>
+        <span class="eyebrow">About Costa Power</span>
+        <h2>Power systems for demanding operating environments</h2>
+        <p>Costa Power Industries Pvt. Ltd. works with organisations looking for UPS systems, batteries, inverters, voltage stabilizers and supporting services. The portfolio spans equipment selection, supply enquiries, installation coordination and ongoing maintenance requirements.</p>
+        <p>Each site has its own load profile, uptime targets, electrical conditions and service needs. Share the equipment model, site location and operating requirements so the team can review suitable options and confirm product availability.</p>
+        <h3>Our product and service areas</h3>
+        <ul class="battery-checklist">
+          <li>Online, offline and industrial UPS systems</li>
+          <li>UPS, inverter, tubular, SMF VRLA and lithium battery enquiries</li>
+          <li>Inverters and voltage stabilizers</li>
+          <li>AMC, equipment repair, battery replacement and site surveys</li>
+          <li>Critical facility audits, monitoring and precision cooling enquiries</li>
+        </ul>
+        <h3>Head office</h3>
+        <p>COSTA POWER INDUSTRIES PVT. LTD.<br>209, 2nd Floor, Infinity Business Park,<br>Behind Pendharkar College, MIDC Phase 1,<br>Dombivli (East), Thane 421203, Maharashtra, India</p>
+        <h3>Registered office</h3>
+        <p>E705, Lake Castle, Opposite Gauripada Lake,<br>Milindnagar, Kalyan (West), Thane 421301, Maharashtra, India</p>
       </div>
-
-      <div class="about-media">
-        <img src="{{ url_for('static', filename='images/DSC02707.JPG') }}"
-             alt="AXFLO Pump Solution showroom — Dombivli, Maharashtra"
-             loading="lazy"
-             decoding="async">
-        <p style="font-size: 0.78rem; color: var(--muted); margin-top: var(--space-sm); text-align: center;">
-          AXFLO Pump Solution, Dombivli, Maharashtra
-        </p>
+      <div class="about-media battery-about-media">
+        <img src="{{ url_for('static', filename='costa-power.svg') }}" alt="Costa Power" loading="lazy">
+        <p class="muted">Costa Power Industries Pvt. Ltd. · Dombivli, Maharashtra</p>
       </div>
     </div>
-
-    <!-- BSK Relationship section -->
-    <div class="bsk-relationship">
-      <div class="bsk-relationship-grid">
-        <div class="bsk-manufacturer-card">
-          <p style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-sm);">Manufacturer</p>
-          <p style="font-size: 1.35rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: var(--space-xs);">BSK<br>Fluid<br>Technology</p>
-          <p style="font-size: 0.72rem; color: var(--muted);">Industrial pump manufacturer</p>
-        </div>
-        <div>
-          <span class="eyebrow" style="display:inline-block; margin-bottom: var(--space-md);">Manufacturer Relationship</span>
-          <h2 style="margin-bottom: var(--space-md);">BSK Fluid Technology</h2>
-          <p>
-            BSK Fluid Technology is the manufacturer of the pump range that AXFLO distributes in India.
-            BSK designs and manufactures air-operated double diaphragm pumps, high-pressure pump series,
-            powder conveying pumps, sanitary pumps, and mining pump configurations.
-          </p>
-          <p>
-            AXFLO Pump Solution operates as an authorized channel partner for BSK Fluid Technology
-            in India. This means we are authorized to sell and support the BSK product range in the
-            Indian market.
-          </p>
-          <p style="font-size: 0.83rem; color: var(--muted); font-style: italic; padding: var(--space-sm) var(--space-md); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: var(--space-md);">
-            Note: All product names, specifications, and trademarks belong to BSK Fluid Technology.
-            AXFLO Pump Solution does not manufacture the products listed on this website.
-            Contact us to verify our current authorization and for the latest product information.
-          </p>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
-
-<!-- Core values -->
-<section class="features-section" style="padding-top: var(--space-3xl);" id="values-section">
+<section class="features-section">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">How We Work</span>
-      <h2>Our Approach</h2>
-    </div>
+    <div class="section-head"><span class="eyebrow">How we work</span><h2>Built around your power requirements</h2></div>
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
-        </div>
-        <h3>Technical Accuracy</h3>
-        <p>We provide product information from verified sources. If a specification is not confirmed, we say so rather than estimate.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <h3>Application-First</h3>
-        <p>We start with your process requirements — fluid, pressure, flow, and temperature — before recommending a product.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        </div>
-        <h3>Genuine Products</h3>
-        <p>As an authorized partner, we supply genuine BSK products. We can assist with spare parts enquiries for BSK pumps.</p>
-      </div>
+      <article class="feature-card"><h3>Application-led selection</h3><p>Share the load, backup target, site conditions and equipment details to help define a practical product enquiry.</p></article>
+      <article class="feature-card"><h3>Service enquiries</h3><p>Discuss maintenance, inspection, replacement or repair requirements for your installed power equipment.</p></article>
+      <article class="feature-card"><h3>Availability confirmation</h3><p>Product models, specifications, pricing and service coverage are confirmed for each enquiry.</p></article>
     </div>
   </div>
 </section>
-
-<!-- CTA -->
-<section class="cta-banner" id="about-cta">
+<section class="cta-banner">
   <div class="container">
-    <h2>Work With AXFLO</h2>
-    <p>Looking for industrial pump solutions for your application? Get in touch with our team to discuss your requirements.</p>
-    <div class="cta-actions">
-      <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a>
-    </div>
+    <h2>Discuss your power requirements</h2>
+    <p>Tell Costa Power about your site, equipment and uptime goals.</p>
+    <div class="cta-actions"><a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a><a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Costa Power</a></div>
   </div>
 </section>
-
 {% endblock %}

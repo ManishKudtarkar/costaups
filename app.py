@@ -33,7 +33,7 @@ def add_cache_headers(response):
 
 @app.route("/favicon.ico")
 def favicon():
-    return app.send_static_file("favicon.ico")
+    return app.send_static_file("battery-favicon.svg")
 
 
 @app.route("/robots.txt")
@@ -45,7 +45,7 @@ Allow: /
 Disallow: /api/
 Disallow: /health
 
-Sitemap: https://www.axflo.in/sitemap.xml
+Sitemap: https://www.upsbatteriesindia.com/sitemap.xml
 """
     return Response(content, mimetype="text/plain")
 
@@ -56,43 +56,32 @@ def sitemap():
     pages = []
 
     # Core pages
-    pages.append({"url": "https://www.axflo.in/",                    "priority": "1.0", "changefreq": "weekly"})
-    pages.append({"url": "https://www.axflo.in/products",             "priority": "0.9", "changefreq": "weekly"})
-    pages.append({"url": "https://www.axflo.in/catalogue",            "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/product-compare",      "priority": "0.6", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/pump-finder",          "priority": "0.7", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/about",                "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/contact",              "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/request-quote",        "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/events",               "priority": "0.7", "changefreq": "weekly"})
-    pages.append({"url": "https://www.axflo.in/industries",           "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/resources",            "priority": "0.7", "changefreq": "monthly"})
-    pages.append({"url": "https://www.axflo.in/privacy-policy",       "priority": "0.3", "changefreq": "yearly"})
-    pages.append({"url": "https://www.axflo.in/terms-of-service",     "priority": "0.3", "changefreq": "yearly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/",                    "priority": "1.0", "changefreq": "weekly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/products",             "priority": "0.9", "changefreq": "weekly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/catalogue",            "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/product-compare",      "priority": "0.6", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/battery-finder",       "priority": "0.7", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/about",                "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/contact",              "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/request-quote",        "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/industries",           "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/resources",            "priority": "0.7", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/privacy-policy",       "priority": "0.3", "changefreq": "yearly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/terms-of-service",     "priority": "0.3", "changefreq": "yearly"})
 
     # Industry detail pages
-    industry_slugs = ["chemical-processing", "pharmaceuticals", "food-and-beverage", "paint-and-coatings", "mining"]
+    industry_slugs = ["home-office-backup", "data-centres", "solar-energy", "telecom-infrastructure", "mobility"]
     for slug in industry_slugs:
-        pages.append({"url": f"https://www.axflo.in/industries/{slug}", "priority": "0.7", "changefreq": "monthly"})
+        pages.append({"url": f"https://www.upsbatteriesindia.com/industries/{slug}", "priority": "0.7", "changefreq": "monthly"})
 
     # Dynamic product pages
     products = load_products()
     for product in products:
         if product.get("id"):
             pages.append({
-                "url": f"https://www.axflo.in/product/{product['id']}",
+                "url": f"https://www.upsbatteriesindia.com/product/{product['id']}",
                 "priority": "0.8",
                 "changefreq": "monthly"
-            })
-
-    # Dynamic event pages
-    events = load_events()
-    for event in events:
-        if event.get("id"):
-            pages.append({
-                "url": f"https://www.axflo.in/event/{event['id']}",
-                "priority": "0.6",
-                "changefreq": "weekly"
             })
 
     xml = ['<?xml version="1.0" encoding="UTF-8"?>']
@@ -115,7 +104,7 @@ app.jinja_env.auto_reload = True
 
 # --- MongoDB Configuration ---
 MONGODB_URI = os.environ.get('MONGODB_URI', '').strip()
-MONGODB_DB = os.environ.get('MONGODB_DB', 'axflo')
+MONGODB_DB = os.environ.get('MONGODB_DB', 'costa_power')
 
 mongo_client = MongoClient(MONGODB_URI) if MONGODB_URI else None
 
@@ -197,7 +186,7 @@ def load_products():
         return []
 
 def load_catalogue():
-    """Loads the verified catalogue index and source-page references."""
+    """Loads the battery range index."""
     catalogue_path = os.path.join(BASE_DIR, "data", "catalogue.json")
     try:
         with open(catalogue_path, "r", encoding="utf-8") as f:
@@ -205,12 +194,9 @@ def load_catalogue():
     except (FileNotFoundError, json.JSONDecodeError) as e:
         print(f"ERROR: catalogue index unavailable: {e}")
         return {
-            "title": "Axflo AODD Product Catalogue",
-            "page_count": 23,
-            "sections": [],
-            "families": [],
-            "accessories": [],
-            "wear_part_materials": []
+            "title": "Costa Power Product Range",
+            "portfolio": [],
+            "brand_note": "Product availability and compatibility must be confirmed with Costa Power."
         }
 
 def load_events():
@@ -246,17 +232,6 @@ def get_product_by_id(product_id):
             return product
     return None
 
-def get_event_by_id(event_id):
-    """Finds a single event by its ID."""
-    events = load_events()
-    for event in events:
-        if event.get("id") is not None and int(event.get("id")) == event_id:
-            # Handle backward compatibility for image field
-            if "image" in event and "featured_image" not in event:
-                event["featured_image"] = event["image"]
-            return event
-    return None
-
 # --- Telegram Notification Function ---
 def send_telegram_message(message_text):
     """Sends a message to your Telegram bot."""
@@ -285,7 +260,8 @@ def send_telegram_message(message_text):
 @app.route("/")
 def home():
     products = load_products()
-    return render_template("index.html", products=products[:4]) # Show first 4 on home
+    portfolio = load_catalogue().get("portfolio", [])
+    return render_template("index.html", products=products[:4], portfolio=portfolio)
 
 @app.route("/products")
 def products_page():
@@ -308,8 +284,8 @@ def product_compare():
     selected = [product for product in products if product.get("id") in selected_ids]
     return render_template("product_compare.html", products=products, selected=selected)
 
-@app.route("/pump-finder")
-def pump_finder():
+@app.route("/battery-finder")
+def battery_finder():
     products = load_products()
     category = request.args.get("category", "").strip().lower()
     application = request.args.get("application", "").strip().lower()
@@ -329,10 +305,14 @@ def pump_finder():
             ]).lower()
         ]
     return render_template(
-        "pump_finder.html",
+        "battery_finder.html",
         products=products,
         recommendations=recommendations if category or application else []
     )
+
+@app.route("/pump-finder")
+def legacy_battery_finder():
+    return redirect(url_for("battery_finder"), code=301)
 
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
@@ -344,16 +324,11 @@ def product_detail(product_id):
 
 @app.route("/events")
 def events_page():
-    events = load_events()
-    return render_template("events.html", events=events)
+    return redirect(url_for("resources_page"), code=301)
 
 @app.route("/event/<int:event_id>")
 def event_detail(event_id):
-    event = get_event_by_id(event_id)
-    if event:
-        return render_template("event_detail.html", event=event)
-    else:
-        abort(404, description=f"Event with ID {event_id} not found.")
+    return redirect(url_for("resources_page"), code=301)
 
 @app.route("/about")
 def about():
@@ -372,45 +347,45 @@ def industries_page():
     return render_template("industries.html")
 
 INDUSTRY_DATA = {
-    "chemical-processing": {
-        "name": "Chemical Processing",
-        "headline": "Pumps for Chemical Processing Applications",
-        "description": "Corrosive-fluid handling requires pumps constructed from compatible wetted materials. AODD and centrifugal pump options are available in PVDF, polypropylene, and stainless steel for a wide range of chemical transfer applications.",
-        "img": "images/BSK-pump-01.jpg",
-        "applications": ["Acid transfer", "Solvent handling", "Chemical dosing", "Filter press feed", "Drum decanting"],
-        "suitable_products": ["AODD Pumps", "Centrifugal Pumps (PP/PVDF-lined)", "High-Pressure Pumps", "Drum & Container Systems"],
+    "home-office-backup": {
+        "name": "Home & Office Backup",
+        "headline": "Battery Backup for Home and Office",
+        "description": "Choose a battery around the inverter or UPS, the connected load and the backup duration you need. We can help compare compatible battery types and capacities.",
+        "img": "images/battery-product.svg",
+        "applications": ["Home inverter backup", "Office workstations", "Lighting and fans", "Routers and essential equipment"],
+        "suitable_products": ["Tubular Inverter Batteries", "Flat Plate Inverter Batteries", "SMF UPS Batteries"],
     },
-    "pharmaceuticals": {
-        "name": "Pharmaceutical Manufacturing",
-        "headline": "Hygienic Pumps for Pharmaceutical Applications",
-        "description": "FDA and 3-A compliant sanitary AODD pumps with polished stainless steel wetted parts and Tri-Clamp connections support CIP/SIP requirements in pharmaceutical manufacturing environments.",
-        "img": "images/sanitary-pump.jpg",
-        "applications": ["API transfer", "Slurry handling", "WFI distribution", "Ingredient dosing", "Viscous fluid transfer"],
-        "suitable_products": ["Sanitary Pumps (FDA/3-A)", "AODD Pumps (SS)", "Dosing & Drum Pumps"],
+    "data-centres": {
+        "name": "Data Centres & IT",
+        "headline": "UPS Battery Support for Critical IT",
+        "description": "UPS battery banks help provide backup power for servers, network equipment and critical infrastructure. Compatibility, runtime and battery-string design should be confirmed for each UPS.",
+        "img": "images/battery-product.svg",
+        "applications": ["Server rooms", "Data centre UPS systems", "Network cabinets", "Critical IT equipment"],
+        "suitable_products": ["SMF VRLA UPS Batteries", "Front Terminal UPS Batteries", "Industrial Battery Banks"],
     },
-    "food-and-beverage": {
-        "name": "Food & Beverage",
-        "headline": "Sanitary Pumps for Food & Beverage Processing",
-        "description": "Sanitary diaphragm pumps with FDA-compliant wetted materials and self-draining design support hygienic fluid transfer in food and beverage production.",
-        "img": "images/sanitary-pump.jpg",
-        "applications": ["Beverage transfer", "Sauce and paste handling", "Flavour dosing", "Syrup transfer", "CIP cleaning circuits"],
-        "suitable_products": ["Sanitary Pumps (FDA/3-A)", "AODD Pumps (SS)"],
+    "solar-energy": {
+        "name": "Solar Energy",
+        "headline": "Energy Storage for Solar Systems",
+        "description": "Solar battery storage is sized to the system architecture, daily energy use and desired autonomy. Confirm chemistry and inverter compatibility before choosing a battery.",
+        "img": "images/battery-product.svg",
+        "applications": ["Off-grid solar", "Hybrid solar backup", "Rural electrification", "Essential household loads"],
+        "suitable_products": ["Solar Deep-Cycle Batteries", "Lithium-Ion Backup Batteries", "Tubular Inverter Batteries"],
     },
-    "paint-and-coatings": {
-        "name": "Paints & Coatings",
-        "headline": "Pumps for Paint, Coatings & Adhesive Transfer",
-        "description": "Air-operated diaphragm pumps handle high-viscosity paints, coatings, and adhesives reliably without shear damage. Available in metallic and non-metallic construction.",
-        "img": "images/BSK-pump-01.jpg",
-        "applications": ["Paint transfer", "Adhesive dispensing", "Ink circulation", "Resin handling", "Coating supply"],
-        "suitable_products": ["AODD Pumps (Metallic)", "AODD Pumps (Non-Metallic)", "Drum & Container Systems"],
+    "telecom-infrastructure": {
+        "name": "Telecom & Infrastructure",
+        "headline": "Backup Batteries for Telecom Infrastructure",
+        "description": "Telecom and infrastructure backup systems depend on correctly matched battery strings, chargers and enclosures. Front-terminal and stationary options can be considered for the installation.",
+        "img": "images/battery-product.svg",
+        "applications": ["Telecom network cabinets", "Remote infrastructure", "Control systems", "Emergency communications"],
+        "suitable_products": ["Front Terminal UPS Batteries", "Industrial Battery Banks", "Lithium-Ion Backup Batteries"],
     },
-    "mining": {
-        "name": "Mining & Dewatering",
-        "headline": "Heavy-Duty Pumps for Mining Applications",
-        "description": "Mining-grade AODD pumps with flap-valve design handle abrasive slurries, solids-laden fluids, and dewatering applications in the toughest environments.",
-        "img": "images/mining-pump.jpg",
-        "applications": ["Mine dewatering", "Tailings transfer", "Slurry handling", "Concentrate pumping", "Acid mine drainage"],
-        "suitable_products": ["Mining Pumps (AODD)", "High-Pressure Pumps"],
+    "mobility": {
+        "name": "Mobility & Vehicles",
+        "headline": "Battery Options for Vehicles and Mobility",
+        "description": "Vehicle and mobility batteries must match the manufacturer's fitment, voltage, capacity and charging requirements. Share the existing battery label or equipment details to check compatibility.",
+        "img": "images/battery-product.svg",
+        "applications": ["Passenger vehicles", "Light commercial vehicles", "Selected electric mobility systems", "Fleet replacement"],
+        "suitable_products": ["Automotive Starting Batteries", "Lithium-Ion Backup Batteries"],
     },
 }
 
@@ -473,12 +448,12 @@ def request_quote():
         company = request.form.get("company", "N/A").strip()
         selected_products = request.form.getlist("products")
         details = request.form.get("details", "N/A").strip()
-        # New application-detail fields
+        # Battery requirement fields
         industry = request.form.get("industry", "").strip()
-        fluid = request.form.get("fluid", "").strip()
-        flow_rate = request.form.get("flow_rate", "").strip()
-        pressure = request.form.get("pressure", "").strip()
-        temperature = request.form.get("temperature", "").strip()
+        application = request.form.get("application", "").strip()
+        capacity = request.form.get("capacity", "").strip()
+        backup_time = request.form.get("backup_time", "").strip()
+        system_voltage = request.form.get("system_voltage", "").strip()
         quantity = request.form.get("quantity", "").strip()
 
         product_str = ", ".join(selected_products) if selected_products else "None Selected"
@@ -499,10 +474,10 @@ def request_quote():
                     "details": details,
                     "selected_products_text": product_str,
                     "industry": industry,
-                    "fluid": fluid,
-                    "flow_rate": flow_rate,
-                    "pressure": pressure,
-                    "temperature": temperature,
+                    "application": application,
+                    "capacity": capacity,
+                    "backup_time": backup_time,
+                    "system_voltage": system_voltage,
                     "quantity": quantity,
                 })
                 print("Quote request saved to MongoDB.")
@@ -515,15 +490,15 @@ def request_quote():
         # --- SEND DETAILED TELEGRAM NOTIFICATION ---
         app_details = []
         if industry: app_details.append(f"Industry: {industry}")
-        if fluid: app_details.append(f"Fluid: {fluid}")
-        if flow_rate: app_details.append(f"Flow Rate: {flow_rate}")
-        if pressure: app_details.append(f"Pressure: {pressure}")
-        if temperature: app_details.append(f"Temperature: {temperature}")
+        if application: app_details.append(f"Application: {application}")
+        if capacity: app_details.append(f"Required Capacity: {capacity}")
+        if backup_time: app_details.append(f"Backup Time: {backup_time}")
+        if system_voltage: app_details.append(f"System Voltage: {system_voltage}")
         if quantity: app_details.append(f"Quantity: {quantity}")
         app_summary = "\n".join(app_details) if app_details else "Not provided"
         product_list_md = "\n - ".join(selected_products) if selected_products else "None Selected"
         telegram_text = (
-            f"📝 *New Quote Request — AXFLO*\n\n"
+            f"📝 *New Product Enquiry — Costa Power*\n\n"
             f"*Name:* {name}\n"
             f"*Contact:* {contact_info}\n"
             f"*Company:* {company}\n\n"

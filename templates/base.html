@@ -1,411 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-
-  <title>{% block title %}AXFLO Pump Solution — BSK Fluid Technology AODD Pumps India{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}AXFLO Pump Solution is an authorized channel partner of BSK Fluid Technology in India. We supply pneumatic diaphragm pumps, centrifugal pumps, powder pumps, and fluid-handling equipment for industrial applications.{% endblock %}" />
-  <meta name="keywords" content="{% block meta_keywords %}BSK pumps India, AODD pump, pneumatic diaphragm pump, industrial pump, centrifugal pump, powder pump, AXFLO, fluid handling{% endblock %}" />
-  <meta name="author" content="AXFLO Pump Solution" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="{% block canonical %}https://www.axflo.in/{% endblock %}" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="{% block og_title %}AXFLO Pump Solution — BSK Fluid Technology Partner India{% endblock %}" />
-  <meta property="og:description" content="{% block og_description %}Authorized BSK Fluid Technology channel partner in India. Industrial pumps for chemical processing, pharmaceuticals, mining, and manufacturing.{% endblock %}" />
-  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
-  <meta property="og:url" content="{% block og_url %}https://www.axflo.in/{% endblock %}" />
-  <meta property="og:image" content="{{ url_for('static', filename='images/hero-bg.webp') }}" />
-  <meta property="og:site_name" content="AXFLO Pump Solution" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{% block tw_title %}AXFLO Pump Solution{% endblock %}" />
-  <meta name="twitter:description" content="{% block tw_description %}Authorized BSK Fluid Technology channel partner in India.{% endblock %}" />
-  <meta name="twitter:image" content="{{ url_for('static', filename='images/hero-bg.webp') }}" />
-
-  <!-- Favicon -->
-  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon" />
-  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" />
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.ico') }}" />
-
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <!-- Preload -->
-  {% block preload %}{% endblock %}
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='11.8') }}" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Structured Data -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Costa Power | UPS, Batteries &amp; Power Solutions{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Costa Power Industries provides UPS systems, batteries, inverters, voltage stabilizers and critical-power services in Mumbai and Maharashtra.{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}battery supplier India, inverter battery, UPS battery, tubular battery, SMF VRLA, solar battery, lithium battery{% endblock %}">
+  <meta name="author" content="Costa Power Industries Pvt. Ltd.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{% block canonical %}https://www.upsbatteriesindia.com/{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Costa Power | UPS, Batteries &amp; Power Solutions{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}UPS systems, batteries, inverters, voltage stabilizers and critical-power services from Costa Power.{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}https://www.upsbatteriesindia.com/{% endblock %}">
+  <meta property="og:image" content="{{ url_for('static', filename='costa-power.svg') }}">
+  <meta property="og:site_name" content="Costa Power">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}Costa Power{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_description %}UPS systems, batteries, inverters and power services from Costa Power.{% endblock %}">
+  <meta name="twitter:image" content="{{ url_for('static', filename='costa-power.svg') }}">
+  <link rel="icon" href="{{ url_for('static', filename='costa-power.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='12.0') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
 <body>
-
-  <!-- ===================== HEADER ===================== -->
   <header class="site-header {% block header_class %}{% endblock %}" id="site-header">
-    <div class="header-inner">
-
-      <!-- Brand -->
+    <div class="container header-inner">
       <div class="brand">
-        <a href="{{ url_for('home') }}" aria-label="AXFLO Pump Solution — Home">
-          <span class="brand-logo-text">Axflo Pump Solution</span>
+        <a href="{{ url_for('home') }}" aria-label="Costa Power home">
+          <span class="brand-logo-text">Costa <span>Power</span></span>
         </a>
       </div>
-
-      <!-- Desktop Navigation -->
-      <nav class="nav" id="main-nav" aria-label="Main Navigation">
-
-        <!-- Home -->
-        <div class="nav-item">
-          <a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a>
-        </div>
-
-        <!-- About -->
-        <div class="nav-item">
-          <a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a>
-        </div>
-
-        <!-- Products Mega Menu -->
-        <div class="nav-item" id="nav-products">
-          <a href="{{ url_for('products_page') }}"
-             class="nav-link {% if active_page == 'products' %}active{% endif %}"
-             aria-haspopup="true" aria-expanded="false">
-            Products
-            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M2 4l4 4 4-4"/>
-            </svg>
-          </a>
-          <div class="mega-menu" role="region" aria-label="Product categories">
-            <div class="mega-menu-header">Product Range</div>
-            <div class="mega-menu-grid mega-menu-grid--3col">
-              <a href="{{ url_for('products_page') }}?category=aodd" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>AODD Pumps</strong>
-                  <span>Air-operated double diaphragm</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}?category=powder" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Powder Pumps</strong>
-                  <span>Powder conveying &amp; transfer</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}?category=mining" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Mining Pumps</strong>
-                  <span>Dewatering &amp; slurry handling</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}?category=sanitary" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Sanitary Pumps</strong>
-                  <span>Food, pharma &amp; hygienic</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}?category=highpressure" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>High-Pressure Pumps</strong>
-                  <span>2:1 ratio booster pumps</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}?category=centrifugal" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Centrifugal Pumps</strong>
-                  <span>PP &amp; fluoropolymer-lined</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}?category=drum" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Dosing &amp; Drum Pumps</strong>
-                  <span>Drum &amp; IBC transfer systems</span>
-                </span>
-              </a>
-              <a href="{{ url_for('products_page') }}" class="mega-menu-item" style="grid-column: span 2;">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>View All Products</strong>
-                  <span>Browse the complete catalogue</span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Industries Mega Menu -->
-        <div class="nav-item" id="nav-industries">
-          <a href="{{ url_for('industries_page') }}"
-             class="nav-link {% if active_page == 'industries' %}active{% endif %}"
-             aria-haspopup="true" aria-expanded="false">
-            Industries
-            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M2 4l4 4 4-4"/>
-            </svg>
-          </a>
-          <div class="mega-menu" role="region" aria-label="Industries served">
-            <div class="mega-menu-header">Industries Served</div>
-            <div class="mega-menu-grid mega-menu-grid--2col">
-              <a href="{{ url_for('industry_detail', slug='chemical-processing') }}" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5m4 0h10m0-11v11m0 0a2 2 0 01-2 2H7a2 2 0 01-2-2"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Chemical Processing</strong>
-                  <span>Acid, solvent &amp; corrosive fluids</span>
-                </span>
-              </a>
-              <a href="{{ url_for('industry_detail', slug='pharmaceuticals') }}" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Pharmaceuticals</strong>
-                  <span>Hygienic &amp; CIP-capable systems</span>
-                </span>
-              </a>
-              <a href="{{ url_for('industry_detail', slug='food-and-beverage') }}" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Food &amp; Beverage</strong>
-                  <span>FDA-compliant pump solutions</span>
-                </span>
-              </a>
-              <a href="{{ url_for('industry_detail', slug='paint-and-coatings') }}" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2M5 21H3"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Paints &amp; Coatings</strong>
-                  <span>Viscous fluid &amp; adhesive transfer</span>
-                </span>
-              </a>
-              <a href="{{ url_for('industry_detail', slug='mining') }}" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>Mining</strong>
-                  <span>Slurry, tailings &amp; dewatering</span>
-                </span>
-              </a>
-              <a href="{{ url_for('industries_page') }}" class="mega-menu-item">
-                <span class="mega-menu-item-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-                </span>
-                <span class="mega-menu-item-text">
-                  <strong>All Industries</strong>
-                  <span>View all application areas</span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Resources -->
-        <div class="nav-item">
-          <a href="{{ url_for('resources_page') }}" class="nav-link {% if active_page == 'resources' %}active{% endif %}">Resources</a>
-        </div>
-
-        <!-- Events -->
-        <div class="nav-item">
-          <a href="{{ url_for('events_page') }}" class="nav-link {% if active_page == 'events' %}active{% endif %}">Events</a>
-        </div>
-
-        <!-- Contact -->
-        <div class="nav-item">
-          <a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a>
-        </div>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <div class="nav-item"><a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a></div>
+        <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">Batteries</a></div>
+        <div class="nav-item"><a href="{{ url_for('catalogue_page') }}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}">Power Portfolio</a></div>
+        <div class="nav-item"><a href="{{ url_for('battery_finder') }}" class="nav-link">Find a Battery</a></div>
+        <div class="nav-item"><a href="{{ url_for('industries_page') }}" class="nav-link {% if active_page == 'industries' %}active{% endif %}">Applications</a></div>
+        <div class="nav-item"><a href="{{ url_for('resources_page') }}" class="nav-link {% if active_page == 'resources' %}active{% endif %}">Battery Guide</a></div>
+        <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a></div>
+        <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a></div>
       </nav>
-
-      <!-- Header CTA & Controls -->
       <div class="header-actions">
-        <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta" id="header-quote-btn">
-          Request a Quote
-        </a>
+        <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta">Get a Quote</a>
         <button class="btn theme-toggle-btn" aria-label="Toggle colour theme" id="theme-toggle" title="Toggle dark mode">🌙</button>
         <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
       </div>
-
-    </div><!-- .header-inner -->
+    </div>
   </header>
 
-  <!-- ===================== MAIN CONTENT ===================== -->
-  <main id="main-content">
-    {% block content %}{% endblock %}
-  </main>
+  <main id="main-content">{% block content %}{% endblock %}</main>
 
-  <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
-
-        <!-- Brand Column -->
         <div class="footer-brand">
-          <a href="{{ url_for('home') }}" aria-label="AXFLO Home">
-            <span class="brand-logo-text">Axflo Pump Solution</span>
-          </a>
-          <p class="footer-description">
-            Authorized channel partner of BSK Fluid Technology in India. Supplying
-            pneumatic diaphragm pumps and fluid-handling equipment for demanding
-            industrial applications.
-          </p>
-          <div class="footer-bsk-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-            Authorized channel partner: <strong>BSK Fluid Technology</strong>
-          </div>
+          <a href="{{ url_for('home') }}"><span class="brand-logo-text">Costa <span>Power</span></span></a>
+          <p class="footer-description">COSTA POWER INDUSTRIES PVT. LTD. supplies UPS systems, batteries, inverters, stabilizers and critical-power support for business and industrial sites.</p>
           <div class="social-links">
-            <a href="https://www.linkedin.com/company/axflo-pump-solution/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="https://wa.me/918108544045" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            </a>
-            <a href="mailto:info@axflo.in" aria-label="Email" class="social-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </a>
+            <a href="https://wa.me/919820710392" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">WA</a>
+            <a href="https://www.facebook.com/costa.power.77" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">f</a>
+            <a href="https://linkedin.com/in/costa-power-19174a181" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">in</a>
+            <a href="https://www.youtube.com/channel/UCZz6Z2YEzpLmRUy9BVCcd8g?view_as=subscriber" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-link">▶</a>
+            <a href="mailto:sales@upsbatteriesindia.com" aria-label="Email" class="social-link">@</a>
           </div>
         </div>
-
-        <!-- Products Column -->
         <div class="footer-section">
-          <h4>Products</h4>
-          <nav class="footer-nav" aria-label="Product links">
-            <a href="{{ url_for('products_page') }}?category=aodd">AODD Pumps</a>
-            <a href="{{ url_for('products_page') }}?category=powder">Powder Pumps</a>
-            <a href="{{ url_for('products_page') }}?category=mining">Mining Pumps</a>
-            <a href="{{ url_for('products_page') }}?category=sanitary">Sanitary Pumps</a>
-            <a href="{{ url_for('products_page') }}?category=highpressure">High-Pressure Pumps</a>
-            <a href="{{ url_for('products_page') }}?category=centrifugal">Centrifugal Pumps</a>
-            <a href="{{ url_for('products_page') }}?category=drum">Drum &amp; Dosing Pumps</a>
+          <h4>Battery Range</h4>
+          <nav class="footer-nav" aria-label="Battery product links">
+            <a href="{{ url_for('products_page') }}?category=inverter">Inverter Batteries</a>
+            <a href="{{ url_for('products_page') }}?category=ups">UPS Batteries</a>
+            <a href="{{ url_for('products_page') }}?category=lithium">Lithium Batteries</a>
+            <a href="{{ url_for('products_page') }}?category=solar">Solar Batteries</a>
+            <a href="{{ url_for('products_page') }}?category=industrial">Industrial Batteries</a>
+            <a href="{{ url_for('products_page') }}?category=automotive">Automotive Batteries</a>
+            <a href="{{ url_for('catalogue_page') }}#ups-systems">UPS Systems</a>
+            <a href="{{ url_for('catalogue_page') }}#inverters">Inverters</a>
+            <a href="{{ url_for('catalogue_page') }}#voltage-stabilizers">Voltage Stabilizers</a>
+            <a href="{{ url_for('catalogue_page') }}#maintenance">Maintenance &amp; Field Services</a>
+            <a href="{{ url_for('catalogue_page') }}#critical-facilities">Critical Facility Support</a>
           </nav>
         </div>
-
-        <!-- Industries + Resources Column -->
         <div class="footer-section">
-          <h4>Industries</h4>
-          <nav class="footer-nav" aria-label="Industry links">
-            <a href="{{ url_for('industry_detail', slug='chemical-processing') }}">Chemical Processing</a>
-            <a href="{{ url_for('industry_detail', slug='pharmaceuticals') }}">Pharmaceuticals</a>
-            <a href="{{ url_for('industry_detail', slug='food-and-beverage') }}">Food &amp; Beverage</a>
-            <a href="{{ url_for('industry_detail', slug='paint-and-coatings') }}">Paints &amp; Coatings</a>
-            <a href="{{ url_for('industry_detail', slug='mining') }}">Mining</a>
-          </nav>
-          <h4 style="margin-top: 1.5rem;">Resources</h4>
-          <nav class="footer-nav" aria-label="Resource links">
-            <a href="{{ url_for('resources_page') }}">Technical Resources</a>
-            <a href="{{ url_for('resources_page') }}#pump-selection">Pump Selection Guide</a>
-            <a href="{{ url_for('resources_page') }}#material-compatibility">Material Compatibility</a>
-            <a href="{{ url_for('catalogue_page') }}">AODD Product Catalogue</a>
-            <a href="{{ url_for('product_compare') }}">Compare Products</a>
-            <a href="{{ url_for('pump_finder') }}">Pump Finder</a>
+          <h4>Helpful Links</h4>
+          <nav class="footer-nav" aria-label="Helpful links">
+            <a href="{{ url_for('battery_finder') }}">Battery Finder</a>
+            <a href="{{ url_for('resources_page') }}">Battery Selection Guide</a>
+            <a href="{{ url_for('catalogue_page') }}">Product Range</a>
+            <a href="{{ url_for('catalogue_page') }}">UPS, Inverters &amp; Stabilizers</a>
+            <a href="{{ url_for('home') }}#battery-faq">Battery FAQs</a>
+            <a href="{{ url_for('product_compare') }}">Compare Batteries</a>
+            <a href="{{ url_for('industries_page') }}">Applications</a>
+            <a href="{{ url_for('request_quote') }}">Request a Quote</a>
           </nav>
         </div>
-
-        <!-- Contact Column -->
         <div class="footer-section">
           <h4>Contact</h4>
           <div class="footer-contact-list">
-            <div class="footer-contact-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-              <a href="tel:+918108544045">+91 81085 44045</a>
-            </div>
-            <div class="footer-contact-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>
-                <a href="mailto:info@axflo.in">info@axflo.in</a><br>
-                <a href="mailto:sales@axflo.in">sales@axflo.in</a>
-              </span>
-            </div>
-            <div class="footer-contact-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Shop No. 2, Kalyan Shil Road, Sonarpada, Dombivli (East), Maharashtra 421204</span>
-            </div>
-            <div class="footer-contact-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>Mon–Sat: 9:00 AM – 6:00 PM</span>
-            </div>
+            <div class="footer-contact-item"><a href="tel:+919820710392">+91 98207 10392</a> · <a href="tel:+918655672283">+91 86556 72283</a></div>
+            <div class="footer-contact-item"><span><a href="mailto:sales@upsbatteriesindia.com">sales@upsbatteriesindia.com</a><br><a href="mailto:sunil@upsbatteriesindia.com">sunil@upsbatteriesindia.com</a></span></div>
+            <div class="footer-contact-item"><span>Head Office: 209, 2nd Floor, Infinity Business Park, MIDC Phase 1, Dombivli (East), Thane 421203</span></div>
+            <div class="footer-contact-item"><span>Registered Office: E705, Lake Castle, Opp. Gauripada Lake, Kalyan (West), Thane 421301</span></div>
           </div>
         </div>
-
-      </div><!-- .footer-grid -->
-
-      <!-- Footer Bottom -->
+      </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 AXFLO Pump Solution. All rights reserved.</span>
+        <span>&copy; 2026 Costa Power Industries Pvt. Ltd. All rights reserved.</span>
         <div class="footer-bottom-links">
           <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
           <a href="{{ url_for('terms_of_service') }}">Terms of Service</a>
           <a href="{{ url_for('contact') }}">Contact</a>
         </div>
       </div>
-
-    </div><!-- .container -->
+    </div>
   </footer>
-
-  <!-- ===================== FLOATING BUTTONS ===================== -->
-  <a href="https://wa.me/918108544045"
-     class="whatsapp-float"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Chat with AXFLO on WhatsApp"
-     id="whatsapp-float">
-    <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true">
-      <circle cx="12" cy="12" r="10.5" fill="#fff"/>
-      <path fill="#25D366" d="M16.65 13.82c-.25-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.57.13-.17.25-.65.8-.8.97-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.45.06-.68.32-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.59c.13.17 1.75 2.67 4.24 3.75.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/>
-    </svg>
+  <a href="https://wa.me/919820710392" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with Costa Power on WhatsApp" id="whatsapp-float">
+    <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path fill="#25D366" d="M16.65 13.82c-.25-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.57.13-.17.25-.65.8-.8.97-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.12-.12.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.45.06-.68.32-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.59c.13.17 1.75 2.67 4.24 3.75.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
   </a>
-
   <button class="back-to-top" aria-label="Back to top" id="back-to-top" title="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"/>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
-
   <div class="cookie-consent" id="cookie-consent" role="dialog" aria-label="Cookie consent" aria-live="polite" hidden>
     <div class="cookie-consent-content">
-      <p>
-        We use essential cookies and browser storage to keep AXFLO working properly and remember your preferences.
-        <a href="{{ url_for('privacy_policy') }}">Learn more in our Privacy Policy</a>.
-      </p>
+      <p>We use essential browser storage to remember your preferences. <a href="{{ url_for('privacy_policy') }}">Read our Privacy Policy</a>.</p>
       <button class="btn btn--primary btn--sm" type="button" id="cookie-accept">Accept</button>
     </div>
   </div>
-
-  <!-- ===================== SCRIPTS ===================== -->
-  <script src="{{ url_for('static', filename='js/script.js', v='11.3') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js', v='12.0') }}"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
