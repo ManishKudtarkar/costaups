@@ -2813,9 +2813,54 @@ section { padding: var(--space-4xl) 0; }
 .battery-form-fieldset { border: 0; padding: 0; margin: 0 0 var(--space-2xl); }
 .battery-form-fieldset legend { width: 100%; padding-bottom: var(--space-sm); margin-bottom: var(--space-lg); border-bottom: 1px solid var(--border); color: var(--navy); font-weight: 700; }
 .form-field-label { display: block; margin-bottom: var(--space-sm); font-size: .9rem; font-weight: 600; color: var(--navy); }
-.battery-consent { display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-lg); }
-.battery-consent input { flex: 0 0 auto; margin-top: 5px; }
-.battery-consent label { font-size: .83rem; color: var(--muted); }
+.battery-consent {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: var(--space-lg);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.battery-consent input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  padding: 0;
+  border: 1.5px solid #9aabb9;
+  border-radius: 5px;
+  background: var(--white);
+  cursor: pointer;
+  box-shadow: none;
+}
+.battery-consent input[type="checkbox"]:hover {
+  border-color: var(--primary);
+}
+.battery-consent input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(var(--primary-rgb), 0.16);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+.battery-consent input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.6-6.8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+}
+.battery-consent label {
+  display: block;
+  margin: 0;
+  font-size: .83rem;
+  line-height: 1.55;
+  color: var(--muted);
+  cursor: pointer;
+}
 .battery-about-media img { border-radius: var(--radius-xl); background: #edf3f7; }
 
 @media (max-width: 900px) {
