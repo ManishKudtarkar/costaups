@@ -2,37 +2,65 @@
 
 {% set active_page = "home" %}
 
-{% block title %}Costa Power | UPS, Batteries &amp; Power Solutions in Mumbai{% endblock %}
-{% block meta_description %}Costa Power Industries provides online and industrial UPS, batteries, inverters, stabilizers and critical-power services in Mumbai and Maharashtra.{% endblock %}
+{% block title %}UPS &amp; Battery Solutions in Mumbai &amp; Thane | Costa Power{% endblock %}
+{% block meta_description %}Find UPS systems, batteries, inverters and voltage stabilizers for business and industrial use. Contact Costa Power in Dombivli, serving Mumbai and Thane.{% endblock %}
 {% block canonical %}https://www.upsbatteriesindia.com/{% endblock %}
+{% block og_title %}UPS &amp; Battery Solutions in Mumbai &amp; Thane | Costa Power{% endblock %}
+{% block og_description %}Explore UPS systems, batteries, inverters and voltage stabilizers for commercial and industrial power requirements. Contact Costa Power in Dombivli.{% endblock %}
+{% block tw_title %}UPS &amp; Battery Solutions | Costa Power{% endblock %}
+{% block tw_description %}Explore UPS systems, batteries, inverters and voltage stabilizers for business and industrial power needs in Mumbai and Thane.{% endblock %}
 {% block header_class %}site-header-transparent{% endblock %}
 
 {% block structured_data %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Costa Power Industries Pvt. Ltd.",
-  "url": "https://www.upsbatteriesindia.com/",
-  "description": "UPS systems, batteries, inverters, voltage stabilizers and critical-power services.",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "209, 2nd Floor, Infinity Business Park, MIDC Phase 1",
-    "addressLocality": "Dombivli East",
-    "addressRegion": "Thane, Maharashtra",
-    "postalCode": "421203",
-    "addressCountry": "IN"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+91-9820710392",
-    "contactType": "sales",
-    "availableLanguage": ["English", "Hindi", "Marathi"]
-  },
-  "sameAs": [
-    "https://www.facebook.com/costa.power.77",
-    "https://linkedin.com/in/costa-power-19174a181",
-    "https://www.youtube.com/channel/UCZz6Z2YEzpLmRUy9BVCcd8g?view_as=subscriber"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.upsbatteriesindia.com/#organization",
+      "name": "Costa Power Industries Pvt. Ltd.",
+      "url": "https://www.upsbatteriesindia.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ url_for('static', filename='images/costa-power-industries.png', _external=True) }}"
+      },
+      "image": "{{ url_for('static', filename='images/costa-power-industries.png', _external=True) }}",
+      "description": "UPS systems, batteries, inverters, voltage stabilizers and critical-power services.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "209, 2nd Floor, Infinity Business Park, MIDC Phase 1",
+        "addressLocality": "Dombivli East",
+        "addressRegion": "Maharashtra",
+        "postalCode": "421203",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Mumbai" },
+        { "@type": "AdministrativeArea", "name": "Thane" },
+        { "@type": "AdministrativeArea", "name": "Maharashtra" }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-9820710392",
+        "email": "sales@upsbatteriesindia.com",
+        "contactType": "sales",
+        "availableLanguage": ["English", "Hindi", "Marathi"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/costa.power.77",
+        "https://linkedin.com/in/costa-power-19174a181",
+        "https://www.youtube.com/channel/UCZz6Z2YEzpLmRUy9BVCcd8g?view_as=subscriber"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.upsbatteriesindia.com/#website",
+      "url": "https://www.upsbatteriesindia.com/",
+      "name": "Costa Power",
+      "publisher": { "@id": "https://www.upsbatteriesindia.com/#organization" },
+      "inLanguage": "en-IN"
+    }
   ]
 }
 </script>
@@ -46,26 +74,25 @@
     <div class="hero-copy">
       <div class="hero-eyebrow">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 11l3 3L22 4"/></svg>
-        COSTA POWER INDUSTRIES PVT. LTD. · Dombivli, Maharashtra
+        UPS &amp; battery solutions · Dombivli, Mumbai &amp; Thane
       </div>
-      <h1>Power continuity for your business <span class="highlight">and critical operations.</span></h1>
-      <p class="lead">Explore UPS systems, batteries, inverters, voltage stabilizers and site-support services for commercial and industrial power requirements.</p>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="hero-stat-value">UPS</div><div class="hero-stat-label">Backup systems</div></div>
-        <div class="hero-stat"><div class="hero-stat-value">Power</div><div class="hero-stat-label">Protection products</div></div>
-        <div class="hero-stat"><div class="hero-stat-value">AMC</div><div class="hero-stat-label">Service enquiries</div></div>
-      </div>
-      <div class="hero-actions">
-        <a href="{{ url_for('catalogue_page') }}" class="btn btn--primary btn--lg">Explore Power Portfolio</a>
-        <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Talk to Costa Power</a>
-      </div>
+      <h1>UPS and battery solutions for <span class="highlight">business continuity.</span></h1>
+      <p class="lead">Commercial UPS systems, batteries, inverters and voltage stabilizers for dependable power protection across Mumbai, Thane and Maharashtra.</p>
     </div>
     <div class="battery-hero-visual">
       <div class="battery-hero-glow"></div>
-      <img src="{{ url_for('static', filename='costa-power.svg') }}" alt="Costa Power Industries" fetchpriority="high">
-      <div class="battery-hero-note"><span class="battery-pulse"></span><span><strong>Critical power support</strong><small>Products and service enquiries</small></span></div>
-      <div class="battery-hero-chip battery-chip-top">UPS · Batteries · Inverters</div>
-      <div class="battery-hero-chip battery-chip-bottom">Mumbai · Thane</div>
+      <img src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. — Market Leader in UPS" width="1600" height="595" fetchpriority="high" decoding="async">
+    </div>
+    <div class="battery-hero-details">
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-value">UPS</div><div class="hero-stat-label">Backup systems</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">Battery</div><div class="hero-stat-label">Power solutions</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">AMC</div><div class="hero-stat-label">Service enquiries</div></div>
+      </div>
+      <div class="hero-actions">
+        <a href="{{ url_for('catalogue_page') }}" class="btn btn--primary btn--lg">Explore Power Solutions</a>
+        <a href="{{ url_for('request_quote') }}" class="btn btn--ghost btn--lg">Request a Quote</a>
+      </div>
     </div>
   </div>
 </section>

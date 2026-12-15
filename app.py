@@ -33,7 +33,7 @@ def add_cache_headers(response):
 
 @app.route("/favicon.ico")
 def favicon():
-    return app.send_static_file("battery-favicon.svg")
+    return app.send_static_file("images/costa-power-mark.png")
 
 
 @app.route("/robots.txt")
