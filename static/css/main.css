@@ -375,11 +375,20 @@ section { padding: var(--space-4xl) 0; }
   text-decoration: none;
 }
 
+.site-header-transparent .brand a { background: transparent; }
+.site-header-transparent.header-scrolled .brand a { background: #fff; }
+
 .brand-logo {
   display: block;
   width: 176px;
   height: auto;
 }
+
+.brand-logo--dark { display: none; }
+.site-header-transparent .brand-logo--light { display: none; }
+.site-header-transparent .brand-logo--dark { display: block; }
+.site-header-transparent.header-scrolled .brand-logo--light { display: block; }
+.site-header-transparent.header-scrolled .brand-logo--dark { display: none; }
 
 .brand-logo-text {
   font-weight: 600;

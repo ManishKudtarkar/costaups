@@ -26,7 +26,7 @@
   <link rel="icon" href="{{ url_for('static', filename='images/costa-power-mark.png') }}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='13.4') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='13.5') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
@@ -35,7 +35,8 @@
     <div class="container header-inner">
       <div class="brand">
         <a href="{{ url_for('home') }}" aria-label="Costa Power Industries home">
-          <img class="brand-logo" src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. — Market Leader in UPS" width="1600" height="595">
+          <img class="brand-logo brand-logo--light" src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="" aria-hidden="true" width="1600" height="595">
+          <img class="brand-logo brand-logo--dark" src="{{ url_for('static', filename='images/costa-power-industries-dark-header.png') }}" alt="" aria-hidden="true" width="1600" height="595">
         </a>
       </div>
       <nav class="nav" id="main-nav" aria-label="Main navigation">
