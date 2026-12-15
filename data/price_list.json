@@ -1,0 +1,332 @@
+{
+  "price_date": "15 December 2026",
+  "tax_note": "All prices are in Indian rupees. GST at 18% is extra.",
+  "warranty_note": "Warranty periods below follow the individual product rows in the supplied price list. Its notes separately state 1 year for internal-battery UPS, which conflicts with some listed 2-year rows. Please confirm warranty with Costa Power when requesting a quote.",
+  "electrical_note": "Electrical work, input/output MCB and battery isolator are at the customer's end, as noted in the supplied list.",
+  "brands": [
+    {
+      "id": "bpe",
+      "name": "BPE",
+      "installation_note": "Installation is free up to 60KVA; above 60KVA, installation is ₹5,000 + GST.",
+      "categories": [
+        {
+          "id": "bpe-online-external",
+          "name": "Online UPS — without battery",
+          "feature_label": "Isolation",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"36VDC","model":"MF1101L3","feature":"No","price":14500,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"72VDC","model":"MF1103L6","feature":"No","price":24500,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"72VDC","model":"MF1103L6","feature":"No","price":26500,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"MF1106L16","feature":"No","price":44500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"PB1106L16","feature":"Yes","price":46500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"192VDC","model":"MF1110L16","feature":"No","price":61000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"192VDC","model":"PB1110L16","feature":"Yes","price":65000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"192VDC","model":"HXI3110L16","feature":"Yes","price":84500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*3","rating":"10KVA","voltage":"240VDC","model":"CP3310L20","feature":"Yes","price":128000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"15KVA","voltage":"240VDC","model":"HXI3115L20","feature":"Yes","price":98500,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"15KVA","voltage":"240VDC","model":"CP3315L20","feature":"Yes","price":148500,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"20KVA","voltage":"360VDC","model":"HXI3120L30","feature":"Yes","price":125000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"20KVA","voltage":"384VDC","model":"EPX3320L32","feature":"Yes","price":168000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"30KVA","voltage":"384VDC","model":"EPX3330L32","feature":"Yes","price":225000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"40KVA","voltage":"384VDC","model":"EPX3340L32","feature":"Yes","price":245000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"60KVA","voltage":"384VDC","model":"EPX3360L32","feature":"Yes","price":335000,"warranty":"2 years","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"80KVA","voltage":"384VDC","model":"EPX3380L32","feature":"Yes","price":415000,"warranty":"2 years","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"100KVA","voltage":"384VDC","model":"EPX33100L32","feature":"Yes","price":605000,"warranty":"2 years","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"120KVA","voltage":"384VDC","model":"EPX33120L32","feature":"Yes","price":695000,"warranty":"2 years","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"160KVA","voltage":"384VDC","model":"EPX33160L32","feature":"Yes","price":785000,"warranty":"2 years","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"200KVA","voltage":"384VDC","model":"EPX33200L32","feature":"Yes","price":890000,"warranty":"2 years","lead_time":"4 weeks"}
+          ]
+        },
+        {
+          "id": "bpe-online-internal",
+          "name": "Online UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"","model":"MF","feature":"Yes","battery_count":3,"price":17000,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"","model":"MF","feature":"Yes","battery_count":8,"price":28000,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"","model":"MF","feature":"Yes","battery_count":8,"price":28000,"warranty":"2 years","lead_time":"4 days"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microtek",
+      "name": "Microtek",
+      "installation_note": "Installation is free up to 60KVA; above 60KVA, installation is ₹5,000 + GST.",
+      "categories": [
+        {
+          "id": "microtek-online-external",
+          "name": "Online UPS — without battery",
+          "feature_label": "Isolation",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"36VDC","model":"MAX+","feature":"No","price":17250,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"1KVA","voltage":"36VDC","model":"MAX+","feature":"Yes","price":22000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"72VDC","model":"MAX+","feature":"No","price":25500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"72VDC","model":"MAX+","feature":"Yes","price":29000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"72VDC","model":"MAX+","feature":"No","price":30500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"72VDC","model":"MAX+","feature":"Yes","price":37500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"MAX+","feature":"No","price":55000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"5.5KVA","voltage":"192VDC","model":"IMAXX","feature":"Yes","price":67500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"7.5KVA","voltage":"192VDC","model":"IMAXX","feature":"Yes","price":75000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"192VDC","model":"MAX+","feature":"No","price":95000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"192VDC","model":"I MAXX","feature":"Yes","price":115000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"192VDC","model":"I MAXX","feature":"Yes","price":156500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*3","rating":"10KVA","voltage":"240VDC","model":"LD20000","feature":"No","price":205000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"10KVA","voltage":"384VDC","model":"I MAXX","feature":"Yes","price":204000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"15KVA","voltage":"384VDC","model":"I MAXX","feature":"Yes","price":212000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"20KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":193500,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"20KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":207500,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"20KVA","voltage":"384VDC","model":"I MAXX","feature":"Yes","price":251500,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"30KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":265000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"30KVA","voltage":"384VDC","model":"I MAXX","feature":"Yes","price":302000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"40KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":310000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"40KVA","voltage":"384VDC","model":"I MAXX","feature":"Yes","price":395000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"60KVA","voltage":"384VDC","model":"SUPER MAX","feature":"Yes","price":515000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"80KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":525000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"80KVA","voltage":"384VDC","model":"SUPER MAX","feature":"Yes","price":765000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"100KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":655000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"120KVA","voltage":"384VDC","model":"SUPER MAX","feature":"No","price":765000,"warranty":"1 year","lead_time":"3 weeks"}
+          ]
+        },
+        {
+          "id": "microtek-online-internal",
+          "name": "Online UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"","model":"MAX+IB","feature":"Yes","price":20000,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"","model":"MAX+IB","feature":"Yes","price":30500,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"","model":"MAX+IB","feature":"Yes","price":36000,"warranty":"2 years","lead_time":"4 days"}
+          ]
+        },
+        {
+          "id": "microtek-offline-internal",
+          "name": "Offline UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"600VA","voltage":"","model":"LEGEND","feature":"Yes","price":2300,"warranty":"2 years","lead_time":"1 day"},
+            {"phase":"1*1","rating":"1000VA","voltage":"","model":"LEGEND","feature":"Yes","price":4950,"warranty":"2 years","lead_time":"1 day"},
+            {"phase":"1*1","rating":"1600VA","voltage":"","model":"LEGEND","feature":"Yes","price":8000,"warranty":"2 years","lead_time":"1 day"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apc",
+      "name": "APC",
+      "installation_note": "Installation is free up to 60KVA; above 60KVA, installation is ₹5,000 + GST.",
+      "categories": [
+        {
+          "id": "apc-online-external",
+          "name": "Online UPS — without battery",
+          "feature_label": "Isolation",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"24VDC","model":"SRC1KUXI-IN","feature":"No","price":21500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"72VDC","model":"SRV2KUXI-IN","feature":"No","price":38000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"72VDC","model":"SRV3KUXI-IN","feature":"No","price":41500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"5KVA","voltage":"240DC","model":"SRV5KUXI-IN","feature":"No","price":62000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"240DC","model":"SRV6KUXI-IN","feature":"No","price":65000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"240DC","model":"SRV10KUXI-IN","feature":"No","price":125000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"240DC","model":"SRV10KUXI-IN","feature":"No","price":125000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"15KVA","voltage":"240DC","model":"SRV15KUXI-IN","feature":"No","price":185000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"15KVA","voltage":"240DC","model":"SRV15KUXI-IN","feature":"No","price":185000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*3","rating":"15KVA","voltage":"240DC","model":"SRV15KUXI-IN","feature":"No","price":185000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"20KVA","voltage":"240DC","model":"SRV20KUXI-IN","feature":"No","price":206500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"20KVA","voltage":"240DC","model":"SRV20KUXI-IN","feature":"No","price":206500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*3","rating":"20KVA","voltage":"240DC","model":"SRV20KUXI-IN","feature":"No","price":206500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*3","rating":"30KVA","voltage":"408VDC","model":"E3SUPS30KH","feature":"No","price":335000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"40KVA","voltage":"408VDC","model":"E3SUPS40KH","feature":"No","price":385000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"60KVA","voltage":"408VDC","model":"E3SUPS60KH","feature":"No","price":445000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"80KVA","voltage":"408VDC","model":"E3SUPS80KH","feature":"No","price":615000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"100KVA","voltage":"408VDC","model":"E3SUPS3100KH","feature":"No","price":715000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"120KVA","voltage":"408VDC","model":"E3SUPS3120KH","feature":"No","price":790000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"160KVA","voltage":"408VDC","model":"E3SUPS3160KH","feature":"No","price":895000,"warranty":"1 year","lead_time":"3 weeks"},
+            {"phase":"3*3","rating":"200KVA","voltage":"408VDC","model":"E3SUPS3200KH","feature":"No","price":1250000,"warranty":"1 year","lead_time":"3 weeks"}
+          ]
+        },
+        {
+          "id": "apc-online-internal",
+          "name": "Online UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"","model":"SRV1KUXI-IN","feature":"Yes","price":23000,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"","model":"SRV2KL-IN","feature":"Yes","price":40000,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"","model":"SRV3KL-IN","feature":"Yes","price":43000,"warranty":"2 years","lead_time":"4 days"}
+          ]
+        },
+        {
+          "id": "apc-offline-internal",
+          "name": "Offline UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"600VA","voltage":"","model":"BX600I-IN","feature":"Yes","price":2900,"warranty":"2 years","lead_time":"1 day"},
+            {"phase":"1*1","rating":"1000VA","voltage":"","model":"BX1100I-IN","feature":"Yes","price":7500,"warranty":"2 years","lead_time":"1 day"},
+            {"phase":"1*1","rating":"1000VA","voltage":"BA","model":"BR1000G-IN","feature":"Yes","price":12500,"warranty":"2 years","lead_time":"2 days"},
+            {"phase":"1*1","rating":"BR1500G","voltage":"","model":"BR1500G-IN","feature":"Yes","price":14500,"warranty":"2 years","lead_time":"2 days"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vertiv",
+      "name": "Vertiv",
+      "installation_note": "The source list states installation is free up to 20KVA and ₹15,000 + GST after 30KVA. Confirm the charge for ratings between 20KVA and 30KVA with Costa Power.",
+      "categories": [
+        {
+          "id": "vertiv-online-external",
+          "name": "Online UPS — without battery",
+          "feature_label": "Isolation",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"36VDC","model":"GXTMT+","feature":"No","price":18500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"72VDC","model":"GXTMT+","feature":"No","price":29500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"72VDC","model":"GXTMT+","feature":"No","price":32250,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"GXTMT+","feature":"No","price":58500,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"GXTMTX+","feature":"Yes","price":73000,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"POWER BANK","feature":"Yes","price":86500,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"6KVA","voltage":"240VDC","model":"POWER BANK RT","feature":"Yes","price":98500,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"1*1","rating":"10KVA","voltage":"192VDC","model":"GXTMT+","feature":"No","price":107500,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"240VDC","model":"GXTMT+","feature":"No","price":116000,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"240VDC","model":"ITA-2","feature":"No","price":128000,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"240VDC","model":"ITA-2","feature":"No","price":128000,"warranty":"1 year","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"192VDC","model":"S600D","feature":"Yes","price":199500,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"10KVA","voltage":"384VDC","model":"S600E","feature":"Yes","price":221500,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"20KVA","voltage":"240VDC","model":"GXTMT+","feature":"No","price":195000,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"20KVA","voltage":"384VDC","model":"ITA-2","feature":"No","price":225000,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"20KVA","voltage":"384VDC","model":"ITA-2","feature":"No","price":225000,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"20KVA","voltage":"384VDC","model":"S600E","feature":"Yes","price":305000,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"30KVA","voltage":"384VDC","model":"ITA-2","feature":"No","price":315000,"warranty":"1 year","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"30KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":415000,"warranty":"1 year","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"40KVA","voltage":"384VDC","model":"ITA-2","feature":"No","price":360000,"warranty":"1 year","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"40KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":460000,"warranty":"1 year","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"60KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":490000,"warranty":"1 year","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"80KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":690000,"warranty":"1 year","lead_time":"4 weeks"},
+            {"phase":"3*3","rating":"120KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":890000,"warranty":"1 year","lead_time":"6 weeks"},
+            {"phase":"3*3","rating":"160KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":1065000,"warranty":"1 year","lead_time":"6 weeks"},
+            {"phase":"3*3","rating":"200KVA","voltage":"384VDC","model":"HIPULSE-U","feature":"Yes","price":1250000,"warranty":"1 year","lead_time":"6 weeks"}
+          ]
+        },
+        {
+          "id": "vertiv-online-internal",
+          "name": "Online UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"","model":"GXTMT+CX","feature":"Yes","price":21800,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"","model":"GXTMT+CX","feature":"Yes","price":34500,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"","model":"GXTMT+CX","feature":"Yes","price":39000,"warranty":"2 years","lead_time":"4 days"}
+          ]
+        },
+        {
+          "id": "vertiv-offline-internal",
+          "name": "Offline UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"600VA","voltage":"","model":"ITON","feature":"Yes","price":2500,"warranty":"2 years","lead_time":"1 day"},
+            {"phase":"1*1","rating":"1000VA","voltage":"","model":"ITON","feature":"Yes","price":6200,"warranty":"2 years","lead_time":"1 day"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luminous",
+      "name": "Luminous",
+      "installation_note": "The source list states installation is free for 1KVA to 20KVA. Confirm installation scope and charges with Costa Power.",
+      "categories": [
+        {
+          "id": "luminous-online-external",
+          "name": "Online UPS — without battery",
+          "feature_label": "Isolation",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"36VDC","model":"LD1000","feature":"No","price":17250,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"1KVA","voltage":"36VDC","model":"LD1000T","feature":"Yes","price":22000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"72VDC","model":"LD2000","feature":"No","price":25500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"96VDC","model":"LD3000T","feature":"Yes","price":29000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"72VDC","model":"LD3000","feature":"No","price":30500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"96VDC","model":"LD3000T","feature":"Yes","price":37500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"192VDC","model":"LD6000","feature":"No","price":53000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"6KVA","voltage":"240DC","model":"LD6000TXR","feature":"No","price":67500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"240DC","model":"LD10000","feature":"No","price":75000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"1*1","rating":"10KVA","voltage":"240DC","model":"LD10000T","feature":"Yes","price":95000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"10KVA","voltage":"240DC","model":"LD10K3P1P","feature":"No","price":115000,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*3","rating":"10KVA","voltage":"240DC","model":"LD10K3P3P","feature":"No","price":156500,"warranty":"2 years","lead_time":"7 days"},
+            {"phase":"3*1","rating":"20KVA","voltage":"240VDC","model":"LD20000","feature":"No","price":205000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*3","rating":"20KVA","voltage":"240VDC","model":"LD20000S (3P:3P)","feature":"No","price":204000,"warranty":"2 years","lead_time":"2 weeks"},
+            {"phase":"3*1","rating":"20KVA","voltage":"240VDC","model":"LD20KT 3:1","feature":"Yes","price":212000,"warranty":"2 years","lead_time":"2 weeks"}
+          ]
+        },
+        {
+          "id": "luminous-online-internal",
+          "name": "Online UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"1KVA","voltage":"","model":"LD1000IN","feature":"Yes","price":19500,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"2KVA","voltage":"","model":"LD2000IN","feature":"Yes","price":30000,"warranty":"2 years","lead_time":"4 days"},
+            {"phase":"1*1","rating":"3KVA","voltage":"","model":"LD3000IN","feature":"Yes","price":35500,"warranty":"2 years","lead_time":"4 days"}
+          ]
+        },
+        {
+          "id": "luminous-offline-internal",
+          "name": "Offline UPS — with internal battery",
+          "feature_label": "Internal battery",
+          "products": [
+            {"phase":"1*1","rating":"600VA","voltage":"","model":"LB600PRO","feature":"Yes","price":2500,"warranty":"2 years","lead_time":"1 day"},
+            {"phase":"1*1","rating":"1000VA","voltage":"","model":"LB1000PRO","feature":"Yes","price":6200,"warranty":"2 years","lead_time":"1 day"}
+          ]
+        }
+      ]
+    }
+  ],
+  "battery_categories": [
+    {
+      "id": "exide-smf",
+      "name": "Exide SMF Batteries — 7AH to 200AH",
+      "products": [
+        {"make":"EXIDE","rating":"7AH","model":"CS 7-12","price":800,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"9AH","model":"EP 9-12","price":1200,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"12AH","model":"EP 12-12","price":1575,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"18AH","model":"EP 18-12","price":2025,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"26AH","model":"EP 26-12","price":2600,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"42AH","model":"EP 42-12","price":3700,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"65AH","model":"EP 65-12","price":5100,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"75AH","model":"EP 75-12","price":6200,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"100AH","model":"EP 100-12","price":8050,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"120AH","model":"EP 120-12","price":9250,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"150AH","model":"EP 150-12","price":12000,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"200AH","model":"EP 200-12","price":16000,"warranty":"2 years","lead_time":"3–4 days"}
+      ]
+    },
+    {
+      "id": "quanta-smf",
+      "name": "Quanta SMF Batteries — 7AH to 200AH",
+      "products": [
+        {"make":"QUANTA","rating":"7AH","model":"AL 7-12","price":850,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"9AH","model":"AL9-12","price":1250,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"12AH","model":"AL 12-12","price":1650,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"18AH","model":"AL 18-12","price":2100,"warranty":"1 year","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"26AH","model":"AL 26-12","price":1675,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"42AH","model":"AL 42-12","price":3800,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"65AH","model":"AL 65-12","price":5250,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"75AH","model":"AL 75-12","price":6400,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"100AH","model":"AL 100-12","price":8100,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"120AH","model":"AL 120-12","price":9650,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"150AH","model":"AL 150-12","price":12400,"warranty":"2 years","lead_time":"3–4 days"},
+        {"make":"QUANTA","rating":"200AH","model":"AL 200-12","price":16300,"warranty":"2 years","lead_time":"3–4 days"}
+      ]
+    },
+    {
+      "id": "exide-150-200",
+      "name": "Exide Batteries — 150AH to 200AH",
+      "products": [
+        {"make":"EXIDE","rating":"150AH","model":"6EL 150-12","price":10900,"warranty":"3 years","lead_time":"3–4 days"},
+        {"make":"EXIDE","rating":"200AH","model":"6EL 200-12","price":17250,"warranty":"4 years","lead_time":"3–4 days"}
+      ]
+    },
+    {
+      "id": "microtek-150-250",
+      "name": "Microtek Batteries — 150AH to 250AH",
+      "products": [
+        {"make":"MICROTEK","rating":"150AH","model":"DURA STRONG","price":10300,"warranty":"24+24","lead_time":"3–4 days"},
+        {"make":"MICROTEK","rating":"200AH","model":"DURA STRONG","price":14800,"warranty":"36+24","lead_time":"3–4 days"},
+        {"make":"MICROTEK","rating":"250AH","model":"DURA STRONG","price":18500,"warranty":"36+24","lead_time":"3–4 days"}
+      ]
+    }
+  ]
+}

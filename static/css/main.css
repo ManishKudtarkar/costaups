@@ -3150,3 +3150,225 @@ section { padding: var(--space-4xl) 0; }
   .hero-products { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; justify-content: center; }
 }
+
+.price-list-date {
+  margin: var(--space-md) auto 0;
+  color: rgba(255,255,255,.72);
+  font-size: .88rem;
+}
+
+.price-list-section { padding: var(--space-3xl) 0 var(--space-5xl); }
+.price-list-notices {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.price-list-notices p { font-size: .9rem; }
+.price-list-notices strong { color: var(--navy); }
+
+.price-list-index {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border);
+}
+.price-list-index > span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.price-list-index a {
+  flex: 0 0 auto;
+  padding: .45rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--navy);
+  font-size: .82rem;
+  font-weight: 600;
+}
+.price-list-index a:hover,
+.price-list-index a:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.price-list-scroll-hint { display: none; }
+
+.price-brand {
+  padding: var(--space-2xl) 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-height) + var(--space-lg));
+}
+.price-brand-heading { margin-bottom: var(--space-xl); }
+.price-brand-heading .eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  color: var(--primary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.price-brand-heading h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.price-category {
+  margin-top: var(--space-xl);
+  scroll-margin-top: calc(var(--header-height) + var(--space-lg));
+}
+.price-category h3 {
+  margin-bottom: var(--space-md);
+  font-size: 1.15rem;
+}
+.price-list-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  -webkit-overflow-scrolling: touch;
+}
+.price-list-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.price-list-table th,
+.price-list-table td {
+  padding: .78rem .9rem;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-size: .84rem;
+}
+.price-list-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--navy);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.price-list-table tbody tr:last-child th,
+.price-list-table tbody tr:last-child td { border-bottom: 0; }
+.price-list-table tbody tr:nth-child(even) { background: #f7f9fc; }
+.price-list-table tbody th {
+  color: var(--navy);
+  font-weight: 700;
+}
+.price-list-amount {
+  color: var(--primary);
+  font-weight: 800;
+}
+.price-list-detail { color: var(--muted); font-size: .77rem; }
+.price-installation-note {
+  margin-top: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  font-size: .86rem;
+}
+.price-installation-note strong { color: var(--navy); }
+.price-list-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-top: var(--space-3xl);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-lg);
+  background: var(--navy);
+}
+.price-list-cta h2 { margin-bottom: var(--space-xs); color: #fff; font-size: 1.35rem; }
+.price-list-cta p { color: rgba(255,255,255,.75); font-size: .9rem; }
+.price-list-cta .btn { flex: 0 0 auto; }
+
+@media (max-width: 640px) {
+  .price-list-section { padding: var(--space-2xl) 0 var(--space-3xl); }
+  .price-list-notices { padding: var(--space-md); }
+  .price-list-notices p { font-size: .84rem; }
+  .price-list-index {
+    overflow-x: auto;
+    margin-right: calc(var(--space-md) * -1);
+    padding: 0 var(--space-md) var(--space-md) 0;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .price-list-scroll-hint {
+    display: block;
+    margin: calc(var(--space-sm) * -1) 0 var(--space-md);
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  .price-brand { padding: var(--space-xl) 0; }
+  .price-brand-heading { margin-bottom: var(--space-lg); }
+  .price-category h3 { font-size: 1.02rem; }
+  .price-list-table { min-width: 790px; }
+  .price-list-table th,
+  .price-list-table td { padding: .68rem .72rem; font-size: .8rem; }
+  .price-list-table thead th:first-child {
+    left: 0;
+    z-index: 3;
+  }
+  .price-list-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--white);
+  }
+  .price-list-table tbody tr:nth-child(even) th { background: #f7f9fc; }
+  .price-installation-note { padding: var(--space-md); font-size: .82rem; }
+  .price-list-cta { align-items: stretch; flex-direction: column; padding: var(--space-lg); }
+}
+
+@media (min-width: 901px) and (max-width: 1120px) {
+  .nav { display: none; }
+  .nav-toggle { display: flex; }
+  .nav.nav-visible {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    gap: var(--space-xs);
+    padding: var(--space-lg);
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+    z-index: calc(var(--z-header) - 1);
+  }
+  .site-header-transparent .nav.nav-visible .nav-link,
+  .site-header-transparent .nav.nav-visible .nav-item > a {
+    color: var(--text);
+    text-shadow: none;
+  }
+  .site-header-transparent .nav.nav-visible .nav-link:hover,
+  .site-header-transparent .nav.nav-visible .nav-item > a:hover,
+  .site-header-transparent .nav.nav-visible .nav-link.active,
+  .site-header-transparent .nav.nav-visible .nav-item > a.active { color: var(--primary); }
+  .nav-item > a,
+  .nav-link {
+    padding: var(--space-md);
+    font-size: 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+  }
+  .nav-item > a:hover,
+  .nav-link:hover { border-color: var(--border); }
+  .mega-menu { display: none !important; }
+  .nav-chevron { display: none; }
+}

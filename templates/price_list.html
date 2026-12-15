@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% set active_page = "prices" %}
+
+{% block title %}UPS &amp; Battery Price List | Costa Power{% endblock %}
+{% block meta_description %}Compare UPS and battery prices from Costa Power in Dombivli, serving Mumbai and Thane. Browse models, warranties and lead times; GST extra.{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com/price-list{% endblock %}
+{% block og_title %}UPS &amp; Battery Price List | Costa Power{% endblock %}
+{% block og_description %}Compare published UPS and battery models, prices, warranty periods and lead times from Costa Power.{% endblock %}
+{% block og_url %}https://www.upsbatteriesindia.com/price-list{% endblock %}
+{% block tw_title %}UPS &amp; Battery Price List | Costa Power{% endblock %}
+{% block tw_description %}Compare UPS and battery prices, models, warranties and lead times from Costa Power.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Price List</span>
+    </nav>
+    <h1>UPS &amp; battery price list</h1>
+    <p class="subtitle">Compare published models, prices, warranty periods and lead times across leading UPS and battery brands.</p>
+    <p class="price-list-date">Price list dated {{ price_list.price_date }}</p>
+  </div>
+</section>
+
+<section class="price-list-section">
+  <div class="container">
+    <aside class="price-list-notices" aria-label="Price list terms">
+      <p><strong>Prices:</strong> {{ price_list.tax_note }}</p>
+      <p><strong>Warranty:</strong> {{ price_list.warranty_note }}</p>
+      <p><strong>Electrical work:</strong> {{ price_list.electrical_note }}</p>
+      <p><strong>Availability:</strong> Prices and lead times can change. Please confirm current availability and your final quote with Costa Power.</p>
+    </aside>
+
+    <nav class="price-list-index" aria-label="Jump to a brand">
+      <span>Jump to</span>
+      {% for brand in price_list.brands %}
+      <a href="#{{ brand.id }}">{{ brand.name }}</a>
+      {% endfor %}
+      <a href="#battery-prices">Batteries</a>
+    </nav>
+    <p class="price-list-scroll-hint">Swipe tables horizontally to view all specifications.</p>
+
+    {% for brand in price_list.brands %}
+    <section class="price-brand" id="{{ brand.id }}">
+      <div class="price-brand-heading">
+        <span class="eyebrow">UPS systems</span>
+        <h2>{{ brand.name }} UPS prices</h2>
+      </div>
+      {% for category in brand.categories %}
+      <section class="price-category" id="{{ category.id }}">
+        <h3>{{ category.name }}</h3>
+        <div class="price-list-table-wrap" role="region" aria-label="{{ brand.name }} {{ category.name }} prices" tabindex="0">
+          <table class="price-list-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Rating</th>
+                <th scope="col">Phase</th>
+                <th scope="col">DC voltage</th>
+                <th scope="col">{{ category.feature_label }}</th>
+                <th scope="col">Price (GST excl.)</th>
+                <th scope="col">Warranty</th>
+                <th scope="col">Lead time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in category.products %}
+              <tr>
+                <th scope="row">{{ product.model }}</th>
+                <td>{{ product.rating }}</td>
+                <td>{{ product.phase }}</td>
+                <td>{{ product.voltage or "—" }}</td>
+                <td>
+                  {{ product.feature }}
+                  {% if product.battery_count %}<span class="price-list-detail">· {{ product.battery_count }} batteries</span>{% endif %}
+                </td>
+                <td class="price-list-amount">{{ product.price|inr }}</td>
+                <td>{{ product.warranty }}</td>
+                <td>{{ product.lead_time }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endfor %}
+      <p class="price-installation-note"><strong>Installation:</strong> {{ brand.installation_note }}</p>
+    </section>
+    {% endfor %}
+
+    <section class="price-brand" id="battery-prices">
+      <div class="price-brand-heading">
+        <span class="eyebrow">Battery range</span>
+        <h2>Battery prices</h2>
+      </div>
+      {% for category in price_list.battery_categories %}
+      <section class="price-category" id="{{ category.id }}">
+        <h3>{{ category.name }}</h3>
+        <div class="price-list-table-wrap" role="region" aria-label="{{ category.name }} prices" tabindex="0">
+          <table class="price-list-table price-list-table--batteries">
+            <thead>
+              <tr>
+                <th scope="col">Make</th>
+                <th scope="col">Rating</th>
+                <th scope="col">Model</th>
+                <th scope="col">Price (GST excl.)</th>
+                <th scope="col">Warranty</th>
+                <th scope="col">Lead time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in category.products %}
+              <tr>
+                <th scope="row">{{ product.make }}</th>
+                <td>{{ product.rating }}</td>
+                <td>{{ product.model }}</td>
+                <td class="price-list-amount">{{ product.price|inr }}</td>
+                <td>{{ product.warranty }}</td>
+                <td>{{ product.lead_time }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endfor %}
+    </section>
+
+    <div class="price-list-cta">
+      <div>
+        <h2>Need help choosing a model?</h2>
+        <p>Share your load, required backup time and site location for a product recommendation and current quote.</p>
+      </div>
+      <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn--lg">Request a Quote</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

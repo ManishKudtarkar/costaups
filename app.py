@@ -31,6 +31,21 @@ def add_cache_headers(response):
         response.cache_control.max_age = 60 * 60 * 24 * 7
     return response
 
+
+@app.template_filter("inr")
+def format_inr(amount):
+    digits = str(int(amount))
+    if len(digits) <= 3:
+        return f"₹{digits}"
+
+    groups = [digits[-3:]]
+    digits = digits[:-3]
+    while digits:
+        groups.insert(0, digits[-2:])
+        digits = digits[:-2]
+    return f"₹{','.join(groups)}"
+
+
 @app.route("/favicon.ico")
 def favicon():
     return app.send_static_file("images/costa-power-mark.png")
@@ -59,6 +74,7 @@ def sitemap():
     pages.append({"url": "https://www.upsbatteriesindia.com/",                    "priority": "1.0", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/products",             "priority": "0.9", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/catalogue",            "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/price-list",           "priority": "0.9", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/product-compare",      "priority": "0.6", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/battery-finder",       "priority": "0.7", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/about",                "priority": "0.8", "changefreq": "monthly"})
@@ -199,6 +215,14 @@ def load_catalogue():
             "brand_note": "Product availability and compatibility must be confirmed with Costa Power."
         }
 
+
+def load_price_list():
+    """Loads the current public UPS and battery price list."""
+    price_list_path = os.path.join(BASE_DIR, "data", "price_list.json")
+    with open(price_list_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load_events():
     """Loads event data from the JSON file with caching."""
     global _events_cache
@@ -271,6 +295,12 @@ def products_page():
 @app.route("/catalogue")
 def catalogue_page():
     return render_template("catalogue.html", catalogue=load_catalogue(), products=load_products())
+
+
+@app.route("/price-list")
+def price_list_page():
+    return render_template("price_list.html", price_list=load_price_list())
+
 
 @app.route("/product-compare")
 def product_compare():
