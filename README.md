@@ -2,10 +2,6 @@
 
 Costa Power's website presents UPS systems, batteries, inverters, voltage stabilizers, maintenance and critical-facility support.
 
-## Public Price List
-
-The public price page is available at `/price-list` and reads its UPS and battery data from `data/price_list.json`. Update the dated rows and review the GST, warranty and installation notes before publishing a revised list.
-
 ## Deploy on Vercel (Flask)
 
 This project is configured for Vercel with:
