@@ -67,17 +67,6 @@ main.fade-in {
   --font-body: "Poppins", system-ui, -apple-system, sans-serif;
 }
 
-body.dark-mode {
-  --bg: #07080b;
-  --card: #0f1722;
-  --primary: #90e0ef;
-  --accent: #00a6c6;
-  --muted: #9aa4b2;
-  --text: #e6eef6;
-  --glass: rgba(255, 255, 255, 0.05);
-  --shadow: rgba(2, 6, 23, 0.1);
-}
-
 /* -------- basic reset -------- */
 * {
   box-sizing: border-box;

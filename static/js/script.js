@@ -1,15 +1,14 @@
 /* ============================================================
-   Costa Power — Main JavaScript v12.0
+   Costa Power — Main JavaScript v13.1
    Mobile nav, header scroll, product filters + search,
    lazy backgrounds, scroll reveal, back-to-top,
-   scroll progress, form validation, theme toggle,
-   quote checkboxes, accessibility
+   scroll progress, form validation, quote checkboxes,
+   accessibility
    ============================================================ */
 
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeToggle();
   initCookieConsent();
   initMobileMenu();
   initHeaderScroll();
@@ -39,37 +38,6 @@ function initCookieConsent() {
     localStorage.setItem(CONSENT_KEY, "accepted");
     banner.hidden = true;
   });
-}
-
-/* ============================================================
-   2. THEME TOGGLE (dark / light)
-   ============================================================ */
-function initThemeToggle() {
-  const THEME_KEY = "axflo_theme";
-  const toggleBtns = document.querySelectorAll(".theme-toggle-btn");
-  if (!toggleBtns.length) return;
-
-  function applyTheme(theme) {
-    const dark = theme === "dark";
-    document.body.classList.toggle("dark-mode", dark);
-    localStorage.setItem(THEME_KEY, theme);
-    toggleBtns.forEach(btn => { btn.textContent = dark ? "☀️" : "🌙"; });
-  }
-
-  toggleBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
-      applyTheme(next);
-    });
-  });
-
-  // Start new visitors in light mode; only an explicit saved choice overrides it.
-  const saved = localStorage.getItem(THEME_KEY);
-  if (saved) {
-    applyTheme(saved);
-  } else {
-    applyTheme("light");
-  }
 }
 
 /* ============================================================

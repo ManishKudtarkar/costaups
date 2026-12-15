@@ -640,11 +640,6 @@ section { padding: var(--space-4xl) 0; }
 
 .cookie-consent .btn { flex-shrink: 0; }
 
-body.dark-mode .cookie-consent {
-  background: var(--surface);
-  border-color: rgba(255,255,255,0.12);
-}
-
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -2563,122 +2558,6 @@ body.dark-mode .cookie-consent {
 .prose-content a:hover { text-decoration: underline; }
 
 /* ============================================================
-   DARK MODE
-   ============================================================ */
-body.dark-mode {
-  --bg:            hsl(215, 28%, 9%);
-  --bg-alt:        hsl(215, 25%, 12%);
-  --surface:       hsl(215, 22%, 14%);
-  --white:         hsl(215, 22%, 14%);
-  --text:          hsl(215, 20%, 88%);
-  --text-secondary:hsl(215, 15%, 68%);
-  --muted:         hsl(215, 12%, 50%);
-  --border:        hsl(215, 20%, 22%);
-  --border-light:  hsl(215, 20%, 18%);
-  --primary-bg:    hsl(215, 50%, 14%);
-  --navy:          hsl(215, 20%, 90%);
-  --navy-light:    hsl(215, 15%, 70%);
-}
-
-body.dark-mode .site-header {
-  background: hsl(215, 28%, 10%);
-  border-color: hsl(215, 20%, 18%);
-}
-
-body.dark-mode .site-footer { background: hsl(215, 35%, 6%); }
-
-body.dark-mode .contact-form input,
-body.dark-mode .contact-form textarea,
-body.dark-mode .contact-form select,
-body.dark-mode .form-group input,
-body.dark-mode .form-group textarea,
-body.dark-mode .form-group select {
-  background: hsl(215, 22%, 18%);
-  border-color: hsl(215, 20%, 26%);
-  color: hsl(215, 20%, 88%);
-}
-
-/* Keep image-backed and branded surfaces readable when --white is a dark
-   surface token in the rest of the theme. */
-body.dark-mode .hero-overlay {
-  background: linear-gradient(
-    105deg,
-    rgba(5, 15, 27, 0.96) 0%,
-    rgba(7, 22, 38, 0.88) 55%,
-    rgba(7, 22, 38, 0.68) 100%
-  );
-}
-
-body.dark-mode .hero-copy h1,
-body.dark-mode .hero-stat-value,
-body.dark-mode .page-head h1 {
-  color: #f7fbff;
-}
-
-body.dark-mode .hero-copy .lead {
-  color: rgba(247, 251, 255, 0.84);
-}
-
-body.dark-mode .hero-stat-label {
-  color: rgba(247, 251, 255, 0.68);
-}
-
-body.dark-mode .page-head .subtitle {
-  color: rgba(247, 251, 255, 0.78);
-}
-
-body.dark-mode .btn--primary,
-body.dark-mode .btn--primary:hover,
-body.dark-mode .comparison-table thead th {
-  color: #ffffff;
-}
-
-body.dark-mode .btn--ghost {
-  color: #f7fbff;
-  border-color: rgba(247, 251, 255, 0.58);
-}
-
-body.dark-mode .btn--ghost:hover {
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-body.dark-mode .comparison-table tbody th {
-  background: var(--bg-alt);
-}
-
-body.dark-mode .cookie-consent p {
-  color: var(--text-secondary);
-}
-
-body.dark-mode .catalogue-note {
-  background: hsl(38, 45%, 16%);
-  color: hsl(42, 90%, 82%);
-  border: 1px solid hsl(38, 55%, 30%);
-}
-
-/* ============================================================
-   THEME TOGGLE
-   ============================================================ */
-.theme-toggle-btn {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  font-size: 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--t-fast);
-  color: var(--text);
-}
-
-.theme-toggle-btn:hover { background: var(--bg-alt); }
-
-/* ============================================================
    ANIMATIONS & UTILITIES
    ============================================================ */
 @keyframes fadeInUp {
@@ -2723,16 +2602,6 @@ body.dark-mode .catalogue-note {
   --primary-rgb: 200, 16, 30;
   --cyan: #1769aa;
   --cyan-light: #4d94cf;
-}
-
-body.dark-mode {
-  --primary: #f0717a;
-  --primary-light: #ff9aa1;
-  --primary-dark: #f58b94;
-  --primary-bg: rgba(200, 16, 30, .14);
-  --primary-rgb: 240, 113, 122;
-  --cyan: #71b3ec;
-  --cyan-light: #a2d0f7;
 }
 
 .battery-hero {
@@ -3239,10 +3108,6 @@ body.dark-mode {
   .cta-buttons { flex-direction: column; }
 
   .brand-tagline { display: none; }
-  .header-actions .theme-toggle-btn {
-    display: flex;
-    flex-shrink: 0;
-  }
 
   .event-card {
     grid-template-columns: 1fr;

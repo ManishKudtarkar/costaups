@@ -4,7 +4,7 @@ Allow: /
 Disallow: /api/
 Disallow: /health
 
-Sitemap: https://www.upsbatteriesindia.com/sitemap.xml
+Sitemap: https://www.costaups.com/sitemap.xml
 
 # Allow common static assets explicitly
 Allow: /static/

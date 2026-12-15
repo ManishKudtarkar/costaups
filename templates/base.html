@@ -26,7 +26,7 @@
   <link rel="icon" href="{{ url_for('static', filename='images/costa-power-mark.png') }}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='13.0') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='13.1') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
@@ -50,7 +50,6 @@
       </nav>
       <div class="header-actions">
         <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta">Get a Quote</a>
-        <button class="btn theme-toggle-btn" aria-label="Toggle colour theme" id="theme-toggle" title="Toggle dark mode">🌙</button>
         <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle">
           <span></span><span></span><span></span>
         </button>
@@ -137,7 +136,7 @@
       <button class="btn btn--primary btn--sm" type="button" id="cookie-accept">Accept</button>
     </div>
   </div>
-  <script src="{{ url_for('static', filename='js/script.js', v='13.0') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js', v='13.1') }}"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
