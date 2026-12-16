@@ -46,6 +46,8 @@
         <div class="nav-item"><a href="{{ url_for('stabilizer_page') }}" class="nav-link {% if active_page == 'stabilizer' %}active{% endif %}">Stabilizer</a></div>
         <div class="nav-item"><a href="{{ url_for('inverter_page') }}" class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter</a></div>
         <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}" aria-label="AMC (Annual Maintenance Contract)" title="Annual Maintenance Contract">AMC</a></div>
+        <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a></div>
+        <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a></div>
       </nav>
       <div class="header-actions">
         <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta">Get a Quote</a>
