@@ -3244,3 +3244,7 @@ section { padding: var(--space-4xl) 0; }
   .mega-menu { display: none !important; }
   .nav-chevron { display: none; }
 }
+
+@media (min-width: 1121px) {
+  .nav { justify-content: center; }
+}
