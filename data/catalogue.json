@@ -6,7 +6,7 @@
       "name": "UPS Systems",
       "summary": "Backup power systems for offices, IT rooms, commercial facilities and industrial loads. System sizing depends on connected load, runtime and site conditions.",
       "offerings": ["Online UPS", "Offline / standby UPS", "Single-phase UPS", "Three-phase UPS", "Industrial UPS", "UPS rental enquiries", "Pre-owned UPS enquiries", "UPS installation"],
-      "brands": ["APC", "Emerson", "Numeric", "AirKom", "Hitachi", "Delta", "BPE", "Eaton", "Luminous", "Microtek"]
+      "brands": ["APC", "vertiv", "Numeric", "Hitachi", "Delta", "BPE", "Eaton", "Luminous", "Microtek", "AirKom"]
     },
     {
       "id": "batteries",
@@ -27,7 +27,7 @@
       "name": "Voltage Stabilizers",
       "summary": "Voltage control equipment for installations that need voltage correction or protection. The right phase and rating depend on the input supply and connected equipment.",
       "offerings": ["Servo voltage stabilizers", "Single-phase stabilizers", "Three-phase stabilizers", "Servo voltage control systems"],
-      "brands": ["V-Guard", "Alfa Servo"]
+      "brands": ["servo stabalizers"]
     },
     {
       "id": "maintenance",

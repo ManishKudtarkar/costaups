@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} | Costa Power{% endblock %}
+{% block meta_description %}{{ item.summary }}{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}
+{% block og_title %}{{ item.name }} | Costa Power{% endblock %}
+{% block og_description %}{{ item.summary }}{% endblock %}
+{% block og_url %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><a href="{{ url_for('catalogue_page') }}">Portfolio</a><span class="sep">/</span><span>{{ item.name }}</span></nav>
+    <h1>{{ item.name }}</h1>
+    <p class="subtitle">{{ item.summary }}</p>
+  </div>
+</section>
+<section class="power-portfolio-section">
+  <div class="container--narrow">
+    <article class="power-portfolio-card">
+      <h2>Product &amp; service categories</h2>
+      <ul class="power-portfolio-list">
+        {% for offering in item.offerings %}<li>{{ offering }}</li>{% endfor %}
+      </ul>
+      {% if item.brands %}
+      <h2>Brand enquiries</h2>
+      <div class="power-brand-list">
+        {% for brand in item.brands %}<span>{{ brand }}</span>{% endfor %}
+      </div>
+      {% endif %}
+      <p class="power-portfolio-note">Product models, compatibility and availability are confirmed for each enquiry.</p>
+      <a href="{{ url_for('request_quote', application=item.name) }}" class="btn btn--primary">Enquire about {{ item.name }}</a>
+    </article>
+  </div>
+</section>
+{% endblock %}

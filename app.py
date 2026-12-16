@@ -59,6 +59,9 @@ def sitemap():
     # Core pages
     pages.append({"url": "https://www.upsbatteriesindia.com/",                    "priority": "1.0", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/products",             "priority": "0.9", "changefreq": "weekly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/stabilizers",          "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/amc",                  "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/inverters",            "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/catalogue",            "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/product-compare",      "priority": "0.6", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/battery-finder",       "priority": "0.7", "changefreq": "monthly"})
@@ -273,6 +276,31 @@ def products_page():
 @app.route("/catalogue")
 def catalogue_page():
     return render_template("catalogue.html", catalogue=load_catalogue(), products=load_products())
+
+
+def render_portfolio_item(item_id, active_page):
+    item = next(
+        (item for item in load_catalogue().get("portfolio", []) if item.get("id") == item_id),
+        None
+    )
+    if item is None:
+        abort(404)
+    return render_template("portfolio_item.html", item=item, active_page=active_page)
+
+
+@app.route("/stabilizers")
+def stabilizer_page():
+    return render_portfolio_item("voltage-stabilizers", "stabilizer")
+
+
+@app.route("/amc")
+def amc_page():
+    return render_portfolio_item("maintenance", "amc")
+
+
+@app.route("/inverters")
+def inverter_page():
+    return render_portfolio_item("inverters", "inverter")
 
 
 @app.route("/price-list")

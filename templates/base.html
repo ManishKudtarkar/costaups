@@ -42,7 +42,10 @@
       <nav class="nav" id="main-nav" aria-label="Main navigation">
         <div class="nav-item"><a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a></div>
         <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">Batteries</a></div>
-        <div class="nav-item"><a href="{{ url_for('catalogue_page') }}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}">Power Portfolio</a></div>
+        <div class="nav-item"><a href="{{ url_for('stabilizer_page') }}" class="nav-link {% if active_page == 'stabilizer' %}active{% endif %}">Stabilizer</a></div>
+        <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}" aria-label="AMC (Annual Maintenance Contract)" title="Annual Maintenance Contract">AMC</a></div>
+        <div class="nav-item"><a href="{{ url_for('inverter_page') }}" class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter</a></div>
+        <div class="nav-item"><a href="{{ url_for('catalogue_page') }}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}">Portfolio</a></div>
         <div class="nav-item"><a href="{{ url_for('battery_finder') }}" class="nav-link">Find a Battery</a></div>
         <div class="nav-item"><a href="{{ url_for('industries_page') }}" class="nav-link {% if active_page == 'industries' %}active{% endif %}">Applications</a></div>
         <div class="nav-item"><a href="{{ url_for('resources_page') }}" class="nav-link {% if active_page == 'resources' %}active{% endif %}">Battery Guide</a></div>
