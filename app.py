@@ -288,9 +288,22 @@ def render_portfolio_item(item_id, active_page):
     return render_template("portfolio_item.html", item=item, active_page=active_page)
 
 
+def render_product_category(category, title, active_page):
+    products = [
+        product for product in load_products()
+        if product.get("category_filter", "").lower() == category
+    ]
+    return render_template(
+        "products.html",
+        products=products,
+        product_category=title,
+        active_page=active_page
+    )
+
+
 @app.route("/stabilizers")
 def stabilizer_page():
-    return render_portfolio_item("voltage-stabilizers", "stabilizer")
+    return render_product_category("stabilizer", "Stabilizer", "stabilizer")
 
 
 @app.route("/amc")
@@ -300,7 +313,7 @@ def amc_page():
 
 @app.route("/inverters")
 def inverter_page():
-    return render_portfolio_item("inverters", "inverter")
+    return render_product_category("inverter", "Inverter", "inverter")
 
 
 @app.route("/price-list")

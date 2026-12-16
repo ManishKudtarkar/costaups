@@ -1,18 +1,23 @@
 {% extends "base.html" %}
-{% set active_page = "products" %}
-{% block title %}UPS &amp; Battery Products | Costa Power{% endblock %}
-{% block meta_description %}Explore UPS batteries, inverter batteries, SMF VRLA, tubular and lithium battery options from Costa Power Industries.{% endblock %}
-{% block canonical %}https://www.upsbatteriesindia.com/products{% endblock %}
-{% block og_title %}UPS &amp; Battery Products | Costa Power{% endblock %}
-{% block og_url %}https://www.upsbatteriesindia.com/products{% endblock %}
+{% set active_page = active_page|default("products") %}
+{% block title %}{% if product_category %}{{ product_category }} Products{% else %}UPS &amp; Battery Products{% endif %} | Costa Power{% endblock %}
+{% block meta_description %}{% if product_category %}Explore {{ product_category|lower }} products from Costa Power Industries.{% else %}Explore UPS batteries, inverter batteries, SMF VRLA, tubular and lithium battery options from Costa Power Industries.{% endif %}{% endblock %}
+{% block canonical %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}
+{% block og_title %}{% if product_category %}{{ product_category }} Products{% else %}UPS &amp; Battery Products{% endif %} | Costa Power{% endblock %}
+{% block og_url %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}
 {% block content %}
 <section class="page-head" id="products-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Batteries</span></nav>
-    <h1>Battery range</h1>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>{{ product_category or "Batteries" }}</span></nav>
+    <h1>{% if product_category %}{{ product_category }} range{% else %}Battery range{% endif %}</h1>
+    {% if product_category %}
+    <p class="subtitle">Explore available {{ product_category|lower }} products. {{ products|length }} options are listed below.</p>
+    {% else %}
     <p class="subtitle">Explore batteries for home inverter backup, UPS, solar storage, industrial systems and vehicles. {{ products|length }} categories to help you get started.</p>
+    {% endif %}
   </div>
 </section>
+{% if not product_category %}
 <div class="product-filters" id="product-filters" role="search" aria-label="Filter batteries">
   <div class="container">
     <div class="filter-bar">
@@ -38,9 +43,10 @@
     </div>
   </div>
 </div>
+{% endif %}
 <section class="products-section" id="products-section" style="padding: var(--space-3xl) 0 var(--space-5xl);">
   <div class="container">
-    <div class="product-grid" id="product-grid" aria-live="polite" aria-label="Battery list">
+    <div class="product-grid" id="product-grid" aria-live="polite" aria-label="{{ product_category or 'Battery' }} list">
       {% for product in products %}
       <article class="product-card" data-category="{{ product.category_filter }}" data-name="{{ product.name|lower }}" data-desc="{{ product.description|lower }}" id="product-card-{{ product.id }}" aria-label="{{ product.name }}">
         <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
@@ -62,19 +68,26 @@
       {% endfor %}
     </div>
     <div id="no-results-message" role="status" aria-live="polite" style="display:none; text-align:center; padding:var(--space-4xl) 0; color:var(--muted);">
-      <p style="font-size:1rem; font-weight:600; color:var(--text);">No batteries found</p>
+      <p style="font-size:1rem; font-weight:600; color:var(--text);">No {{ product_category|lower if product_category else "batteries" }} found</p>
       <p>Try a different category or search term.</p>
     </div>
+    {% if not product_category %}
     <p id="product-count" style="text-align:center; margin-top:var(--space-xl); font-size:0.82rem; color:var(--muted);" aria-live="polite">Showing all {{ products|length }} batteries</p>
+    {% endif %}
   </div>
 </section>
 <section class="cta-banner" id="products-cta">
   <div class="container">
+    {% if product_category %}
+    <h2>Need help choosing a {{ product_category|lower }}?</h2>
+    <p>Share the model, rating and intended use so we can confirm a suitable option.</p>
+    {% else %}
     <h2>Need help choosing a battery?</h2>
     <p>Send your UPS or inverter model, existing battery details and expected backup time. We will help check suitable options.</p>
+    {% endif %}
     <div class="cta-actions">
-      <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-      <a href="{{ url_for('battery_finder') }}" class="btn btn--ghost btn--lg">Find a Battery</a>
+      <a href="{{ url_for('request_quote', application=product_category) if product_category else url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
+      {% if not product_category %}<a href="{{ url_for('battery_finder') }}" class="btn btn--ghost btn--lg">Find a Battery</a>{% endif %}
     </div>
   </div>
 </section>
