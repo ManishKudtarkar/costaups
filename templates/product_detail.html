@@ -1,7 +1,6 @@
 {% extends "base.html" %}
-{% set active_page = "products" %}
-{% block title %}{{ product.name }} | Product Options | Costa Power{% endblock %}
-{% block meta_description %}{{ product.description }} Check battery compatibility and request current product availability and pricing from Costa Power.{% endblock %}
+{% block title %}{{ product.name }} | Product Details | Costa Power{% endblock %}
+{% block meta_description %}{{ product.description }} Check current product availability and request pricing from Costa Power.{% endblock %}
 {% block canonical %}https://www.upsbatteriesindia.com/product/{{ product.id }}{% endblock %}
 {% block og_title %}{{ product.name }} | Costa Power{% endblock %}
 {% block og_description %}{{ product.description }}{% endblock %}
@@ -22,7 +21,7 @@
 {% block content %}
 <section class="page-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><a href="{{ url_for('products_page') }}">Batteries</a><span class="sep">/</span><span>{{ product.name }}</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><a href="{{ browse_url }}">{{ browse_label }}</a><span class="sep">/</span><span>{{ product.name }}</span></nav>
     <h1>{{ product.name }}</h1>
     <p class="subtitle">{{ product.category }} · {{ product.price }}</p>
   </div>
@@ -30,7 +29,7 @@
 <section class="product-detail-section">
   <div class="container">
     <div class="product-detail-layout">
-      <div class="product-detail-media battery-product-media">
+      <div class="product-detail-media">
         <div class="product-main-image"><img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" fetchpriority="high"></div>
         <a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--primary" style="width:100%; justify-content:center;">Request a Quote</a>
         <a href="https://wa.me/919820710392?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20{{ product.name|urlencode }}" class="btn btn--secondary" style="width:100%; justify-content:center; margin-top:var(--space-sm);" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
@@ -50,10 +49,23 @@
           <tbody>{% for key, value in product.specs.items() %}<tr><th scope="row">{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody>
         </table>
         {% endif %}
+        {% if product.models %}
+        <h3 class="specs-title">Available models and ratings</h3>
+        <div class="product-model-table-wrap">
+          <table class="specs-table product-model-table" aria-label="Available models for {{ product.name }}">
+            <thead><tr>{% for field in product.models[0].keys() %}<th scope="col">{{ field }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for model in product.models %}<tr>{% for field in product.models[0].keys() %}<td>{{ model.get(field, "—") }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+          </table>
+        </div>
+        {% endif %}
         {% if product.battery_chemistry %}
         <p class="battery-chemistry-note"><strong>Battery chemistry:</strong> {{ product.battery_chemistry|join(', ') }}</p>
         {% endif %}
+        {% if "battery" in product.category|lower %}
         <div class="battery-safety-note">Always match the battery to the equipment manufacturer's requirements. Confirm chemistry, voltage, capacity, dimensions, terminal layout and charging profile before purchase or installation.</div>
+        {% else %}
+        <div class="battery-safety-note">Legacy model listings can change. Confirm the current model, rating, configuration, availability and site requirements with Costa Power before purchase.</div>
+        {% endif %}
       </div>
     </div>
   </div>
@@ -61,8 +73,8 @@
 <section class="cta-banner">
   <div class="container">
     <h2>Check availability for your setup</h2>
-    <p>Send the equipment model and current battery label to help us confirm a suitable option.</p>
-    <div class="cta-actions"><a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--white btn--lg">Get a Quote</a><a href="{{ url_for('products_page') }}" class="btn btn--ghost btn--lg">Browse All Batteries</a></div>
+    <p>Share the model, rating and intended use so we can confirm current availability and suitability.</p>
+    <div class="cta-actions"><a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--white btn--lg">Get a Quote</a><a href="{{ browse_url }}" class="btn btn--ghost btn--lg">Browse {{ browse_label }}</a></div>
   </div>
 </section>
 {% endblock %}

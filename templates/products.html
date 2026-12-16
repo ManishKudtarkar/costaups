@@ -67,7 +67,7 @@
       {% endfor %}
     </div>
     <div id="no-results-message" role="status" aria-live="polite" style="display:none; text-align:center; padding:var(--space-4xl) 0; color:var(--muted);">
-      <p style="font-size:1rem; font-weight:600; color:var(--text);">No {{ product_category|lower if product_category else "batteries" }} found</p>
+      <p style="font-size:1rem; font-weight:600; color:var(--text);">No {{ product_category|lower ~ " products" if product_category else "batteries" }} found</p>
       <p>Try a different category or search term.</p>
     </div>
     {% if not product_category %}
@@ -78,7 +78,7 @@
 <section class="cta-banner" id="products-cta">
   <div class="container">
     {% if product_category %}
-    <h2>Need help choosing a {{ product_category|lower }}?</h2>
+    <h2>Need help choosing {{ product_category|lower }} products?</h2>
     <p>Share the model, rating and intended use so we can confirm a suitable option.</p>
     {% else %}
     <h2>Need help choosing a battery?</h2>

@@ -59,6 +59,7 @@ def sitemap():
     # Core pages
     pages.append({"url": "https://www.upsbatteriesindia.com/",                    "priority": "1.0", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/products",             "priority": "0.9", "changefreq": "weekly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/ups",                  "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/stabilizers",          "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/amc",                  "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/inverters",            "priority": "0.8", "changefreq": "monthly"})
@@ -295,10 +296,11 @@ def render_portfolio_item(item_id, active_page):
     return render_template("portfolio_item.html", item=item, active_page=active_page)
 
 
-def render_product_category(category, title, active_page):
+def render_product_category(category, title, active_page, product_type=None):
     products = [
         product for product in load_products()
         if product.get("category_filter", "").lower() == category
+        and (product_type is None or product.get("category") == product_type)
     ]
     return render_template(
         "products.html",
@@ -306,6 +308,11 @@ def render_product_category(category, title, active_page):
         product_category=title,
         active_page=active_page
     )
+
+
+@app.route("/ups")
+def ups_page():
+    return render_product_category("ups", "UPS", "ups", "UPS System")
 
 
 @app.route("/stabilizers")
@@ -320,7 +327,7 @@ def amc_page():
 
 @app.route("/inverters")
 def inverter_page():
-    return render_product_category("inverter", "Inverter", "inverter")
+    return render_product_category("inverter", "Inverter", "inverter", "Inverter")
 
 
 @app.route("/price-list")
@@ -374,7 +381,22 @@ def legacy_battery_finder():
 def product_detail(product_id):
     product = get_product_by_id(product_id)
     if product:
-        return render_template("product_detail.html", product=product)
+        category_routes = {
+            "UPS System": ("ups_page", "ups", "UPS products"),
+            "Inverter": ("inverter_page", "inverter", "Inverters"),
+            "Voltage Stabilizer": ("stabilizer_page", "stabilizer", "Stabilizers"),
+        }
+        endpoint, active_page, browse_label = category_routes.get(
+            product.get("category"),
+            ("products_page", "products", "Batteries")
+        )
+        return render_template(
+            "product_detail.html",
+            product=product,
+            active_page=active_page,
+            browse_url=url_for(endpoint),
+            browse_label=browse_label
+        )
     else:
         abort(404, description=f"Product with ID {product_id} not found.")
 
