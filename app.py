@@ -62,7 +62,6 @@ def sitemap():
     pages.append({"url": "https://www.upsbatteriesindia.com/stabilizers",          "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/amc",                  "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/inverters",            "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/catalogue",            "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/product-compare",      "priority": "0.6", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/battery-finder",       "priority": "0.7", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/about",                "priority": "0.8", "changefreq": "monthly"})
@@ -283,7 +282,7 @@ def products_page():
 
 @app.route("/catalogue")
 def catalogue_page():
-    return render_template("catalogue.html", catalogue=load_catalogue(), products=load_products())
+    return redirect(url_for("home") + "#portfolio", code=301)
 
 
 def render_portfolio_item(item_id, active_page):

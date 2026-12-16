@@ -90,7 +90,7 @@
         <div class="hero-stat"><div class="hero-stat-value">AMC</div><div class="hero-stat-label">Service enquiries</div></div>
       </div>
       <div class="hero-actions">
-        <a href="{{ url_for('catalogue_page') }}" class="btn btn--primary btn--lg">Explore Power Solutions</a>
+        <a href="{{ url_for('home') }}#portfolio" class="btn btn--primary btn--lg">Explore Power Solutions</a>
         <a href="{{ url_for('request_quote') }}" class="btn btn--ghost btn--lg">Request a Quote</a>
       </div>
     </div>
@@ -118,24 +118,36 @@
   </div>
 </section>
 
-<section class="battery-portfolio-preview">
+<section class="battery-portfolio-preview" id="portfolio">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Beyond batteries</span>
-      <h2>One place for your backup-power needs</h2>
-      <p class="subtitle">Explore UPS systems, batteries, inverters, voltage stabilizers and support services from Costa Power.</p>
+      <span class="eyebrow">Costa Power portfolio</span>
+      <h2>Complete backup-power solutions</h2>
+      <p class="subtitle">Explore UPS systems, batteries, inverters, voltage stabilizers and support services, all on one page.</p>
     </div>
-    <div class="battery-portfolio-preview-grid">
+    <div class="power-portfolio-grid">
       {% for item in portfolio %}
-      <a class="battery-portfolio-preview-card" href="{{ url_for('catalogue_page') }}#{{ item.id }}">
-        <span>{{ "%02d"|format(loop.index) }}</span>
-        <h3>{{ item.name }}</h3>
+      <article class="power-portfolio-card" id="{{ item.id }}">
+        <div class="power-portfolio-card-top">
+          <span class="power-portfolio-number">{{ "%02d"|format(loop.index) }}</span>
+          <span class="power-portfolio-mark" aria-hidden="true">ϟ</span>
+        </div>
+        <h2>{{ item.name }}</h2>
         <p>{{ item.summary }}</p>
-        <strong>Explore range <b aria-hidden="true">→</b></strong>
-      </a>
+        <h3>Product &amp; service categories</h3>
+        <ul class="power-portfolio-list">
+          {% for offering in item.offerings %}<li>{{ offering }}</li>{% endfor %}
+        </ul>
+        {% if item.brands %}
+        <h3>Brand enquiries</h3>
+        <div class="power-brand-list">
+          {% for brand in item.brands %}<span>{{ brand }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        <a href="{{ url_for('request_quote', application=item.name) }}" class="btn btn--secondary btn--sm">Enquire about {{ item.name }}</a>
+      </article>
       {% endfor %}
     </div>
-    <div class="battery-center-action"><a href="{{ url_for('catalogue_page') }}" class="btn btn--secondary">View the Full Power Portfolio</a></div>
   </div>
 </section>
 

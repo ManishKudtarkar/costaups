@@ -41,16 +41,11 @@
       </div>
       <nav class="nav" id="main-nav" aria-label="Main navigation">
         <div class="nav-item"><a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a></div>
-        <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">Batteries</a></div>
+        <div class="nav-item"><a href="{{ url_for('home') }}#ups-systems" class="nav-link">UPS</a></div>
+        <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">Battery</a></div>
         <div class="nav-item"><a href="{{ url_for('stabilizer_page') }}" class="nav-link {% if active_page == 'stabilizer' %}active{% endif %}">Stabilizer</a></div>
-        <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}" aria-label="AMC (Annual Maintenance Contract)" title="Annual Maintenance Contract">AMC</a></div>
         <div class="nav-item"><a href="{{ url_for('inverter_page') }}" class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter</a></div>
-        <div class="nav-item"><a href="{{ url_for('catalogue_page') }}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}">Portfolio</a></div>
-        <div class="nav-item"><a href="{{ url_for('battery_finder') }}" class="nav-link">Find a Battery</a></div>
-        <div class="nav-item"><a href="{{ url_for('industries_page') }}" class="nav-link {% if active_page == 'industries' %}active{% endif %}">Applications</a></div>
-        <div class="nav-item"><a href="{{ url_for('resources_page') }}" class="nav-link {% if active_page == 'resources' %}active{% endif %}">Battery Guide</a></div>
-        <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a></div>
-        <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a></div>
+        <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}" aria-label="AMC (Annual Maintenance Contract)" title="Annual Maintenance Contract">AMC</a></div>
       </nav>
       <div class="header-actions">
         <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta">Get a Quote</a>
@@ -88,11 +83,11 @@
             <a href="{{ url_for('products_page') }}?category=solar">Solar Batteries</a>
             <a href="{{ url_for('products_page') }}?category=industrial">Industrial Batteries</a>
             <a href="{{ url_for('products_page') }}?category=automotive">Automotive Batteries</a>
-            <a href="{{ url_for('catalogue_page') }}#ups-systems">UPS Systems</a>
-            <a href="{{ url_for('catalogue_page') }}#inverters">Inverters</a>
-            <a href="{{ url_for('catalogue_page') }}#voltage-stabilizers">Voltage Stabilizers</a>
-            <a href="{{ url_for('catalogue_page') }}#maintenance">Maintenance &amp; Field Services</a>
-            <a href="{{ url_for('catalogue_page') }}#critical-facilities">Critical Facility Support</a>
+            <a href="{{ url_for('home') }}#ups-systems">UPS Systems</a>
+            <a href="{{ url_for('home') }}#inverters">Inverters</a>
+            <a href="{{ url_for('home') }}#voltage-stabilizers">Voltage Stabilizers</a>
+            <a href="{{ url_for('home') }}#maintenance">Maintenance &amp; Field Services</a>
+            <a href="{{ url_for('home') }}#critical-facilities">Critical Facility Support</a>
           </nav>
         </div>
         <div class="footer-section">
@@ -100,8 +95,8 @@
           <nav class="footer-nav" aria-label="Helpful links">
             <a href="{{ url_for('battery_finder') }}">Battery Finder</a>
             <a href="{{ url_for('resources_page') }}">Battery Selection Guide</a>
-            <a href="{{ url_for('catalogue_page') }}">Product Range</a>
-            <a href="{{ url_for('catalogue_page') }}">UPS, Inverters &amp; Stabilizers</a>
+            <a href="{{ url_for('home') }}#portfolio">Product Range</a>
+            <a href="{{ url_for('home') }}#portfolio">UPS, Inverters &amp; Stabilizers</a>
             <a href="{{ url_for('home') }}#battery-faq">Battery FAQs</a>
             <a href="{{ url_for('product_compare') }}">Compare Batteries</a>
             <a href="{{ url_for('industries_page') }}">Applications</a>
