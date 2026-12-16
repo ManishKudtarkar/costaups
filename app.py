@@ -189,6 +189,14 @@ def load_products():
         print(f"ERROR: data/products.json contains invalid JSON: {e}")
         return []
 
+
+def load_batteries():
+    return [
+        product for product in load_products()
+        if str(product.get("category") or "").strip().casefold().endswith("battery")
+    ]
+
+
 def load_catalogue():
     """Loads the battery range index."""
     catalogue_path = os.path.join(BASE_DIR, "data", "catalogue.json")
@@ -270,7 +278,7 @@ def home():
 
 @app.route("/products")
 def products_page():
-    products = load_products()
+    products = load_batteries()
     return render_template("products.html", products=products)
 
 @app.route("/catalogue")
@@ -323,7 +331,7 @@ def retired_price_list():
 
 @app.route("/product-compare")
 def product_compare():
-    products = load_products()
+    products = load_batteries()
     selected_ids = []
     for value in request.args.getlist("product"):
         try:
@@ -335,7 +343,7 @@ def product_compare():
 
 @app.route("/battery-finder")
 def battery_finder():
-    products = load_products()
+    products = load_batteries()
     category = request.args.get("category", "").strip().lower()
     application = request.args.get("application", "").strip().lower()
     recommendations = products
@@ -393,7 +401,7 @@ def terms_of_service():
 
 @app.route("/industries")
 def industries_page():
-    return render_template("industries.html")
+    return render_template("industries.html", industries=INDUSTRY_DATA)
 
 INDUSTRY_DATA = {
     "home-office-backup": {
@@ -488,7 +496,7 @@ def contact():
 
 @app.route("/request-quote", methods=["GET", "POST"])
 def request_quote():
-    products = load_products() # Load products for the dropdown
+    products = load_batteries()
 
     if request.method == "POST":
         name = request.form.get("name", "N/A").strip()

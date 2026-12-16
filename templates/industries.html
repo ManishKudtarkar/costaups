@@ -7,36 +7,58 @@
 <section class="page-head">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Applications</span></nav>
-    <h1>Power for different applications</h1>
-    <p class="subtitle">Start with the equipment and environment. Battery chemistry, capacity and charging requirements should match the system.</p>
+    <h1>Industry applications</h1>
+    <p class="subtitle">Explore common power requirements, use cases and battery categories for each industry.</p>
   </div>
 </section>
 <section class="battery-applications-section">
   <div class="container">
     <div class="battery-applications-grid">
-      {% for slug, item in [
-        ('home-office-backup', {'name':'Home & Office Backup','description':'Inverter and UPS batteries for everyday power cuts and essential loads.','products':'Inverter and SMF UPS batteries'}),
-        ('data-centres', {'name':'Data Centres & IT','description':'UPS battery options for servers, network equipment and critical IT loads.','products':'SMF, front-terminal and industrial batteries'}),
-        ('solar-energy', {'name':'Solar Energy','description':'Energy storage for compatible off-grid and hybrid solar installations.','products':'Deep-cycle and lithium battery options'}),
-        ('telecom-infrastructure', {'name':'Telecom & Infrastructure','description':'Stationary battery options for remote cabinets and essential infrastructure.','products':'Front-terminal and industrial battery banks'}),
-        ('mobility', {'name':'Mobility & Vehicles','description':'Vehicle battery choices checked against manufacturer and fitment requirements.','products':'Automotive and selected lithium options'})
-      ] %}
-      <a href="{{ url_for('industry_detail', slug=slug) }}" class="battery-application-card">
+      {% for slug, industry in industries.items() %}
+      <a href="#industry-{{ slug }}" class="battery-application-card">
         <div class="battery-application-mark" aria-hidden="true">ϟ</div>
         <p class="industry-label">{{ "%02d"|format(loop.index) }}</p>
-        <h2>{{ item.name }}</h2>
-        <p>{{ item.description }}</p>
-        <span>{{ item.products }}</span>
-        <strong>Explore application <b aria-hidden="true">→</b></strong>
+        <h2>{{ industry.name }}</h2>
+        <p>{{ industry.description }}</p>
+        <span>{{ industry.suitable_products|join(', ') }}</span>
+        <strong>View industry details <b aria-hidden="true">↓</b></strong>
       </a>
       {% endfor %}
     </div>
   </div>
 </section>
+{% for slug, industry in industries.items() %}
+<section class="industry-detail-section" id="industry-{{ slug }}">
+  <div class="container">
+    <div class="industry-detail-layout">
+      <div class="industry-detail-media battery-detail-media">
+        <img src="{{ url_for('static', filename=industry.img) }}" alt="Power backup for {{ industry.name|lower }}" loading="lazy">
+        <div class="industry-detail-media-caption"><span class="industry-detail-media-dot"></span>{{ industry.name }}</div>
+      </div>
+      <div class="industry-detail-content">
+        <span class="eyebrow">{{ industry.name }}</span>
+        <h2>{{ industry.headline }}</h2>
+        <p>{{ industry.description }}</p>
+        <h3>Common requirements</h3>
+        <ul class="battery-checklist">
+          {% for application in industry.applications %}<li>{{ application }}</li>{% endfor %}
+        </ul>
+        <h3>Battery categories to consider</h3>
+        <div class="battery-tag-list">{% for product in industry.suitable_products %}<span>{{ product }}</span>{% endfor %}</div>
+        <div class="battery-safety-note">The suitable option depends on exact equipment requirements, load profile, charging settings, installation conditions and model availability. Confirm these details before purchase or installation.</div>
+        <div class="battery-detail-actions">
+          <a href="{{ url_for('request_quote', application=industry.name) }}" class="btn btn--primary">Request a Quote</a>
+          <a href="{{ url_for('industry_detail', slug=slug) }}" class="btn btn--secondary">Open application page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
 <section class="cta-banner">
   <div class="container">
-    <h2>Have a different application?</h2>
-    <p>Share your equipment model, battery details and expected backup time so we can help check suitable options.</p>
+    <h2>Need help with another application?</h2>
+    <p>Share your equipment, operating environment and backup requirements so we can help identify suitable options.</p>
     <div class="cta-actions"><a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a><a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Contact Our Team</a></div>
   </div>
 </section>

@@ -13,7 +13,7 @@
     {% if product_category %}
     <p class="subtitle">Explore available {{ product_category|lower }} products. {{ products|length }} options are listed below.</p>
     {% else %}
-    <p class="subtitle">Explore batteries for home inverter backup, UPS, solar storage, industrial systems and vehicles. {{ products|length }} categories to help you get started.</p>
+    <p class="subtitle">Explore batteries for home inverter backup, UPS, solar storage, industrial systems and vehicles. {{ products|length }} battery products to help you get started.</p>
     {% endif %}
   </div>
 </section>
@@ -30,7 +30,6 @@
         <button class="filter-btn" data-filter="solar" aria-pressed="false">Solar</button>
         <button class="filter-btn" data-filter="industrial" aria-pressed="false">Industrial</button>
         <button class="filter-btn" data-filter="automotive" aria-pressed="false">Automotive</button>
-        <button class="filter-btn" data-filter="stabilizer" aria-pressed="false">Stabilizers</button>
       </div>
       <div class="product-tools" aria-label="Battery tools">
         <a class="btn btn--secondary btn--sm" href="{{ url_for('product_compare') }}">Compare batteries</a>

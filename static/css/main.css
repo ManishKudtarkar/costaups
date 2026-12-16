@@ -2371,7 +2371,7 @@ section { padding: var(--space-4xl) 0; }
 /* ============================================================
    INDUSTRIES & RESOURCES PAGES
    ============================================================ */
-.industry-detail-section { padding: var(--space-2xl) 0 var(--space-4xl); }
+.industry-detail-section { padding: var(--space-2xl) 0 var(--space-4xl); scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .industry-detail-layout {
   display: grid;

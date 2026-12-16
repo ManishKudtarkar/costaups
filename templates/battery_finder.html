@@ -17,7 +17,7 @@
       <label for="finder-category">Battery category</label>
       <select id="finder-category" name="category">
         <option value="">Any category</option>
-        {% for category, label in [('inverter','Inverter batteries'),('ups','UPS batteries'),('lithium','Lithium batteries'),('solar','Solar batteries'),('industrial','Industrial batteries'),('automotive','Automotive batteries'),('stabilizer','Voltage stabilizers')] %}
+        {% for category, label in [('inverter','Inverter batteries'),('ups','UPS batteries'),('lithium','Lithium batteries'),('solar','Solar batteries'),('industrial','Industrial batteries'),('automotive','Automotive batteries')] %}
         <option value="{{ category }}" {% if request.args.get('category') == category %}selected{% endif %}>{{ label }}</option>
         {% endfor %}
       </select>
