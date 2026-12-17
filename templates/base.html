@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Costa Power Industries | UPS &amp; Battery Solutions{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Costa Power Industries supplies UPS systems, batteries, inverters and voltage stabilizers for business and industrial power needs in Mumbai and Thane.{% endblock %}">
+  <title>{% block title %}UPS Systems, Batteries &amp; AMC in Mumbai | Costa Power{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}UPS systems, batteries, inverters, stabilizers and AMC support for commercial and industrial customers across Mumbai, Thane and Navi Mumbai. Contact Costa Power.{% endblock %}">
   <meta name="author" content="Costa Power Industries Pvt. Ltd.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="{% block canonical %}https://www.upsbatteriesindia.com/{% endblock %}">
-  <meta property="og:title" content="{% block og_title %}Costa Power | UPS, Batteries &amp; Power Solutions{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}UPS systems, batteries, inverters, voltage stabilizers and critical-power services from Costa Power.{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="{% block og_title %}UPS Systems, Batteries &amp; AMC in Mumbai | Costa Power{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}UPS systems, batteries, inverters, stabilizers and AMC support for commercial and industrial customers across Mumbai, Thane and Navi Mumbai.{% endblock %}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:url" content="{% block og_url %}https://www.upsbatteriesindia.com/{% endblock %}">
   <meta property="og:image" content="{{ url_for('static', filename='images/costa-power-industries.png', _external=True) }}">
@@ -20,13 +21,14 @@
   <meta property="og:image:alt" content="Costa Power Industries Pvt. Ltd. logo">
   <meta property="og:site_name" content="Costa Power">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block tw_title %}Costa Power{% endblock %}">
-  <meta name="twitter:description" content="{% block tw_description %}UPS systems, batteries, inverters and power services from Costa Power.{% endblock %}">
+  <meta name="twitter:title" content="{% block tw_title %}UPS Systems, Batteries &amp; AMC in Mumbai | Costa Power{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_description %}UPS systems, batteries, inverters, stabilizers and AMC support across Mumbai, Thane and Navi Mumbai.{% endblock %}">
   <meta name="twitter:image" content="{{ url_for('static', filename='images/costa-power-industries.png', _external=True) }}">
+  <meta name="twitter:image:alt" content="Costa Power Industries power backup products and services">
   <link rel="icon" href="{{ url_for('static', filename='images/costa-power-mark.png') }}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='14.0') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='16.0') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
@@ -41,15 +43,121 @@
       </div>
       <nav class="nav" id="main-nav" aria-label="Main navigation">
         <div class="nav-item"><a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}active{% endif %}">Home</a></div>
-        <div class="nav-item"><a href="{{ url_for('ups_page') }}" class="nav-link {% if active_page == 'ups' %}active{% endif %}">UPS</a></div>
-        <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">Battery</a></div>
-        <div class="nav-item"><a href="{{ url_for('stabilizer_page') }}" class="nav-link {% if active_page == 'stabilizer' %}active{% endif %}">Stabilizer</a></div>
-        <div class="nav-item"><a href="{{ url_for('inverter_page') }}" class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter</a></div>
-        <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}">AMC</a></div>
-        <div class="nav-item"><a href="{{ url_for('home') }}#applications" class="nav-link">Solutions</a></div>
-        <div class="nav-item"><a href="{{ url_for('home') }}#brands" class="nav-link">Brands</a></div>
-        <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a></div>
-        <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a></div>
+        <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About Us</a></div>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'portfolio' %}active{% endif %}">Portfolio<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Power portfolio">
+            <div class="mega-menu-header">Explore Costa Power's products and services</div>
+            <div class="mega-menu-grid mega-menu-grid--2col">
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">ϟ</span><span class="mega-menu-item-text"><strong>All categories</strong><span>Browse the complete product and service portfolio</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">ϟ</span><span class="mega-menu-item-text"><strong>UPS systems</strong><span>Online, offline and industrial UPS options</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">▣</span><span class="mega-menu-item-text"><strong>Batteries</strong><span>UPS, inverter, solar and industrial ranges</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('inverter_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">⌂</span><span class="mega-menu-item-text"><strong>Inverters</strong><span>Backup options for home and business</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">⇅</span><span class="mega-menu-item-text"><strong>Voltage stabilizers</strong><span>Single-phase, three-phase and servo ranges</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">⚙</span><span class="mega-menu-item-text"><strong>AMC and maintenance</strong><span>Inspection, repair and service enquiries</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('industries_page') }}"><span class="mega-menu-item-icon" aria-hidden="true">⌂</span><span class="mega-menu-item-text"><strong>Critical facility support</strong><span>Power quality and facility services</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'ups' %}active{% endif %}">UPS<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="UPS categories">
+            <div class="mega-menu-header">UPS products and manufacturers</div>
+            <div class="mega-menu-grid mega-menu-grid--2col">
+              <a class="mega-menu-item" href="{{ url_for('ups_page') }}"><span class="mega-menu-item-text"><strong>All UPS systems</strong><span>Browse available UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-1"><span class="mega-menu-item-text"><strong>APC UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems"><span class="mega-menu-item-text"><strong>Emerson UPS</strong><span>Confirm current models and availability</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-3"><span class="mega-menu-item-text"><strong>Numeric UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-4"><span class="mega-menu-item-text"><strong>Hitachi UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-5"><span class="mega-menu-item-text"><strong>Delta UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-6"><span class="mega-menu-item-text"><strong>BPE UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-7"><span class="mega-menu-item-text"><strong>Eaton UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-8"><span class="mega-menu-item-text"><strong>Luminous UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-9"><span class="mega-menu-item-text"><strong>Microtek UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='ups') }}"><span class="mega-menu-item-text"><strong>UPS batteries</strong><span>Battery options for compatible UPS systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-offering-8"><span class="mega-menu-item-text"><strong>UPS installation</strong><span>Installation and site assessment enquiries</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'products' %}active{% endif %}">Battery<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Battery categories">
+            <div class="mega-menu-header">Battery brands and product types</div>
+            <div class="mega-menu-grid mega-menu-grid--2col">
+              <a class="mega-menu-item" href="{{ url_for('products_page') }}"><span class="mega-menu-item-text"><strong>All batteries</strong><span>View the complete battery range</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-1"><span class="mega-menu-item-text"><strong>Exide Battery</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-2"><span class="mega-menu-item-text"><strong>Quanta Battery</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-3"><span class="mega-menu-item-text"><strong>Rocket Battery</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-4"><span class="mega-menu-item-text"><strong>Panasonic Battery</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='ups') }}"><span class="mega-menu-item-text"><strong>SMF VRLA Battery</strong><span>UPS battery options</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='inverter') }}"><span class="mega-menu-item-text"><strong>Tubular Batteries</strong><span>Inverter battery options</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-5"><span class="mega-menu-item-text"><strong>Rays Battery</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='lithium') }}"><span class="mega-menu-item-text"><strong>Lithium ION Batteries</strong><span>Options for compatible systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='solar') }}"><span class="mega-menu-item-text"><strong>Solar Batteries</strong><span>Storage options for solar systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='industrial') }}"><span class="mega-menu-item-text"><strong>Industrial Batteries</strong><span>Options for industrial backup</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='automotive') }}"><span class="mega-menu-item-text"><strong>Automotive Batteries</strong><span>Starting batteries matched to fitment</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'amc' %}active{% endif %}">AMC<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Maintenance and AMC services">
+            <div class="mega-menu-header">Maintenance and field services</div>
+            <div class="mega-menu-grid">
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}"><span class="mega-menu-item-text"><strong>UPS AMC</strong><span>Planned maintenance for supported UPS systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-1"><span class="mega-menu-item-text"><strong>UPS AMC Service</strong><span>Preventive maintenance enquiries</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-1"><span class="mega-menu-item-text"><strong>UPS AMC Vendors</strong><span>Discuss AMC service requirements</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-2"><span class="mega-menu-item-text"><strong>UPS Repair</strong><span>Inspection and repair enquiries</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-3"><span class="mega-menu-item-text"><strong>Battery replacement</strong><span>Replacement coordination and assessment</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-4"><span class="mega-menu-item-text"><strong>Site surveys</strong><span>Assess equipment and site requirements</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-5"><span class="mega-menu-item-text"><strong>DG maintenance</strong><span>Discuss generator maintenance needs</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-6"><span class="mega-menu-item-text"><strong>Inverter AMC</strong><span>Maintenance service enquiries</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Inverter categories">
+            <div class="mega-menu-header">Inverter brands and product types</div>
+            <div class="mega-menu-grid mega-menu-grid--2col">
+              <a class="mega-menu-item" href="{{ url_for('inverter_page') }}"><span class="mega-menu-item-text"><strong>All Inverters</strong><span>Browse inverter products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-brand-1"><span class="mega-menu-item-text"><strong>Luminous Inverter</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-brand-2"><span class="mega-menu-item-text"><strong>Microtek Inverter</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-brand-3"><span class="mega-menu-item-text"><strong>Exide Inverter</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='inverter') }}"><span class="mega-menu-item-text"><strong>Inverter Battery</strong><span>Battery options for compatible inverters</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('inverter_page') }}"><span class="mega-menu-item-text"><strong>Industrial Inverters</strong><span>Enquire about inverter systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-6"><span class="mega-menu-item-text"><strong>Inverter AMC Services</strong><span>Maintenance service enquiries</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'stabilizer' %}active{% endif %}">Stabilizers<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Voltage stabilizer categories">
+            <div class="mega-menu-header">Stabilizer categories</div>
+            <div class="mega-menu-grid mega-menu-grid--2col">
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Stabilizers</strong><span>Browse stabilizer options</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Single Phase Stabilizers</strong><span>Options for single-phase supply</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Three Phase Stabilizers</strong><span>Options for three-phase supply</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Stabilizer - Mumbai</strong><span>Enquire about site requirements</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Control Stabilizers</strong><span>Voltage correction options</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>V-Guard Stabilizers</strong><span>Brand enquiry; availability confirmed on request</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Alfa Servo Stabilizers</strong><span>Brand enquiry; availability confirmed on request</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page in ['industries', 'resources'] %}active{% endif %}">Support<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Customer support">
+            <div class="mega-menu-header">Power and facility support</div>
+            <div class="mega-menu-grid">
+              <a class="mega-menu-item" href="{{ url_for('industries_page') }}"><span class="mega-menu-item-text"><strong>Applications</strong><span>Explore support by industry and environment</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#critical-facilities"><span class="mega-menu-item-text"><strong>Critical facility support</strong><span>Power quality, audits and monitoring</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('resources_page') }}"><span class="mega-menu-item-text"><strong>Guides and resources</strong><span>Practical product selection information</span></span></a>
+            </div>
+          </div>
+        </details>
+        <div class="nav-item"><a href="https://www.youtube.com/channel/UCZz6Z2YEzpLmRUy9BVCcd8g?view_as=subscriber" class="nav-link" target="_blank" rel="noopener noreferrer">Media</a></div>
+        <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contacts</a></div>
         <div class="nav-item nav-mobile-actions"><a class="nav-link" href="tel:+919820710392">Call +91 98207 10392</a></div>
         <div class="nav-item nav-mobile-actions"><a class="nav-link" href="{{ url_for('request_quote') }}">Request a Quote</a></div>
       </nav>
@@ -72,7 +180,7 @@
           <a class="footer-brand-logo" href="{{ url_for('home') }}" aria-label="Costa Power Industries home">
             <img src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. logo" width="1600" height="595" loading="lazy" decoding="async">
           </a>
-          <p class="footer-description">COSTA POWER INDUSTRIES PVT. LTD. supplies UPS systems, batteries, inverters, stabilizers and critical-power support for business and industrial sites.</p>
+          <p class="footer-description">Costa Power Industries Pvt. Ltd. supports commercial and industrial customers with UPS systems, batteries, inverters, stabilizers, installation and UPS AMC across Mumbai, Thane and Navi Mumbai.</p>
           <div class="social-links">
             <a href="https://wa.me/919820710392" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">WA</a>
             <a href="https://www.facebook.com/costa.power.77" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">f</a>
@@ -114,7 +222,7 @@
           <h4>Contact</h4>
           <div class="footer-contact-list">
             <div class="footer-contact-item"><a href="tel:+919820710392">+91 98207 10392</a> · <a href="tel:+918655672283">+91 86556 72283</a></div>
-            <div class="footer-contact-item"><span><a href="mailto:sales@upsbatteriesindia.com">sales@upsbatteriesindia.com</a><br><a href="mailto:sunil@upsbatteriesindia.com">sunil@upsbatteriesindia.com</a></span></div>
+            <div class="footer-contact-item"><span><a href="mailto:sales@upsbatteriesindia.com">sales@upsbatteriesindia.com</a><br><a href="mailto:sunil@upsbatteriesindia.com">sandesh@upsbatteriesindia.com</a></span></div>
             <div class="footer-contact-item"><span>Head Office: 209, 2nd Floor, Infinity Business Park, MIDC Phase 1, Dombivli (East), Thane 421203</span></div>
           </div>
         </div>

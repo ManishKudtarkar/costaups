@@ -24,12 +24,12 @@
         <p>{{ item.summary }}</p>
         <h3>Product &amp; service categories</h3>
         <ul class="power-portfolio-list">
-          {% for offering in item.offerings %}<li>{{ offering }}</li>{% endfor %}
+          {% for offering in item.offerings %}<li id="{{ item.id }}-offering-{{ loop.index }}">{{ offering }}</li>{% endfor %}
         </ul>
         {% if item.brands %}
         <h3>Brand enquiries</h3>
         <div class="power-brand-list">
-          {% for brand in item.brands %}<span>{{ brand }}</span>{% endfor %}
+          {% for brand in item.brands %}<span id="{{ item.id }}-brand-{{ loop.index }}">{{ brand }}</span>{% endfor %}
         </div>
         {% endif %}
         <a href="{{ url_for('request_quote') }}?application={{ item.name|urlencode }}" class="btn btn--secondary btn--sm">Enquire about {{ item.name }}</a>

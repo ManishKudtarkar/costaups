@@ -58,6 +58,7 @@ def sitemap():
 
     # Core pages
     pages.append({"url": "https://www.upsbatteriesindia.com/",                    "priority": "1.0", "changefreq": "weekly"})
+    pages.append({"url": "https://www.upsbatteriesindia.com/catalogue",           "priority": "0.9", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/products",             "priority": "0.9", "changefreq": "weekly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/ups",                  "priority": "0.8", "changefreq": "monthly"})
     pages.append({"url": "https://www.upsbatteriesindia.com/stabilizers",          "priority": "0.8", "changefreq": "monthly"})
@@ -279,11 +280,32 @@ def home():
 @app.route("/products")
 def products_page():
     products = load_batteries()
-    return render_template("products.html", products=products)
+    category = request.args.get("category", "").strip().casefold()
+    category_titles = {
+        "ups": "UPS Batteries",
+        "inverter": "Inverter Batteries",
+        "lithium": "Lithium Batteries",
+        "solar": "Solar Batteries",
+        "industrial": "Industrial Batteries",
+        "automotive": "Automotive Batteries",
+    }
+    if category:
+        if category not in category_titles:
+            abort(404)
+        products = [
+            product for product in products
+            if str(product.get("category_filter") or "").casefold() == category
+        ]
+    return render_template(
+        "products.html",
+        products=products,
+        product_category=category_titles.get(category),
+        active_page="products"
+    )
 
 @app.route("/catalogue")
 def catalogue_page():
-    return redirect(url_for("home") + "#portfolio", code=301)
+    return render_template("catalogue.html", catalogue=load_catalogue())
 
 
 def render_portfolio_item(item_id, active_page):

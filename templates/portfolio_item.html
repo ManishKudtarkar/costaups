@@ -18,7 +18,7 @@
     <article class="power-portfolio-card">
       <h2>Product &amp; service categories</h2>
       <ul class="power-portfolio-list">
-        {% for offering in item.offerings %}<li>{{ offering }}</li>{% endfor %}
+        {% for offering in item.offerings %}<li id="{{ item.id }}-offering-{{ loop.index }}">{{ offering }}</li>{% endfor %}
       </ul>
       {% if item.brands %}
       <h2>Brand enquiries</h2>
