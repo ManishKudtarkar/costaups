@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% set active_page = active_page|default("products") %}
-{% block title %}{% if product_category %}{{ product_category }} Products{% else %}UPS &amp; Battery Products{% endif %} | Costa Power{% endblock %}
-{% block meta_description %}{% if product_category %}Explore {{ product_category|lower }} products from Costa Power Industries.{% else %}Explore UPS batteries, inverter batteries, SMF VRLA, tubular and lithium battery options from Costa Power Industries.{% endif %}{% endblock %}
-{% block canonical %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}
+{% block title %}{% if product_category %}{{ product_category }} in India{% else %}UPS &amp; Battery Products Across India{% endif %} | Costa Power{% endblock %}
+{% block meta_description %}{% if product_category %}Explore {{ product_category|lower }} options with supply and export enquiries handled by Costa Power Industries across India.{% else %}Explore UPS batteries, inverter batteries, SMF VRLA, tubular and lithium battery options with supply enquiries across India.{% endif %}{% endblock %}
+{% block canonical %}https://www.costaups.com{{ request.path }}{% endblock %}
 {% block og_title %}{% if product_category %}{{ product_category }} Products{% else %}UPS &amp; Battery Products{% endif %} | Costa Power{% endblock %}
-{% block og_url %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}
+{% block og_url %}https://www.costaups.com{{ request.path }}{% endblock %}
 {% block content %}
 <section class="page-head" id="products-head">
   <div class="container">

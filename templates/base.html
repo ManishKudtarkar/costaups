@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}UPS Systems, Batteries &amp; AMC in Mumbai | Costa Power{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}UPS systems, batteries, inverters, stabilizers and AMC support for commercial and industrial customers across Mumbai, Thane and Navi Mumbai. Contact Costa Power.{% endblock %}">
+  <title>{% block title %}UPS Systems &amp; Batteries Across India | Costa Power{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}UPS systems, batteries, inverters, stabilizers and AMC support across India, with product supply and export enquiries handled from Maharashtra.{% endblock %}">
+  <meta name="robots" content="{% block meta_robots %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endblock %}">
+  <meta name="geo.region" content="IN-MH">
+  <meta name="geo.placename" content="Dombivli, Maharashtra, India">
+  <link rel="alternate" hreflang="en-IN" href="{% block hreflang %}https://www.costaups.com{{ request.path }}{% endblock %}">
+  <link rel="alternate" hreflang="x-default" href="{% block hreflang_default %}https://www.costaups.com{{ request.path }}{% endblock %}">
   <meta name="author" content="Costa Power Industries Pvt. Ltd.">
-  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="{% block canonical %}https://www.upsbatteriesindia.com{{ request.path }}{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://www.costaups.com{{ request.path }}{% endblock %}">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="{% block og_title %}UPS Systems, Batteries &amp; AMC in Mumbai | Costa Power{% endblock %}">
   <meta property="og:description" content="{% block og_description %}UPS systems, batteries, inverters, stabilizers and AMC support for commercial and industrial customers across Mumbai, Thane and Navi Mumbai.{% endblock %}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:url" content="{% block og_url %}https://www.upsbatteriesindia.com/{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}https://www.costaups.com{{ request.path }}{% endblock %}">
   <meta property="og:image" content="{{ url_for('static', filename='images/costa-power-industries.png', _external=True) }}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1600">
@@ -30,7 +34,60 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='19.1') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  {% block structured_data %}{% endblock %}
+  {% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.costaups.com/#organization",
+        "name": "Costa Power Industries Pvt. Ltd.",
+        "legalName": "Costa Power Industries Private Limited",
+        "url": "https://www.costaups.com/",
+        "logo": "https://www.costaups.com/static/images/costa-power-industries.png",
+        "description": "India-based supplier of UPS systems, batteries, inverters, stabilizers and maintenance support, with export enquiries handled on request.",
+        "email": "sales@costaups.com",
+        "telephone": "+91-9820710392",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "209, 2nd Floor, Infinity Business Park, MIDC Phase 1",
+          "addressLocality": "Dombivli East",
+          "addressRegion": "Maharashtra",
+          "postalCode": "421203",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "AdministrativeArea", "name": "Maharashtra" }
+        ],
+        "knowsAbout": [
+          "UPS systems",
+          "UPS batteries",
+          "Industrial batteries",
+          "Inverters",
+          "Voltage stabilizers",
+          "UPS maintenance",
+          "Power backup export"
+        ],
+        "sameAs": [
+          "https://www.facebook.com/costa.power.77",
+          "https://linkedin.com/in/costa-power-19174a181",
+          "https://www.youtube.com/channel/UCZz6Z2YEzpLmRUy9BVCcd8g"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.costaups.com/#website",
+        "url": "https://www.costaups.com/",
+        "name": "Costa Power",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://www.costaups.com/#organization" }
+      }
+    ]
+  }
+  </script>
+  {% endblock %}
 </head>
 <body>
   <header class="site-header {% block header_class %}{% endblock %}" id="site-header">
@@ -147,13 +204,14 @@
           </div>
         </details>
         <details class="nav-item nav-dropdown">
-          <summary class="nav-link {% if active_page in ['industries', 'resources'] %}active{% endif %}">Support<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <summary class="nav-link {% if active_page in ['industries', 'resources', 'export'] %}active{% endif %}">Support<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
           <div class="mega-menu" aria-label="Customer support">
             <div class="mega-menu-header">Power and facility support</div>
             <div class="mega-menu-grid">
               <a class="mega-menu-item" href="{{ url_for('industries_page') }}"><span class="mega-menu-item-text"><strong>Applications</strong><span>Explore support by industry and environment</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#critical-facilities"><span class="mega-menu-item-text"><strong>Critical facility support</strong><span>Power quality, audits and monitoring</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('resources_page') }}"><span class="mega-menu-item-text"><strong>Guides and resources</strong><span>Practical product selection information</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('export_page') }}"><span class="mega-menu-item-text"><strong>Export enquiries</strong><span>Product supply from India</span></span></a>
             </div>
           </div>
         </details>
@@ -180,7 +238,7 @@
           <a class="footer-brand-logo" href="{{ url_for('home') }}" aria-label="Costa Power Industries home">
             <img src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. logo" width="1600" height="595" loading="lazy" decoding="async">
           </a>
-          <p class="footer-description">Costa Power Industries Pvt. Ltd. supports commercial and industrial customers with UPS systems, batteries, inverters, stabilizers, installation and UPS AMC across Mumbai, Thane and Navi Mumbai.</p>
+          <p class="footer-description">Costa Power Industries Pvt. Ltd. supplies UPS systems, batteries, inverters, stabilizers and maintenance support across India, with export enquiries handled from Maharashtra.</p>
           <div class="social-links">
             <a href="https://wa.me/919820710392" target="_blank" rel="noopener noreferrer" aria-label="Chat with Costa Power on WhatsApp" class="social-link">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.8 9.8 0 0 0-8.42 14.82L2.3 22l5.3-1.39A9.8 9.8 0 1 0 12.04 2Zm0 17.8a8 8 0 0 1-4.08-1.12l-.29-.17-3.14.82.84-3.06-.19-.31A8 8 0 1 1 12.04 19.8Zm4.4-5.98c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.19-.47-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.83.81-.83 1.99s.85 2.31.97 2.47c.12.16 1.67 2.55 4.05 3.58.57.25 1.01.39 1.35.5.57.18 1.09.15 1.5.09.46-.07 1.43-.58 1.63-1.13.2-.56.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>
@@ -223,6 +281,7 @@
             <a href="{{ url_for('product_compare') }}">Compare Batteries</a>
             <a href="{{ url_for('industries_page') }}">Applications</a>
             <a href="{{ url_for('request_quote') }}">Request a Quote</a>
+            <a href="{{ url_for('export_page') }}">Export Enquiries</a>
           </nav>
         </div>
         <div class="footer-section">
@@ -234,7 +293,7 @@
             </div>
             <div class="footer-contact-item">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <div class="footer-contact-copy"><strong>Email</strong><a href="mailto:sales@upsbatteriesindia.com">sales@upsbatteriesindia.com</a><a href="mailto:sandesh@upsbatteriesindia.com">sandesh@upsbatteriesindia.com</a></div>
+              <div class="footer-contact-copy"><strong>Email</strong><a href="mailto:sales@costaups.com">sales@costaups.com</a><a href="mailto:sandesh@costaups.com">sandesh@costaups.com</a></div>
             </div>
             <div class="footer-contact-item">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>

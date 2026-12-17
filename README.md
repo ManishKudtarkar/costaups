@@ -43,8 +43,8 @@ Important:
 
 In **Project Settings -> Domains**:
 
-1. Add your domain (example: `upsbatteriesindia.com`).
-2. Add the `www` subdomain (`www.upsbatteriesindia.com`).
+1. Add your domain (example: `costaups.com`).
+2. Add the `www` subdomain (`www.costaups.com`).
 3. In your DNS provider, configure records exactly as shown by Vercel:
 	- Usually `A` record for apex (`@`) to `76.76.21.21`
 	- Usually `CNAME` for `www` to `cname.vercel-dns.com`

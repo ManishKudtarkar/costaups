@@ -3,6 +3,9 @@ Allow: /
 
 Disallow: /api/
 Disallow: /health
+Disallow: /pump-finder
+Disallow: /events
+Disallow: /price-list
 
 Sitemap: https://www.costaups.com/sitemap.xml
 

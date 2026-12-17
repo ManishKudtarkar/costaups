@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% set active_page = "export" %}
+
+{% block title %}UPS &amp; Battery Export from India | Costa Power{% endblock %}
+{% block meta_description %}Enquire about UPS systems, batteries, inverters and stabilizers for export from India. Share destination, quantities and specifications for a supply assessment.{% endblock %}
+{% block canonical %}https://www.costaups.com/export{% endblock %}
+{% block og_title %}UPS &amp; Battery Export from India | Costa Power{% endblock %}
+{% block og_description %}India-based export enquiries for UPS systems, batteries, inverters and stabilizers from Costa Power Industries.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.costaups.com/export/#service",
+      "name": "Power Equipment Export Enquiries",
+      "provider": { "@id": "https://www.costaups.com/#organization" },
+      "areaServed": { "@type": "Country", "name": "India" },
+      "description": "Export enquiries and supply coordination for UPS systems, batteries, inverters and voltage stabilizers."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.costaups.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Export", "item": "https://www.costaups.com/export" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Export</span></nav>
+    <h1>UPS &amp; Battery Export from India</h1>
+    <p class="subtitle">Supply enquiries for commercial and industrial power backup equipment.</p>
+  </div>
+</section>
+<section class="about-section">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-text">
+        <span class="eyebrow">International supply enquiries</span>
+        <h2>Equipment sourcing coordinated for export requirements</h2>
+        <p>Costa Power Industries Pvt. Ltd. accepts export enquiries for UPS systems, UPS batteries, inverter batteries, industrial batteries, inverters and voltage stabilizers from its base in Maharashtra, India.</p>
+        <h3>Information for a faster assessment</h3>
+        <ul class="battery-checklist">
+          <li>Destination country and required delivery location</li>
+          <li>Product category, brand preference and quantity</li>
+          <li>Technical ratings, voltage, capacity or model number</li>
+          <li>Required documentation and target delivery schedule</li>
+        </ul>
+        <p>Availability, compatibility, export documentation, logistics, taxes and delivery terms must be confirmed for each enquiry. Battery products may require applicable transport and hazardous-goods handling arrangements.</p>
+      </div>
+      <div class="about-media">
+        <div class="form-header"><h3>Start an export enquiry</h3><p>Tell us the destination and equipment requirements.</p></div>
+        <a href="{{ url_for('request_quote') }}" class="btn btn--primary" style="width:100%; justify-content:center;">Request an Export Quote</a>
+        <a href="https://wa.me/919820710392?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20export%20supply" class="btn btn--secondary" style="width:100%; justify-content:center; margin-top:var(--space-sm);" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

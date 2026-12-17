@@ -23,6 +23,15 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 60 * 60 * 24 * 7
 
 
+@app.before_request
+def redirect_to_canonical_host():
+    host = (request.host or "").lower().split(":")[0]
+    if host in {"costaups.com", "upsbatteriesindia.com", "www.upsbatteriesindia.com"}:
+        path = request.full_path.rstrip("?")
+        return redirect(f"https://www.costaups.com{path}", code=301)
+    return None
+
+
 @app.after_request
 def add_cache_headers(response):
     """Cache static assets aggressively to speed up repeat visits."""
@@ -45,8 +54,11 @@ Allow: /
 # Disallow admin/API endpoints from indexing
 Disallow: /api/
 Disallow: /health
+Disallow: /pump-finder
+Disallow: /events
+Disallow: /price-list
 
-Sitemap: https://www.upsbatteriesindia.com/sitemap.xml
+Sitemap: https://www.costaups.com/sitemap.xml
 """
     return Response(content, mimetype="text/plain")
 
@@ -57,34 +69,35 @@ def sitemap():
     pages = []
 
     # Core pages
-    pages.append({"url": "https://www.upsbatteriesindia.com/",                    "priority": "1.0", "changefreq": "weekly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/catalogue",           "priority": "0.9", "changefreq": "weekly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/products",             "priority": "0.9", "changefreq": "weekly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/ups",                  "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/stabilizers",          "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/amc",                  "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/inverters",            "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/product-compare",      "priority": "0.6", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/battery-finder",       "priority": "0.7", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/about",                "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/contact",              "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/request-quote",        "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/industries",           "priority": "0.8", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/resources",            "priority": "0.7", "changefreq": "monthly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/privacy-policy",       "priority": "0.3", "changefreq": "yearly"})
-    pages.append({"url": "https://www.upsbatteriesindia.com/terms-of-service",     "priority": "0.3", "changefreq": "yearly"})
+    pages.append({"url": "https://www.costaups.com/",                    "priority": "1.0", "changefreq": "weekly"})
+    pages.append({"url": "https://www.costaups.com/catalogue",           "priority": "0.9", "changefreq": "weekly"})
+    pages.append({"url": "https://www.costaups.com/products",             "priority": "0.9", "changefreq": "weekly"})
+    pages.append({"url": "https://www.costaups.com/ups",                  "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/stabilizers",          "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/amc",                  "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/inverters",            "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/product-compare",      "priority": "0.6", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/battery-finder",       "priority": "0.7", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/about",                "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/contact",              "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/request-quote",        "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/industries",           "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/resources",            "priority": "0.7", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/export",               "priority": "0.8", "changefreq": "monthly"})
+    pages.append({"url": "https://www.costaups.com/privacy-policy",       "priority": "0.3", "changefreq": "yearly"})
+    pages.append({"url": "https://www.costaups.com/terms-of-service",     "priority": "0.3", "changefreq": "yearly"})
 
     # Industry detail pages
     industry_slugs = ["home-office-backup", "data-centres", "solar-energy", "telecom-infrastructure", "mobility"]
     for slug in industry_slugs:
-        pages.append({"url": f"https://www.upsbatteriesindia.com/industries/{slug}", "priority": "0.7", "changefreq": "monthly"})
+        pages.append({"url": f"https://www.costaups.com/industries/{slug}", "priority": "0.7", "changefreq": "monthly"})
 
     # Dynamic product pages
     products = load_products()
     for product in products:
         if product.get("id"):
             pages.append({
-                "url": f"https://www.upsbatteriesindia.com/product/{product['id']}",
+                "url": f"https://www.costaups.com/product/{product['id']}",
                 "priority": "0.8",
                 "changefreq": "monthly"
             })
@@ -624,6 +637,10 @@ def industry_detail(slug):
 @app.route("/resources")
 def resources_page():
     return render_template("resources.html")
+
+@app.route("/export")
+def export_page():
+    return render_template("export.html", active_page="export")
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
