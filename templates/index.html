@@ -2,13 +2,13 @@
 
 {% set active_page = "home" %}
 
-{% block title %}UPS &amp; Battery Solutions in Mumbai &amp; Thane | Costa Power{% endblock %}
-{% block meta_description %}Find UPS systems, batteries, inverters and voltage stabilizers for business and industrial use. Contact Costa Power in Dombivli, serving Mumbai and Thane.{% endblock %}
+{% block title %}Industrial UPS &amp; Automotive Batteries | Costa Power{% endblock %}
+{% block meta_description %}Explore industrial UPS systems, automotive and backup batteries, inverters, voltage stabilizers and AMC services from Costa Power in Dombivli, serving Mumbai and Thane.{% endblock %}
 {% block canonical %}https://www.upsbatteriesindia.com/{% endblock %}
-{% block og_title %}UPS &amp; Battery Solutions in Mumbai &amp; Thane | Costa Power{% endblock %}
-{% block og_description %}Explore UPS systems, batteries, inverters and voltage stabilizers for commercial and industrial power requirements. Contact Costa Power in Dombivli.{% endblock %}
-{% block tw_title %}UPS &amp; Battery Solutions | Costa Power{% endblock %}
-{% block tw_description %}Explore UPS systems, batteries, inverters and voltage stabilizers for business and industrial power needs in Mumbai and Thane.{% endblock %}
+{% block og_title %}Industrial UPS &amp; Automotive Batteries | Costa Power{% endblock %}
+{% block og_description %}Explore UPS systems, automotive and backup batteries, inverters, stabilizers and service enquiries for commercial and industrial sites.{% endblock %}
+{% block tw_title %}Industrial UPS &amp; Automotive Batteries | Costa Power{% endblock %}
+{% block tw_description %}UPS systems, automotive and backup batteries, inverters, stabilizers and AMC services for business and industrial power needs.{% endblock %}
 {% block header_class %}site-header-transparent{% endblock %}
 
 {% block structured_data %}
@@ -67,193 +67,187 @@
 {% endblock %}
 
 {% block content %}
-<section class="hero-main battery-hero" aria-label="Battery solutions">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="container hero-content">
-    <div class="hero-copy">
-      <div class="hero-eyebrow">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 11l3 3L22 4"/></svg>
-        UPS &amp; battery solutions · Dombivli, Mumbai &amp; Thane
-      </div>
-      <h1>UPS and battery solutions for <span class="highlight">business continuity.</span></h1>
-      <p class="lead">Commercial UPS systems, batteries, inverters and voltage stabilizers for dependable power protection across Mumbai, Thane and Maharashtra.</p>
-    </div>
-    <div class="battery-hero-visual">
-      <div class="battery-hero-glow"></div>
-      <img src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. — Market Leader in UPS" width="1600" height="595" fetchpriority="high" decoding="async">
-    </div>
-    <div class="battery-hero-details">
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="hero-stat-value">UPS</div><div class="hero-stat-label">Backup systems</div></div>
-        <div class="hero-stat"><div class="hero-stat-value">Battery</div><div class="hero-stat-label">Power solutions</div></div>
-        <div class="hero-stat"><div class="hero-stat-value">AMC</div><div class="hero-stat-label">Service enquiries</div></div>
-      </div>
-      <div class="hero-actions">
-        <a href="{{ url_for('home') }}#portfolio" class="btn btn--primary btn--lg">Explore Power Solutions</a>
+<section class="corporate-hero" aria-labelledby="home-title">
+  <div class="container corporate-hero-layout">
+    <div class="corporate-hero-copy">
+      <p class="corporate-eyebrow"><span aria-hidden="true"></span> UPS systems · batteries · power services</p>
+      <h1 id="home-title">Powering business.<br><span>Protecting what matters.</span></h1>
+      <p class="corporate-hero-lead">Explore dependable UPS, automotive battery and power-backup options for commercial, industrial and critical applications.</p>
+      <div class="corporate-hero-actions">
+        <a href="#products" class="btn btn--primary btn--lg">Explore Product Range</a>
         <a href="{{ url_for('request_quote') }}" class="btn btn--ghost btn--lg">Request a Quote</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="category-strip" aria-label="Battery categories">
-  <div class="container">
-    <div class="category-strip-grid">
-      {% for category, label, icon in [
-        ('inverter', 'Inverter Batteries', '⌂'),
-        ('ups', 'UPS Batteries', 'ϟ'),
-        ('lithium', 'Lithium Batteries', '▣'),
-        ('solar', 'Solar Batteries', '☼'),
-        ('industrial', 'Industrial', '▤'),
-        ('automotive', 'Automotive', '↗'),
-        ('stabilizer', 'Stabilizers', '⇅')
-      ] %}
-      <a href="{{ url_for('products_page') }}?category={{ category }}" class="category-chip">
-        <span class="category-chip-icon" aria-hidden="true">{{ icon }}</span>
-        <span class="category-chip-label">{{ label }}</span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="battery-portfolio-preview" id="portfolio">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Costa Power portfolio</span>
-      <h2>Complete backup-power solutions</h2>
-      <p class="subtitle">Explore UPS systems, batteries, inverters, voltage stabilizers and support services, all on one page.</p>
-    </div>
-    <div class="power-portfolio-grid">
-      {% for item in portfolio %}
-      <article class="power-portfolio-card" id="{{ item.id }}">
-        <div class="power-portfolio-card-top">
-          <span class="power-portfolio-number">{{ "%02d"|format(loop.index) }}</span>
-          <span class="power-portfolio-mark" aria-hidden="true">ϟ</span>
-        </div>
-        <h2>{{ item.name }}</h2>
-        <p>{{ item.summary }}</p>
-        <h3>Product &amp; service categories</h3>
-        <ul class="power-portfolio-list">
-          {% for offering in item.offerings %}<li>{{ offering }}</li>{% endfor %}
-        </ul>
-        {% if item.brands %}
-        <h3>Brand enquiries</h3>
-        <div class="power-brand-list">
-          {% for brand in item.brands %}<span>{{ brand }}</span>{% endfor %}
-        </div>
-        {% endif %}
-        <a href="{{ url_for('request_quote', application=item.name) }}" class="btn btn--secondary btn--sm">Enquire about {{ item.name }}</a>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section id="featured-products" class="battery-section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Our battery range</span>
-      <h2>Find a battery for your kind of backup</h2>
-      <p class="subtitle">From everyday inverter backup to UPS battery banks, start with the use case and we'll help narrow the options.</p>
-    </div>
-    <div class="product-grid">
-      {% for product in products %}
-      <article class="product-card">
-        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
-          <div class="product-card-image"><img src="{{ url_for('static', filename=product.img) }}" alt="" loading="lazy" decoding="async"></div>
-        </a>
-        <div class="product-card-body">
-          <p class="product-card-category">{{ product.category }}</p>
-          <h3 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
-          <p class="product-card-desc">{{ product.description }}</p>
-          <div class="product-card-footer">
-            <span class="product-price">{{ product.price }}</span>
-            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--sm">View Details</a>
-          </div>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-    <div class="battery-center-action"><a href="{{ url_for('products_page') }}" class="btn btn--primary btn--lg">View All Batteries</a></div>
-  </div>
-</section>
-
-<section class="battery-why-section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">A better buying experience</span>
-      <h2>Good backup starts with the right match</h2>
-      <p class="subtitle">Battery chemistry, capacity and charging compatibility matter. Get the details checked before you buy.</p>
-    </div>
-    <div class="features-grid">
-      <article class="feature-card"><div class="feature-icon" aria-hidden="true">01</div><h3>Start with your system</h3><p>Share your UPS or inverter make and model, or a photo of the existing battery label.</p></article>
-      <article class="feature-card"><div class="feature-icon" aria-hidden="true">02</div><h3>Size for real backup</h3><p>Tell us which appliances or equipment need power and the backup time you are aiming for.</p></article>
-      <article class="feature-card"><div class="feature-icon" aria-hidden="true">03</div><h3>Check compatibility</h3><p>Confirm battery type, voltage, capacity, dimensions and charging requirements for your setup.</p></article>
-      <article class="feature-card"><div class="feature-icon" aria-hidden="true">04</div><h3>Get a clear quote</h3><p>Compare available options and request pricing for the battery category that suits your needs.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="battery-use-cases">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Designed around your use</span>
-      <h2>Backup for the places that depend on power</h2>
-    </div>
-    <div class="battery-use-grid">
-      <a href="{{ url_for('industry_detail', slug='home-office-backup') }}"><span>01</span><strong>Homes &amp; offices</strong><small>Inverter and standby backup</small></a>
-      <a href="{{ url_for('industry_detail', slug='data-centres') }}"><span>02</span><strong>IT &amp; data</strong><small>UPS and critical loads</small></a>
-      <a href="{{ url_for('industry_detail', slug='solar-energy') }}"><span>03</span><strong>Solar energy</strong><small>Storage for solar systems</small></a>
-      <a href="{{ url_for('industry_detail', slug='telecom-infrastructure') }}"><span>04</span><strong>Telecom &amp; industry</strong><small>Stationary battery systems</small></a>
-    </div>
-  </div>
-</section>
-
-<section class="battery-selection-section" id="selection-guide">
-  <div class="container battery-selection-grid">
-    <div>
-      <span class="eyebrow">Battery selection guide</span>
-      <h2>What should you know before choosing?</h2>
-      <p class="lead">A few details help us recommend an option that fits your system instead of guessing at capacity.</p>
-      <ul class="battery-checklist">
-        <li>UPS or inverter make, model and voltage</li>
-        <li>Existing battery type, capacity and dimensions</li>
-        <li>Equipment or appliances to keep running</li>
-        <li>Desired backup time and operating conditions</li>
+      <ul class="corporate-hero-points" aria-label="Costa Power product and service areas">
+        <li>UPS systems</li>
+        <li>Battery ranges</li>
+        <li>AMC &amp; service enquiries</li>
       </ul>
-      <a href="{{ url_for('resources_page') }}" class="btn btn--secondary">Read the Battery Guide</a>
     </div>
-    <aside class="battery-selection-card">
-      <span class="battery-selection-icon">ϟ</span>
-      <p class="eyebrow">Need a quick recommendation?</p>
-      <h3>Tell us what you need to keep powered.</h3>
-      <p>Use the battery finder to narrow options by application, or send your requirements for a quote.</p>
-      <a href="{{ url_for('battery_finder') }}" class="btn btn--white">Find a Battery</a>
-    </aside>
-  </div>
-</section>
-
-<section class="battery-faq-section">
-  <div class="container">
-    <div class="section-head" id="battery-faq"><span class="eyebrow">Good to know</span><h2>Battery questions, answered</h2></div>
-    <div class="battery-faq-grid">
-      <article><h3>How do I estimate backup time?</h3><p>It depends on battery capacity, system voltage, inverter efficiency and the load. Share these details for a practical estimate.</p></article>
-      <article><h3>Can I replace my UPS battery with lithium?</h3><p>Only when the UPS supports the battery's chemistry, voltage range, charging profile and communications requirements.</p></article>
-      <article><h3>What battery details should I send?</h3><p>A clear photo of the battery label and the UPS or inverter model are a useful starting point.</p></article>
+    <div class="corporate-hero-visual" aria-label="Power products">
+      <div class="corporate-hero-product">
+        <img src="{{ url_for('static', filename='images/industrial-ups-system.webp') }}" alt="Industrial UPS systems" width="800" height="200" fetchpriority="high" decoding="async">
+        <span>Industrial UPS systems</span>
+      </div>
+      <div class="corporate-hero-battery">
+        <img src="{{ url_for('static', filename='images/exide_battery.webp') }}" alt="Automotive battery range" width="320" height="140" fetchpriority="high" decoding="async">
+        <div><span>Automotive</span><strong>Battery options</strong></div>
+      </div>
+      <div class="corporate-hero-caption"><span aria-hidden="true">+</span> Product selection based on application and equipment requirements</div>
     </div>
   </div>
 </section>
 
-<section class="cta-banner">
-  <div class="container">
-    <h2>Ready to find your backup battery?</h2>
-    <p>Share your equipment, site and uptime requirements. Costa Power can help you explore suitable products and service options.</p>
-    <div class="cta-actions">
-      <a href="{{ url_for('request_quote') }}" class="btn btn--white btn--lg">Request a Quote</a>
-      <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Talk to Our Team</a>
+<section class="corporate-brand-strip" id="brands" aria-labelledby="brands-title">
+  <div class="container corporate-brand-content">
+    <div>
+      <p class="corporate-kicker">A multi-brand product range</p>
+      <h2 id="brands-title">Explore products from recognised manufacturers</h2>
     </div>
+    <ul class="corporate-brand-list" aria-label="Brands available for product enquiries">
+      <li>APC</li><li>Vertiv</li><li>Numeric</li><li>Delta</li><li>Eaton</li><li>Exide</li><li>Luminous</li><li>Microtek</li>
+    </ul>
+    <p class="corporate-brand-note">Brand names are shown for enquiry purposes. Current availability, product compatibility and authorization are confirmed for each requirement.</p>
+  </div>
+</section>
+
+<section class="corporate-products-section" id="products" aria-labelledby="products-title">
+  <span class="corporate-anchor-alias" id="portfolio" aria-hidden="true"></span>
+  <div class="container">
+    <div class="corporate-section-heading">
+      <p class="corporate-kicker">Product portfolio</p>
+      <h2 id="products-title">Power products for every application</h2>
+      <p>Browse the core product ranges, then share your operating requirements for model and availability confirmation.</p>
+    </div>
+    <div class="corporate-category-grid">
+      <a class="corporate-category-card" href="{{ url_for('ups_page') }}">
+        <div class="corporate-category-image"><img src="{{ url_for('static', filename='images/industrial-ups-system.webp') }}" alt="Industrial UPS equipment" loading="lazy" decoding="async"></div>
+        <div class="corporate-category-copy"><span>01 / POWER PROTECTION</span><h3>UPS Systems</h3><p>Online, single-phase, three-phase and industrial UPS options.</p><strong>Explore UPS <span aria-hidden="true">→</span></strong></div>
+      </a>
+      <a class="corporate-category-card corporate-category-card--featured" href="{{ url_for('products_page') }}?category=automotive">
+        <div class="corporate-category-image"><img src="{{ url_for('static', filename='images/exide_battery.webp') }}" alt="Automotive starting batteries" loading="lazy" decoding="async"></div>
+        <div class="corporate-category-copy"><span>02 / VEHICLE POWER</span><h3>Automotive Batteries</h3><p>Starting battery enquiries matched to vehicle fitment and manufacturer requirements.</p><strong>Explore automotive batteries <span aria-hidden="true">→</span></strong></div>
+      </a>
+      <a class="corporate-category-card" href="{{ url_for('products_page') }}?category=inverter">
+        <div class="corporate-category-image"><img src="{{ url_for('static', filename='images/tabular-battery.jpg') }}" alt="Tubular inverter batteries" loading="lazy" decoding="async"></div>
+        <div class="corporate-category-copy"><span>03 / BACKUP POWER</span><h3>Inverter Batteries</h3><p>Tubular and other battery options for compatible home and office systems.</p><strong>Explore inverter batteries <span aria-hidden="true">→</span></strong></div>
+      </a>
+      <a class="corporate-category-card" href="{{ url_for('products_page') }}?category=lithium">
+        <div class="corporate-category-image"><img src="{{ url_for('static', filename='images/lithium_battery.jpg') }}" alt="Lithium battery technology" loading="lazy" decoding="async"></div>
+        <div class="corporate-category-copy"><span>04 / ENERGY STORAGE</span><h3>Lithium Batteries</h3><p>Battery options for systems with compatible voltage and charging profiles.</p><strong>Explore lithium batteries <span aria-hidden="true">→</span></strong></div>
+      </a>
+      <a class="corporate-category-card" href="{{ url_for('products_page') }}?category=solar">
+        <div class="corporate-category-image"><img src="{{ url_for('static', filename='images/solarpanel1.webp') }}" alt="Solar energy system" loading="lazy" decoding="async"></div>
+        <div class="corporate-category-copy"><span>05 / SOLAR STORAGE</span><h3>Solar Batteries</h3><p>Storage enquiries for solar systems, based on system design and autonomy.</p><strong>Explore solar batteries <span aria-hidden="true">→</span></strong></div>
+      </a>
+      <a class="corporate-category-card" href="{{ url_for('stabilizer_page') }}">
+        <div class="corporate-category-image"><img src="{{ url_for('static', filename='images/left_industrial_stabilizer.jpg') }}" alt="Industrial voltage stabilizer" loading="lazy" decoding="async"></div>
+        <div class="corporate-category-copy"><span>06 / VOLTAGE CONTROL</span><h3>Voltage Stabilizers</h3><p>Single-phase, three-phase and servo stabilizer enquiries.</p><strong>Explore stabilizers <span aria-hidden="true">→</span></strong></div>
+      </a>
+    </div>
+    <div class="corporate-section-action"><a href="{{ url_for('products_page') }}" class="btn btn--secondary">View All Battery Products</a></div>
+  </div>
+</section>
+
+<section class="corporate-applications-section" id="applications" aria-labelledby="applications-title">
+  <div class="container">
+    <div class="corporate-section-heading corporate-section-heading--light">
+      <p class="corporate-kicker">Applications</p>
+      <h2 id="applications-title">Power continuity for demanding environments</h2>
+      <p>Explore product and service requirements by the environment and equipment you need to support.</p>
+    </div>
+    <div class="corporate-application-grid">
+      <a class="corporate-application-card" href="{{ url_for('industry_detail', slug='data-centres') }}">
+        <img src="{{ url_for('static', filename='images/data-it.webp') }}" alt="" loading="lazy" decoding="async">
+        <span>01</span><div><h3>Data Centres &amp; IT</h3><p>UPS support for servers, networks and critical equipment.</p></div>
+      </a>
+      <a class="corporate-application-card" href="{{ url_for('industry_detail', slug='home-office-backup') }}">
+        <img src="{{ url_for('static', filename='images/battery_installation.webp') }}" alt="" loading="lazy" decoding="async">
+        <span>02</span><div><h3>Commercial &amp; Office</h3><p>Backup options for workspaces and essential loads.</p></div>
+      </a>
+      <a class="corporate-application-card" href="{{ url_for('industry_detail', slug='telecom-infrastructure') }}">
+        <img src="{{ url_for('static', filename='images/industrial-ups-battery.webp') }}" alt="" loading="lazy" decoding="async">
+        <span>03</span><div><h3>Telecom &amp; Infrastructure</h3><p>Stationary battery and backup system enquiries.</p></div>
+      </a>
+      <a class="corporate-application-card" href="{{ url_for('industry_detail', slug='mobility') }}">
+        <img src="{{ url_for('static', filename='images/sealedcalcium.jpg') }}" alt="" loading="lazy" decoding="async">
+        <span>04</span><div><h3>Mobility &amp; Vehicles</h3><p>Battery selection based on fitment and equipment details.</p></div>
+      </a>
+    </div>
+    <div class="corporate-section-action"><a href="{{ url_for('industries_page') }}" class="btn btn--ghost">View All Applications</a></div>
+  </div>
+</section>
+
+<section class="corporate-capabilities-section" aria-labelledby="capabilities-title">
+  <div class="container">
+    <div class="corporate-section-heading">
+      <p class="corporate-kicker">How we support your project</p>
+      <h2 id="capabilities-title">From product selection to ongoing service</h2>
+      <p>Share the site conditions, equipment and operating goals so the right options can be reviewed.</p>
+    </div>
+    <div class="corporate-capability-grid">
+      <article><span>01</span><h3>Application-led selection</h3><p>Discuss connected loads, backup time, equipment models and operating conditions.</p></article>
+      <article><span>02</span><h3>Compatibility review</h3><p>Confirm battery chemistry, voltage, capacity and charging requirements before selection.</p></article>
+      <article><span>03</span><h3>Installation coordination</h3><p>Discuss site surveys, installation and commissioning requirements for your equipment.</p></article>
+      <article><span>04</span><h3>AMC &amp; maintenance</h3><p>Enquire about inspection, repair, replacement coordination and ongoing service needs.</p></article>
+    </div>
+    <p class="corporate-availability-note">Product models, specifications, pricing and service coverage are confirmed for each enquiry.</p>
+  </div>
+</section>
+
+<section class="corporate-tools-section" id="tools" aria-labelledby="tools-title">
+  <div class="container">
+    <div class="corporate-tools-intro">
+      <p class="corporate-kicker">Helpful tools &amp; guides</p>
+      <h2 id="tools-title">Make a more informed product enquiry</h2>
+      <p>Use the product tools to shortlist options, then confirm compatibility with your equipment.</p>
+    </div>
+    <div class="corporate-tools-grid">
+      <a href="{{ url_for('battery_finder') }}"><span aria-hidden="true">⌕</span><div><h3>Battery Finder</h3><p>Narrow battery options by category and application.</p><strong>Find suitable options <span aria-hidden="true">→</span></strong></div></a>
+      <a href="{{ url_for('product_compare') }}"><span aria-hidden="true">⇄</span><div><h3>Compare Batteries</h3><p>Review listed product details side by side.</p><strong>Compare products <span aria-hidden="true">→</span></strong></div></a>
+      <a href="{{ url_for('resources_page') }}"><span aria-hidden="true">▤</span><div><h3>Product &amp; Technical Guides</h3><p>Read practical information about batteries and backup systems.</p><strong>Browse resources <span aria-hidden="true">→</span></strong></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="corporate-enquiry-section" id="enquiry" aria-labelledby="enquiry-title">
+  <div class="container corporate-enquiry-layout">
+    <div class="corporate-enquiry-copy">
+      <p class="corporate-kicker">Start a conversation</p>
+      <h2 id="enquiry-title">Tell us what your site needs</h2>
+      <p>Share your product requirement, location and project details. Our team will follow up to discuss suitable options.</p>
+      <div class="corporate-contact-details">
+        <a href="tel:+919820710392"><span>Call our team</span><strong>+91 98207 10392</strong></a>
+        <a href="mailto:sales@upsbatteriesindia.com"><span>Email</span><strong>sales@upsbatteriesindia.com</strong></a>
+        <div><span>Head office</span><strong>Dombivli (East), Thane, Maharashtra</strong></div>
+      </div>
+    </div>
+    <form class="corporate-enquiry-form" method="post" action="{{ url_for('request_quote') }}">
+      <div class="corporate-form-heading"><h3>Request a quote</h3><p>Fields marked <span aria-hidden="true">*</span> are required.</p></div>
+      <div class="corporate-form-grid">
+        <div class="form-group"><label for="home-name">Full name <span class="required-mark">*</span></label><input id="home-name" name="name" autocomplete="name" required placeholder="Your name"></div>
+        <div class="form-group"><label for="home-company">Company</label><input id="home-company" name="company" autocomplete="organization" placeholder="Company or organisation"></div>
+        <div class="form-group"><label for="home-phone">Phone number <span class="required-mark">*</span></label><input id="home-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91"></div>
+        <div class="form-group"><label for="home-city">City / location</label><input id="home-city" name="city" autocomplete="address-level2" placeholder="Where is the project?"></div>
+        <div class="form-group corporate-form-full"><label for="home-requirement">Product requirement <span class="required-mark">*</span></label>
+          <select id="home-requirement" name="product_requirement" required>
+            <option value="">Select a product or service</option>
+            <option>Industrial UPS</option>
+            <option>Automotive battery</option>
+            <option>UPS battery</option>
+            <option>Inverter battery</option>
+            <option>Solar or lithium battery</option>
+            <option>Voltage stabilizer</option>
+            <option>AMC or service enquiry</option>
+          </select>
+        </div>
+        <div class="form-group corporate-form-full"><label for="home-details">Project details <span class="required-mark">*</span></label><textarea id="home-details" name="details" rows="4" required placeholder="Tell us about the equipment, application, quantity or backup requirement."></textarea></div>
+      </div>
+      <div class="form-group corporate-consent">
+        <input type="checkbox" id="home-privacy-consent" name="privacy_consent" required>
+        <label for="home-privacy-consent">I agree to the <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">Privacy Policy</a> and consent to Costa Power using these details to respond to my enquiry.</label>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit">Send Enquiry <span aria-hidden="true">→</span></button>
+    </form>
   </div>
 </section>
 {% endblock %}

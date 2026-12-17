@@ -17,7 +17,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="595">
-  <meta property="og:image:alt" content="Costa Power Industries Pvt. Ltd. — Market Leader in UPS">
+  <meta property="og:image:alt" content="Costa Power Industries Pvt. Ltd. logo">
   <meta property="og:site_name" content="Costa Power">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% block tw_title %}Costa Power{% endblock %}">
@@ -26,7 +26,7 @@
   <link rel="icon" href="{{ url_for('static', filename='images/costa-power-mark.png') }}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='13.8') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='14.0') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
@@ -45,11 +45,16 @@
         <div class="nav-item"><a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">Battery</a></div>
         <div class="nav-item"><a href="{{ url_for('stabilizer_page') }}" class="nav-link {% if active_page == 'stabilizer' %}active{% endif %}">Stabilizer</a></div>
         <div class="nav-item"><a href="{{ url_for('inverter_page') }}" class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter</a></div>
-        <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}" aria-label="AMC (Annual Maintenance Contract)" title="Annual Maintenance Contract">AMC</a></div>
+        <div class="nav-item"><a href="{{ url_for('amc_page') }}" class="nav-link {% if active_page == 'amc' %}active{% endif %}">AMC</a></div>
+        <div class="nav-item"><a href="{{ url_for('home') }}#applications" class="nav-link">Solutions</a></div>
+        <div class="nav-item"><a href="{{ url_for('home') }}#brands" class="nav-link">Brands</a></div>
         <div class="nav-item"><a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">About</a></div>
         <div class="nav-item"><a href="{{ url_for('contact') }}" class="nav-link {% if active_page == 'contact' %}active{% endif %}">Contact</a></div>
+        <div class="nav-item nav-mobile-actions"><a class="nav-link" href="tel:+919820710392">Call +91 98207 10392</a></div>
+        <div class="nav-item nav-mobile-actions"><a class="nav-link" href="{{ url_for('request_quote') }}">Request a Quote</a></div>
       </nav>
       <div class="header-actions">
+        <a href="tel:+919820710392" class="header-phone" aria-label="Call Costa Power at +91 98207 10392">+91 98207 10392</a>
         <a href="{{ url_for('request_quote') }}" class="btn btn--primary btn-header-cta">Get a Quote</a>
         <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav" id="nav-toggle">
           <span></span><span></span><span></span>
@@ -65,7 +70,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="footer-brand-logo" href="{{ url_for('home') }}" aria-label="Costa Power Industries home">
-            <img src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. — Market Leader in UPS" width="1600" height="595" loading="lazy" decoding="async">
+            <img src="{{ url_for('static', filename='images/costa-power-industries.png') }}" alt="Costa Power Industries Pvt. Ltd. logo" width="1600" height="595" loading="lazy" decoding="async">
           </a>
           <p class="footer-description">COSTA POWER INDUSTRIES PVT. LTD. supplies UPS systems, batteries, inverters, stabilizers and critical-power support for business and industrial sites.</p>
           <div class="social-links">
@@ -85,11 +90,11 @@
             <a href="{{ url_for('products_page') }}?category=solar">Solar Batteries</a>
             <a href="{{ url_for('products_page') }}?category=industrial">Industrial Batteries</a>
             <a href="{{ url_for('products_page') }}?category=automotive">Automotive Batteries</a>
-            <a href="{{ url_for('home') }}#ups-systems">UPS Systems</a>
-            <a href="{{ url_for('home') }}#inverters">Inverters</a>
-            <a href="{{ url_for('home') }}#voltage-stabilizers">Voltage Stabilizers</a>
-            <a href="{{ url_for('home') }}#maintenance">Maintenance &amp; Field Services</a>
-            <a href="{{ url_for('home') }}#critical-facilities">Critical Facility Support</a>
+            <a href="{{ url_for('ups_page') }}">UPS Systems</a>
+            <a href="{{ url_for('inverter_page') }}">Inverters</a>
+            <a href="{{ url_for('stabilizer_page') }}">Voltage Stabilizers</a>
+            <a href="{{ url_for('amc_page') }}">Maintenance &amp; Field Services</a>
+            <a href="{{ url_for('industries_page') }}">Critical Facility Support</a>
           </nav>
         </div>
         <div class="footer-section">
@@ -98,8 +103,8 @@
             <a href="{{ url_for('battery_finder') }}">Battery Finder</a>
             <a href="{{ url_for('resources_page') }}">Battery Selection Guide</a>
             <a href="{{ url_for('home') }}#portfolio">Product Range</a>
-            <a href="{{ url_for('home') }}#portfolio">UPS, Inverters &amp; Stabilizers</a>
-            <a href="{{ url_for('home') }}#battery-faq">Battery FAQs</a>
+            <a href="{{ url_for('home') }}#products">UPS, Batteries &amp; Stabilizers</a>
+            <a href="{{ url_for('resources_page') }}">Battery FAQs &amp; Guides</a>
             <a href="{{ url_for('product_compare') }}">Compare Batteries</a>
             <a href="{{ url_for('industries_page') }}">Applications</a>
             <a href="{{ url_for('request_quote') }}">Request a Quote</a>

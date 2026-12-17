@@ -17,32 +17,6 @@
     {% endif %}
   </div>
 </section>
-{% if not product_category %}
-<div class="product-filters" id="product-filters" role="search" aria-label="Filter batteries">
-  <div class="container">
-    <div class="filter-bar">
-      <span class="filter-label" id="filter-label">Filter:</span>
-      <div class="filter-container" role="group" aria-labelledby="filter-label">
-        <button class="filter-btn active" data-filter="all" aria-pressed="true">All ({{ products|length }})</button>
-        <button class="filter-btn" data-filter="inverter" aria-pressed="false">Inverter</button>
-        <button class="filter-btn" data-filter="ups" aria-pressed="false">UPS</button>
-        <button class="filter-btn" data-filter="lithium" aria-pressed="false">Lithium</button>
-        <button class="filter-btn" data-filter="solar" aria-pressed="false">Solar</button>
-        <button class="filter-btn" data-filter="industrial" aria-pressed="false">Industrial</button>
-        <button class="filter-btn" data-filter="automotive" aria-pressed="false">Automotive</button>
-      </div>
-      <div class="product-tools" aria-label="Battery tools">
-        <a class="btn btn--secondary btn--sm" href="{{ url_for('product_compare') }}">Compare batteries</a>
-        <a class="btn btn--secondary btn--sm" href="{{ url_for('battery_finder') }}">Battery finder</a>
-      </div>
-      <div class="product-search-wrap" role="search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="product-search-input" id="product-search" placeholder="Search batteries…" aria-label="Search batteries" autocomplete="off">
-      </div>
-    </div>
-  </div>
-</div>
-{% endif %}
 <section class="products-section" id="products-section" style="padding: var(--space-3xl) 0 var(--space-5xl);">
   <div class="container">
     <div class="product-grid" id="product-grid" aria-live="polite" aria-label="{{ product_category or 'Battery' }} list">

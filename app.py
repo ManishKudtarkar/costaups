@@ -521,11 +521,15 @@ def request_quote():
 
     if request.method == "POST":
         name = request.form.get("name", "N/A").strip()
-        email = request.form.get("email", "N/A").strip()
+        email = request.form.get("email", "").strip()
         phone = request.form.get("phone", "").strip()
         company = request.form.get("company", "N/A").strip()
         selected_products = request.form.getlist("products")
+        product_requirement = request.form.get("product_requirement", "").strip()
+        if product_requirement and product_requirement not in selected_products:
+            selected_products.append(product_requirement)
         details = request.form.get("details", "N/A").strip()
+        city = request.form.get("city", "").strip()
         # Battery requirement fields
         industry = request.form.get("industry", "").strip()
         application = request.form.get("application", "").strip()
@@ -535,7 +539,7 @@ def request_quote():
         quantity = request.form.get("quantity", "").strip()
 
         product_str = ", ".join(selected_products) if selected_products else "None Selected"
-        contact_info = email if not phone else f"{email} | {phone}"
+        contact_info = " | ".join(value for value in (email, phone) if value) or "Not provided"
 
         # --- SAVE TO DATABASE ---
         try:
@@ -549,6 +553,8 @@ def request_quote():
                     "contact_info": contact_info,
                     "company": company,
                     "selected_products": selected_products,
+                    "product_requirement": product_requirement,
+                    "city": city,
                     "details": details,
                     "selected_products_text": product_str,
                     "industry": industry,
@@ -569,6 +575,7 @@ def request_quote():
         app_details = []
         if industry: app_details.append(f"Industry: {industry}")
         if application: app_details.append(f"Application: {application}")
+        if city: app_details.append(f"City / Location: {city}")
         if capacity: app_details.append(f"Required Capacity: {capacity}")
         if backup_time: app_details.append(f"Backup Time: {backup_time}")
         if system_voltage: app_details.append(f"System Voltage: {system_voltage}")
