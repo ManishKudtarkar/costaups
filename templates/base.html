@@ -28,7 +28,7 @@
   <link rel="icon" href="{{ url_for('static', filename='images/costa-power-mark.png') }}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='16.0') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='17.0') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
@@ -65,15 +65,20 @@
             <div class="mega-menu-header">UPS products and manufacturers</div>
             <div class="mega-menu-grid mega-menu-grid--2col">
               <a class="mega-menu-item" href="{{ url_for('ups_page') }}"><span class="mega-menu-item-text"><strong>All UPS systems</strong><span>Browse available UPS products</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-1"><span class="mega-menu-item-text"><strong>APC UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems"><span class="mega-menu-item-text"><strong>Emerson UPS</strong><span>Confirm current models and availability</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-3"><span class="mega-menu-item-text"><strong>Numeric UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-4"><span class="mega-menu-item-text"><strong>Hitachi UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-5"><span class="mega-menu-item-text"><strong>Delta UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-6"><span class="mega-menu-item-text"><strong>BPE UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-7"><span class="mega-menu-item-text"><strong>Eaton UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-8"><span class="mega-menu-item-text"><strong>Luminous UPS</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-brand-9"><span class="mega-menu-item-text"><strong>Microtek UPS</strong><span>Brand enquiry</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='online') }}"><span class="mega-menu-item-text"><strong>Online UPS</strong><span>View online UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='back-ups') }}"><span class="mega-menu-item-text"><strong>Back-UPS</strong><span>View standby and backup UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='single-phase') }}"><span class="mega-menu-item-text"><strong>Single-Phase UPS</strong><span>View single-phase UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='three-phase') }}"><span class="mega-menu-item-text"><strong>Three-Phase UPS</strong><span>View three-phase UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='industrial') }}"><span class="mega-menu-item-text"><strong>Industrial UPS</strong><span>View industrial UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='apc') }}"><span class="mega-menu-item-text"><strong>APC UPS</strong><span>View APC UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='vertiv') }}"><span class="mega-menu-item-text"><strong>Vertiv UPS</strong><span>View Vertiv UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='numeric') }}"><span class="mega-menu-item-text"><strong>Numeric UPS</strong><span>View Numeric UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='hitachi') }}"><span class="mega-menu-item-text"><strong>Hitachi UPS</strong><span>View Hitachi UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='delta') }}"><span class="mega-menu-item-text"><strong>Delta UPS</strong><span>View Delta UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='bpe') }}"><span class="mega-menu-item-text"><strong>BPE UPS</strong><span>View BPE UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='eaton') }}"><span class="mega-menu-item-text"><strong>Eaton UPS</strong><span>View Eaton UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='luminous') }}"><span class="mega-menu-item-text"><strong>Luminous UPS</strong><span>View Luminous UPS products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('ups_page', range='microtek') }}"><span class="mega-menu-item-text"><strong>Microtek UPS</strong><span>View Microtek UPS products</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('products_page', category='ups') }}"><span class="mega-menu-item-text"><strong>UPS batteries</strong><span>Battery options for compatible UPS systems</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#ups-systems-offering-8"><span class="mega-menu-item-text"><strong>UPS installation</strong><span>Installation and site assessment enquiries</span></span></a>
             </div>
@@ -85,15 +90,14 @@
             <div class="mega-menu-header">Battery brands and product types</div>
             <div class="mega-menu-grid mega-menu-grid--2col">
               <a class="mega-menu-item" href="{{ url_for('products_page') }}"><span class="mega-menu-item-text"><strong>All batteries</strong><span>View the complete battery range</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-1"><span class="mega-menu-item-text"><strong>Exide Battery</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-2"><span class="mega-menu-item-text"><strong>Quanta Battery</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-3"><span class="mega-menu-item-text"><strong>Rocket Battery</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-4"><span class="mega-menu-item-text"><strong>Panasonic Battery</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('products_page', category='ups') }}"><span class="mega-menu-item-text"><strong>SMF VRLA Battery</strong><span>UPS battery options</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('products_page', category='inverter') }}"><span class="mega-menu-item-text"><strong>Tubular Batteries</strong><span>Inverter battery options</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#batteries-brand-5"><span class="mega-menu-item-text"><strong>Rays Battery</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('products_page', category='lithium') }}"><span class="mega-menu-item-text"><strong>Lithium ION Batteries</strong><span>Options for compatible systems</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('products_page', category='solar') }}"><span class="mega-menu-item-text"><strong>Solar Batteries</strong><span>Storage options for solar systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='exide') }}"><span class="mega-menu-item-text"><strong>Exide Battery</strong><span>View Exide battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='quanta') }}"><span class="mega-menu-item-text"><strong>Quanta Battery</strong><span>View Quanta battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='rocket') }}"><span class="mega-menu-item-text"><strong>Rocket Battery</strong><span>View Rocket battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='panasonic') }}"><span class="mega-menu-item-text"><strong>Panasonic Battery</strong><span>View Panasonic battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='smf-vrla') }}"><span class="mega-menu-item-text"><strong>SMF VRLA Battery</strong><span>View SMF VRLA battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='tubular') }}"><span class="mega-menu-item-text"><strong>Tubular Batteries</strong><span>View tubular battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='lithium') }}"><span class="mega-menu-item-text"><strong>Lithium ION Batteries</strong><span>View lithium battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='solar') }}"><span class="mega-menu-item-text"><strong>Solar Batteries</strong><span>View solar battery products</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('products_page', category='industrial') }}"><span class="mega-menu-item-text"><strong>Industrial Batteries</strong><span>Options for industrial backup</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('products_page', category='automotive') }}"><span class="mega-menu-item-text"><strong>Automotive Batteries</strong><span>Starting batteries matched to fitment</span></span></a>
             </div>
@@ -121,11 +125,11 @@
             <div class="mega-menu-header">Inverter brands and product types</div>
             <div class="mega-menu-grid mega-menu-grid--2col">
               <a class="mega-menu-item" href="{{ url_for('inverter_page') }}"><span class="mega-menu-item-text"><strong>All Inverters</strong><span>Browse inverter products</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-brand-1"><span class="mega-menu-item-text"><strong>Luminous Inverter</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-brand-2"><span class="mega-menu-item-text"><strong>Microtek Inverter</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-brand-3"><span class="mega-menu-item-text"><strong>Exide Inverter</strong><span>Brand enquiry</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('products_page', category='inverter') }}"><span class="mega-menu-item-text"><strong>Inverter Battery</strong><span>Battery options for compatible inverters</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('inverter_page') }}"><span class="mega-menu-item-text"><strong>Industrial Inverters</strong><span>Enquire about inverter systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('inverter_page', range='luminous') }}"><span class="mega-menu-item-text"><strong>Luminous Inverter</strong><span>View Luminous inverter products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('inverter_page', range='microtek') }}"><span class="mega-menu-item-text"><strong>Microtek Inverter</strong><span>View Microtek inverter products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', range='exide') }}"><span class="mega-menu-item-text"><strong>Exide Inverter Battery</strong><span>View Exide battery products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('products_page', category='inverter', range='tubular') }}"><span class="mega-menu-item-text"><strong>Inverter Battery</strong><span>View tubular inverter batteries</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('catalogue_page') }}#inverters-offering-2"><span class="mega-menu-item-text"><strong>Industrial Inverters</strong><span>View industrial inverter enquiries</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-6"><span class="mega-menu-item-text"><strong>Inverter AMC Services</strong><span>Maintenance service enquiries</span></span></a>
             </div>
           </div>
@@ -135,13 +139,10 @@
           <div class="mega-menu" aria-label="Voltage stabilizer categories">
             <div class="mega-menu-header">Stabilizer categories</div>
             <div class="mega-menu-grid mega-menu-grid--2col">
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Stabilizers</strong><span>Browse stabilizer options</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Single Phase Stabilizers</strong><span>Options for single-phase supply</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Three Phase Stabilizers</strong><span>Options for three-phase supply</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Stabilizer - Mumbai</strong><span>Enquire about site requirements</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Control Stabilizers</strong><span>Voltage correction options</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>V-Guard Stabilizers</strong><span>Brand enquiry; availability confirmed on request</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('stabilizer_page') }}"><span class="mega-menu-item-text"><strong>Alfa Servo Stabilizers</strong><span>Brand enquiry; availability confirmed on request</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='servo') }}"><span class="mega-menu-item-text"><strong>Servo Voltage Stabilizers</strong><span>View servo stabilizer products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='three-phase') }}"><span class="mega-menu-item-text"><strong>Three Phase Stabilizers</strong><span>View three-phase stabilizer products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='v-guard') }}"><span class="mega-menu-item-text"><strong>V-Guard Stabilizers</strong><span>View V-Guard stabilizer products</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='alfa') }}"><span class="mega-menu-item-text"><strong>Alfa Servo Stabilizers</strong><span>View Alfa stabilizer products</span></span></a>
             </div>
           </div>
         </details>
@@ -249,7 +250,7 @@
       <button class="btn btn--primary btn--sm" type="button" id="cookie-accept">Accept</button>
     </div>
   </div>
-  <script src="{{ url_for('static', filename='js/script.js', v='13.1') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js', v='13.2') }}"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

@@ -296,16 +296,77 @@ def products_page():
             product for product in products
             if str(product.get("category_filter") or "").casefold() == category
         ]
+    products, range_title = filter_products_by_range(products, request.args.get("range"))
     return render_template(
         "products.html",
         products=products,
-        product_category=category_titles.get(category),
+        product_category=range_title or category_titles.get(category),
         active_page="products"
     )
 
 @app.route("/catalogue")
 def catalogue_page():
     return render_template("catalogue.html", catalogue=load_catalogue())
+
+
+PRODUCT_RANGE_TERMS = {
+    "online": ("online",),
+    "back-ups": ("back ups",),
+    "single-phase": ("single phase",),
+    "three-phase": ("three phase",),
+    "industrial": ("industrial",),
+    "apc": ("apc",),
+    "vertiv": ("vertiv",),
+    "numeric": ("numeric",),
+    "hitachi": ("hitachi",),
+    "delta": ("delta",),
+    "bpe": ("bpe",),
+    "eaton": ("eaton",),
+    "luminous": ("luminous",),
+    "microtek": ("microtek",),
+    "exide": ("exide",),
+    "quanta": ("quanta",),
+    "rocket": ("rocket",),
+    "panasonic": ("panasonic",),
+    "smf-vrla": ("smf", "vrla"),
+    "tubular": ("tubular",),
+    "lithium": ("lithium",),
+    "solar": ("solar",),
+    "alfa": ("alfa",),
+    "v-guard": ("v guard",),
+    "servo": ("servo",),
+}
+
+PRODUCT_RANGE_LABELS = {
+    "online": "Online UPS",
+    "back-ups": "Back-UPS",
+    "single-phase": "Single-Phase UPS",
+    "three-phase": "Three-Phase UPS",
+    "industrial": "Industrial Products",
+    "smf-vrla": "SMF VRLA Batteries",
+    "tubular": "Tubular Batteries",
+    "lithium": "Lithium Batteries",
+    "solar": "Solar Batteries",
+    "servo": "Servo Voltage Stabilizers",
+    "v-guard": "V-Guard Stabilizers",
+}
+
+
+def filter_products_by_range(products, range_key):
+    range_key = (range_key or "").strip().casefold()
+    if not range_key:
+        return products, None
+    terms = PRODUCT_RANGE_TERMS.get(range_key)
+    if terms is None:
+        abort(404)
+
+    normalized_terms = tuple(term.replace("-", " ") for term in terms)
+    filtered = []
+    for product in products:
+        searchable = json.dumps(product, ensure_ascii=False).casefold().replace("-", " ")
+        if all(term in searchable for term in normalized_terms):
+            filtered.append(product)
+    return filtered, PRODUCT_RANGE_LABELS.get(range_key, range_key.replace("-", " ").title())
 
 
 def render_portfolio_item(item_id, active_page):
@@ -324,10 +385,16 @@ def render_product_category(category, title, active_page, product_type=None):
         if product.get("category_filter", "").lower() == category
         and (product_type is None or product.get("category") == product_type)
     ]
+    products, range_title = filter_products_by_range(products, request.args.get("range"))
+    range_key = (request.args.get("range") or "").strip().casefold()
+    if category == "stabilizer" and range_key == "three-phase":
+        range_title = "Three-Phase Stabilizers"
+    elif category == "ups" and range_key == "industrial":
+        range_title = "Industrial UPS"
     return render_template(
         "products.html",
         products=products,
-        product_category=title,
+        product_category=range_title or title,
         active_page=active_page
     )
 

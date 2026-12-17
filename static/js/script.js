@@ -11,6 +11,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initCookieConsent();
   initMobileMenu();
+  initDesktopDropdowns();
   initHeaderScroll();
   initProductFiltering();
   initLazyBackgrounds();
@@ -96,6 +97,57 @@ function initMobileMenu() {
     ) {
       closeMenu();
     }
+  });
+}
+
+function initDesktopDropdowns() {
+  const nav = document.getElementById("main-nav");
+  if (!nav) return;
+
+  const desktopHover = window.matchMedia("(min-width: 1361px) and (hover: hover) and (pointer: fine)");
+  const dropdowns = nav.querySelectorAll(".nav-dropdown");
+
+  function syncDropdownBehavior() {
+    dropdowns.forEach(dropdown => {
+      dropdown.open = false;
+    });
+  }
+
+  syncDropdownBehavior();
+  desktopHover.addEventListener("change", syncDropdownBehavior);
+
+  dropdowns.forEach(dropdown => {
+    dropdown.addEventListener("pointerenter", event => {
+      if (desktopHover.matches && event.pointerType === "mouse") {
+        dropdown.open = true;
+      }
+    });
+
+    dropdown.addEventListener("pointerleave", event => {
+      if (
+        desktopHover.matches &&
+        event.pointerType === "mouse" &&
+        !dropdown.contains(document.activeElement)
+      ) {
+        dropdown.open = false;
+      }
+    });
+
+    dropdown.addEventListener("focusin", () => {
+      if (desktopHover.matches) {
+        dropdown.open = true;
+      }
+    });
+
+    dropdown.addEventListener("focusout", event => {
+      if (
+        desktopHover.matches &&
+        !dropdown.contains(event.relatedTarget) &&
+        !dropdown.matches(":hover")
+      ) {
+        dropdown.open = false;
+      }
+    });
   });
 }
 

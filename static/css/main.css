@@ -3871,6 +3871,18 @@ section { padding: var(--space-4xl) 0; }
   .nav.nav-visible .mega-menu-item-text span { display: none; }
   .nav.nav-visible .nav-dropdown > summary .nav-chevron { display: inline-block; }
 }
+@media (min-width: 1361px) {
+  .header-inner { gap: var(--space-sm); }
+  .brand-logo { width: 160px; }
+  .nav { min-width: 0; }
+  .nav-item > a,
+  .nav-link {
+    padding: .42rem .42rem;
+    font-size: .78rem;
+  }
+  .header-phone { display: none; }
+  .header-actions { gap: .4rem; }
+}
 @media (max-width: 1024px) {
   .corporate-hero { min-height: 610px; }
   .corporate-hero-layout { gap: 2.5rem; }
