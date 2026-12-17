@@ -30,7 +30,16 @@
   <div class="container">
     <div class="product-detail-layout">
       <div class="product-detail-media">
-        <div class="product-main-image"><img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" fetchpriority="high"></div>
+        <div class="product-main-image"><img id="product-main-image" src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" fetchpriority="high"></div>
+        {% if gallery_images|length > 1 %}
+        <div class="product-image-gallery" role="group" aria-label="More images of {{ product.name }}">
+          {% for image in gallery_images %}
+          <button type="button" class="product-image-gallery-thumb" data-gallery-image="{{ url_for('static', filename=image) }}" data-gallery-alt="{{ product.name }}" aria-label="View image {{ loop.index }} of {{ product.name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+            <img src="{{ url_for('static', filename=image) }}" alt="" loading="lazy" decoding="async">
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
         <a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--primary" style="width:100%; justify-content:center;">Request a Quote</a>
         <a href="https://wa.me/919820710392?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20{{ product.name|urlencode }}" class="btn btn--secondary" style="width:100%; justify-content:center; margin-top:var(--space-sm);" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
       </div>

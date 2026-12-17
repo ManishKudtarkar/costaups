@@ -246,6 +246,63 @@ def get_product_by_id(product_id):
             return product
     return None
 
+
+PRODUCT_GALLERY_IMAGES = {
+    1: ["images/left_tubular_battery.jpg", "images/enva-tubular.jpg", "images/exide-nxt.webp"],
+    2: ["images/Exidebattery3.webp", "images/Exidebattery4.jpg", "images/exide_battery.webp"],
+    3: ["images/PanasonicsmfBatteries.jpg", "images/PanasonicsmfBatteries2.webp", "images/smfbatteries_ups.webp", "images/12V-VRLA.jpg"],
+    4: ["images/2V-Cells-VRLA-min.jpg"],
+    5: ["images/LithiumUPSBattery.jpg"],
+    7: ["images/ups_battery_banner.webp", "images/upsbatterybackup1.webp"],
+    8: ["images/exide_battery.webp", "images/exidebattery.jpg"],
+    10: ["images/SRV3KUXI-Apc.webp"],
+    11: ["images/APC-10kVA.webp"],
+    12: ["images/BPE-HXi Series 10-40KVA.webp", "images/BPE1-3.webp"],
+    13: ["images/BPE-HXi Series 10-40KVA.webp", "images/bpe-ups.webp"],
+    14: ["images/Libert-gxt-mt-6kva-UPS.webp", "images/Libert-gxt-mtx-6kva-ups.webp"],
+    15: ["images/20kVA-vertiv.webp"],
+    16: ["images/80kVA-Hipulse-U (1).webp", "images/80kVA-Hipulse-U (2).webp"],
+    17: ["images/Microtek-Online-UPS.webp"],
+    18: ["images/IP11-Series-IT-UPS.webp"],
+    19: ["images/3-kva-online-numeric-ups-500x500.jpg"],
+    20: ["images/3-Alfa-Servo-Stablizer.webp", "images/Alfa_Servo_Stablizer.webp"],
+    21: ["images/vguard-banner.jpg"],
+    22: ["images/18Ahquantabatteries.webp", "images/26ahQuantaBatteries.webp", "images/100AHQuanta24nos.webp"],
+    23: ["images/100AHQuanta24nos.webp", "images/QuantaBattery1.jpg", "images/QuantatBattery2.webp"],
+    24: ["images/150AhBatteries.webp", "images/200AhExideMakeBattery68Nos.jpeg"],
+    25: ["images/RocketBattery.jpg", "images/RocketBattery1.jpg", "images/RocketBattery2.webp", "images/rockettubularbattery1.jpg"],
+    26: ["images/BR-1500G-IN.webp", "images/apc-off.webp", "images/apc_ups_backup.webp"],
+    27: ["images/SRC5KUXI.webp", "images/SRC6KUXI-IN.webp", "images/SURT20KUXI-IN.webp"],
+    28: ["images/20-kva-apc-easy-ups.jpg", "images/40kVA-easy-ups.webp"],
+    29: ["images/APCUPS3S40kVA1.webp", "images/40kVA-easy-ups.webp"],
+    30: ["images/Digital Home UPS 600VA to 1400VA.jpg", "images/SINEWAVE-UPS.webp"],
+    31: ["images/SINEWAVESTATICUPS.webp"],
+    32: ["images/alfa_3Online_ups.webp", "images/alfa+Online_Ups.jpg"],
+    33: ["images/delta_ups_new.webp"],
+    34: ["images/delta_ups_new.webp"],
+    35: ["images/delta-online-ups.webp"],
+    36: ["images/12V-VRLA.jpg", "images/Exidebattery4.jpg"],
+    37: ["images/LUMINOUSUPS2.jpg", "images/LUMINOUSUPS3.webp"],
+    38: ["images/LuminousInventor.jpg", "images/left_tubular_battery.jpg"],
+    39: ["images/luminous_inverter.webp", "images/wall_mount_inverter.webp"],
+    40: ["images/microtekinverter.jpg"],
+    41: ["images/hitachii4t-preview.webp"],
+    44: ["images/liebert-gxt-mt-2kva.webp", "images/liebert-gxt-mt-3kva.webp"],
+    45: ["images/Libert-gxt-rt-1kva.webp", "images/Libert-gxt-rt-2kva.webp", "images/Libert-gxt-rt-3kva-LBS.webp"],
+    46: ["images/60-kva-hitachi-i6e-ups-500x500.webp", "images/hitachi-i6e-three-phase.webp"],
+    47: ["images/Hitachi-Three-i6-Series.webp"],
+}
+
+
+def get_product_gallery_images(product):
+    images = []
+    for image_path in [product.get("img")] + PRODUCT_GALLERY_IMAGES.get(product.get("id"), []):
+        if image_path and image_path not in images and os.path.isfile(
+            os.path.join(BASE_DIR, "static", image_path)
+        ):
+            images.append(image_path)
+    return images
+
 # --- Telegram Notification Function ---
 def send_telegram_message(message_text):
     """Sends a message to your Telegram bot."""
@@ -482,6 +539,7 @@ def product_detail(product_id):
         return render_template(
             "product_detail.html",
             product=product,
+            gallery_images=get_product_gallery_images(product),
             active_page=active_page,
             browse_url=url_for(endpoint),
             browse_label=browse_label

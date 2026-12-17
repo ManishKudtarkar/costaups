@@ -1574,6 +1574,41 @@ section { padding: var(--space-4xl) 0; }
   padding: var(--space-xl);
 }
 
+.product-image-gallery {
+  display: flex;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 var(--space-lg);
+  overflow-x: auto;
+  padding: 2px 2px var(--space-xs);
+}
+
+.product-image-gallery-thumb {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  padding: .3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.product-image-gallery-thumb[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), .16);
+}
+
+.product-image-gallery-thumb:focus-visible {
+  outline: 3px solid rgba(var(--primary-rgb), .3);
+  outline-offset: 2px;
+}
+
+.product-image-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .product-detail-img img {
   width: 100%;
   border-radius: var(--radius-xl);

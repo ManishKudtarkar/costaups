@@ -124,7 +124,7 @@
     "price": "Request a quote",
     "description": "Energy-storage batteries for compatible off-grid and hybrid solar installations.",
     "long_description": "Solar storage batteries are selected around the system voltage, usable energy, charge controller or inverter settings, daily energy demand and expected autonomy. Both lead-acid and lithium options may be available depending on the project; confirm the complete system design before purchase.",
-    "img": "images/tabular-battery.jpg",
+    "img": "images/left_solar.jpg",
     "applications": ["Off-grid solar", "Hybrid solar backup", "Rural electrification", "Solar-powered essential loads"],
     "battery_chemistry": ["Lead-acid or lithium options, model-dependent"],
     "specs": {
@@ -818,7 +818,7 @@
     "price": "Request a quote",
     "description": "Microtek Intelli Pure Sinewave inverter models in 5.5 kVA, 8 kVA and 10 kVA ratings.",
     "long_description": "The archived Microtek table lists the model-specific battery voltage, output/surge ratings and peak efficiency below. Some frequency text in that source is malformed, so it is intentionally omitted; verify current documentation before selection.",
-    "img": "images/Microtek-Online-UPS-5.5kVA.webp",
+    "img": "images/microtek-inverter.webp",
     "applications": ["Home and commercial backup", "Large inverter loads", "Essential equipment"],
     "specs": {"Type": "Pure sinewave inverter", "Selection note": "Confirm exact current datasheet and battery bank"},
     "models": [

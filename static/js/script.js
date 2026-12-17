@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCookieConsent();
   initMobileMenu();
   initDesktopDropdowns();
+  initProductImageGallery();
   initHeaderScroll();
   initProductFiltering();
   initLazyBackgrounds();
@@ -147,6 +148,22 @@ function initDesktopDropdowns() {
       ) {
         dropdown.open = false;
       }
+    });
+  });
+}
+
+function initProductImageGallery() {
+  const mainImage = document.getElementById("product-main-image");
+  const thumbnails = document.querySelectorAll(".product-image-gallery-thumb");
+  if (!mainImage || !thumbnails.length) return;
+
+  thumbnails.forEach(button => {
+    button.addEventListener("click", () => {
+      mainImage.src = button.dataset.galleryImage;
+      mainImage.alt = button.dataset.galleryAlt;
+      thumbnails.forEach(thumb => {
+        thumb.setAttribute("aria-pressed", thumb === button ? "true" : "false");
+      });
     });
   });
 }

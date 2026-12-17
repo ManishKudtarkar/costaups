@@ -28,7 +28,7 @@
   <link rel="icon" href="{{ url_for('static', filename='images/costa-power-mark.png') }}" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='18.0') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css', v='19.0') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   {% block structured_data %}{% endblock %}
 </head>
@@ -104,22 +104,6 @@
           </div>
         </details>
         <details class="nav-item nav-dropdown">
-          <summary class="nav-link {% if active_page == 'amc' %}active{% endif %}">AMC<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
-          <div class="mega-menu" aria-label="Maintenance and AMC services">
-            <div class="mega-menu-header">Maintenance and field services</div>
-            <div class="mega-menu-grid">
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}"><span class="mega-menu-item-text"><strong>UPS AMC</strong><span>Planned maintenance for supported UPS systems</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-1"><span class="mega-menu-item-text"><strong>UPS AMC Service</strong><span>Preventive maintenance enquiries</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-1"><span class="mega-menu-item-text"><strong>UPS AMC Vendors</strong><span>Discuss AMC service requirements</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-2"><span class="mega-menu-item-text"><strong>UPS Repair</strong><span>Inspection and repair enquiries</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-3"><span class="mega-menu-item-text"><strong>Battery replacement</strong><span>Replacement coordination and assessment</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-4"><span class="mega-menu-item-text"><strong>Site surveys</strong><span>Assess equipment and site requirements</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-5"><span class="mega-menu-item-text"><strong>DG maintenance</strong><span>Discuss generator maintenance needs</span></span></a>
-              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-6"><span class="mega-menu-item-text"><strong>Inverter AMC</strong><span>Maintenance service enquiries</span></span></a>
-            </div>
-          </div>
-        </details>
-        <details class="nav-item nav-dropdown">
           <summary class="nav-link {% if active_page == 'inverter' %}active{% endif %}">Inverter<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
           <div class="mega-menu" aria-label="Inverter categories">
             <div class="mega-menu-header">Inverter brands and product types</div>
@@ -143,6 +127,22 @@
               <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='three-phase') }}"><span class="mega-menu-item-text"><strong>Three Phase Stabilizers</strong><span>View three-phase stabilizer products</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='v-guard') }}"><span class="mega-menu-item-text"><strong>V-Guard Stabilizers</strong><span>View V-Guard stabilizer products</span></span></a>
               <a class="mega-menu-item" href="{{ url_for('stabilizer_page', range='alfa') }}"><span class="mega-menu-item-text"><strong>Alfa Servo Stabilizers</strong><span>View Alfa stabilizer products</span></span></a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-item nav-dropdown">
+          <summary class="nav-link {% if active_page == 'amc' %}active{% endif %}">AMC<svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary>
+          <div class="mega-menu" aria-label="Maintenance and AMC services">
+            <div class="mega-menu-header">Maintenance and field services</div>
+            <div class="mega-menu-grid">
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}"><span class="mega-menu-item-text"><strong>UPS AMC</strong><span>Planned maintenance for supported UPS systems</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-1"><span class="mega-menu-item-text"><strong>UPS AMC Service</strong><span>Preventive maintenance enquiries</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-1"><span class="mega-menu-item-text"><strong>UPS AMC Vendors</strong><span>Discuss AMC service requirements</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-2"><span class="mega-menu-item-text"><strong>UPS Repair</strong><span>Inspection and repair enquiries</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-3"><span class="mega-menu-item-text"><strong>Battery replacement</strong><span>Replacement coordination and assessment</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-4"><span class="mega-menu-item-text"><strong>Site surveys</strong><span>Assess equipment and site requirements</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-5"><span class="mega-menu-item-text"><strong>DG maintenance</strong><span>Discuss generator maintenance needs</span></span></a>
+              <a class="mega-menu-item" href="{{ url_for('amc_page') }}#maintenance-offering-6"><span class="mega-menu-item-text"><strong>Inverter AMC</strong><span>Maintenance service enquiries</span></span></a>
             </div>
           </div>
         </details>
@@ -265,7 +265,7 @@
       <button class="btn btn--primary btn--sm" type="button" id="cookie-accept">Accept</button>
     </div>
   </div>
-  <script src="{{ url_for('static', filename='js/script.js', v='13.2') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js', v='13.3') }}"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
