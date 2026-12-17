@@ -723,6 +723,7 @@ def place_order():
         if not data: return jsonify({"success": False, "message": "Invalid JSON payload."}), 400
         product_name = data.get("productName", "N/A")
         buyer = data.get("buyer", "N/A")
+        seller = data.get("seller", "N/A")
         contact = data.get("contact", "N/A")
         # Optional: Send Telegram
         telegram_order_text = f"🛒 *New Order Inquiry (via Modal):*\n\n*Product:* {product_name}\n*Buyer:* {buyer}\n*Contact:* {contact}"
@@ -809,11 +810,3 @@ if __name__ == "__main__":
             file_observer.stop()
             file_observer.join()
             print("File watcher stopped")
-
-
-
-
-
-
-
-
