@@ -1,5 +1,5 @@
 /* ============================================================
-   Costa Power — Main JavaScript v13.1
+   Costa Power — Main JavaScript v13.4
    Mobile nav, header scroll, product filters + search,
    lazy backgrounds, scroll reveal, back-to-top,
    scroll progress, form validation, quote checkboxes,
@@ -107,10 +107,52 @@ function initDesktopDropdowns() {
 
   const desktopHover = window.matchMedia("(min-width: 1361px) and (hover: hover) and (pointer: fine)");
   const dropdowns = nav.querySelectorAll(".nav-dropdown");
+  const closeDelay = 140;
+  let closeTimer;
+
+  function clearCloseTimer() {
+    window.clearTimeout(closeTimer);
+  }
+
+  function closeOthers(current) {
+    dropdowns.forEach(dropdown => {
+      if (dropdown !== current) {
+        dropdown.open = false;
+        dropdown.classList.remove("mega-menu-align-left", "mega-menu-align-right");
+      }
+    });
+  }
+
+  function positionMenu(dropdown) {
+    if (!desktopHover.matches || !dropdown.open) return;
+    const menu = dropdown.querySelector(".mega-menu");
+    if (!menu) return;
+
+    dropdown.classList.remove("mega-menu-align-left", "mega-menu-align-right");
+    const bounds = menu.getBoundingClientRect();
+    if (bounds.left < 16) {
+      dropdown.classList.add("mega-menu-align-left");
+    } else if (bounds.right > window.innerWidth - 16) {
+      dropdown.classList.add("mega-menu-align-right");
+    }
+  }
+
+  function openDropdown(dropdown) {
+    clearCloseTimer();
+    closeOthers(dropdown);
+    dropdown.open = true;
+    window.requestAnimationFrame(() => positionMenu(dropdown));
+  }
+
+  function closeDropdown(dropdown) {
+    dropdown.open = false;
+    dropdown.classList.remove("mega-menu-align-left", "mega-menu-align-right");
+  }
 
   function syncDropdownBehavior() {
+    clearCloseTimer();
     dropdowns.forEach(dropdown => {
-      dropdown.open = false;
+      closeDropdown(dropdown);
     });
   }
 
@@ -118,35 +160,62 @@ function initDesktopDropdowns() {
   desktopHover.addEventListener("change", syncDropdownBehavior);
 
   dropdowns.forEach(dropdown => {
+    dropdown.addEventListener("toggle", () => {
+      if (dropdown.open) {
+        closeOthers(dropdown);
+        window.requestAnimationFrame(() => positionMenu(dropdown));
+      } else {
+        dropdown.classList.remove("mega-menu-align-left", "mega-menu-align-right");
+      }
+    });
+
+    const summary = dropdown.querySelector("summary");
+    summary.addEventListener("click", event => {
+      if (desktopHover.matches) {
+        event.preventDefault();
+        openDropdown(dropdown);
+      }
+    });
+
     dropdown.addEventListener("pointerenter", event => {
       if (desktopHover.matches && event.pointerType === "mouse") {
-        dropdown.open = true;
+        openDropdown(dropdown);
       }
     });
 
     dropdown.addEventListener("pointerleave", event => {
-      if (
-        desktopHover.matches &&
-        event.pointerType === "mouse" &&
-        !dropdown.contains(document.activeElement)
-      ) {
-        dropdown.open = false;
+      if (desktopHover.matches && event.pointerType === "mouse") {
+        clearCloseTimer();
+        closeTimer = window.setTimeout(() => {
+          if (!dropdown.contains(document.activeElement) && !dropdown.matches(":hover")) {
+            closeDropdown(dropdown);
+          }
+        }, closeDelay);
       }
     });
 
     dropdown.addEventListener("focusin", () => {
       if (desktopHover.matches) {
-        dropdown.open = true;
+        openDropdown(dropdown);
       }
     });
 
     dropdown.addEventListener("focusout", event => {
-      if (
-        desktopHover.matches &&
-        !dropdown.contains(event.relatedTarget) &&
-        !dropdown.matches(":hover")
-      ) {
-        dropdown.open = false;
+      if (desktopHover.matches && !dropdown.contains(event.relatedTarget)) {
+        clearCloseTimer();
+        closeTimer = window.setTimeout(() => {
+          if (!dropdown.contains(document.activeElement) && !dropdown.matches(":hover")) {
+            closeDropdown(dropdown);
+          }
+        }, closeDelay);
+      }
+    });
+
+    dropdown.addEventListener("keydown", event => {
+      if (event.key === "Escape" && dropdown.open) {
+        event.preventDefault();
+        closeDropdown(dropdown);
+        summary.focus();
       }
     });
   });
