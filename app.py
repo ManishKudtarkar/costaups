@@ -46,6 +46,11 @@ def favicon():
     return app.send_static_file("images/costa-power-mark.png")
 
 
+@app.route("/google6b87610183eec256.html")
+def google_site_verification():
+    return render_template("google6b87610183eec256.html")
+
+
 @app.route("/robots.txt")
 def robots():
     content = """User-agent: *
