@@ -592,7 +592,7 @@ PRODUCT_RANGE_LABELS = {
     "drups": "Diesel Rotary UPS (DRUPS)",
     "rental": "UPS on Rent",
     "pre-owned": "Pre-Owned / Refurbished UPS",
-    "line-interactive": "Line-Interactive UPS",
+    "line-interactive": "Line-Interactive UPS"
 }
 
 
