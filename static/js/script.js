@@ -271,6 +271,9 @@ function initProductFiltering() {
   const noResults       = document.getElementById("no-results-message");
   const countEl         = document.getElementById("product-count");
   const searchInput     = document.getElementById("product-search");
+  const brandSelect     = document.getElementById("brand-filter");
+  const resetBtn        = document.getElementById("catalog-reset-btn");
+  const emptyResetBtn   = document.getElementById("catalog-empty-reset");
 
   if (!filterContainer || !productGrid) return;
 
@@ -279,40 +282,54 @@ function initProductFiltering() {
   if (!cards.length) return;
 
   let activeFilter = "all";
+  let activeBrand  = "all";
   let searchTerm   = "";
 
-  // Activate filter from URL param on load
+  // Activate filter from URL param on load (only when matching button exists)
   const urlParams = new URLSearchParams(window.location.search);
   const urlCategory = urlParams.get("category");
   if (urlCategory) {
-    activeFilter = urlCategory.toLowerCase();
-    filterBtns.forEach(btn => {
-      const match = btn.getAttribute("data-filter") === activeFilter;
-      btn.classList.toggle("active", match);
-      btn.setAttribute("aria-pressed", match ? "true" : "false");
-    });
+    const candidate = urlCategory.toLowerCase();
+    const matchingBtn = Array.from(filterBtns).find(b => b.getAttribute("data-filter") === candidate);
+    if (matchingBtn) {
+      activeFilter = candidate;
+      filterBtns.forEach(btn => {
+        const match = btn === matchingBtn;
+        btn.classList.toggle("active", match);
+        btn.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+    }
+  }
+  const urlBrand = urlParams.get("brand");
+  if (urlBrand && brandSelect) {
+    const candidate = urlBrand.toLowerCase();
+    if (Array.from(brandSelect.options).some(o => o.value === candidate)) {
+      activeBrand = candidate;
+      brandSelect.value = candidate;
+    }
   }
 
   function applyFilters() {
     let visible = 0;
 
-    cards.forEach((card, i) => {
-      const cat  = (card.getAttribute("data-category") || "").toLowerCase();
-      const name = (card.getAttribute("data-name") || "").toLowerCase();
-      const desc = (card.getAttribute("data-desc") || "").toLowerCase();
+    cards.forEach((card) => {
+      const cat   = (card.getAttribute("data-category") || "").toLowerCase();
+      const brand = (card.getAttribute("data-brand") || "").toLowerCase();
+      const name  = (card.getAttribute("data-name") || "").toLowerCase();
+      const desc  = (card.getAttribute("data-desc") || "").toLowerCase();
 
       const categoryMatch = activeFilter === "all" || cat === activeFilter;
+      const brandMatch    = activeBrand === "all" || brand === activeBrand;
       const searchMatch   = !searchTerm ||
         name.includes(searchTerm) ||
         desc.includes(searchTerm) ||
+        brand.includes(searchTerm) ||
         cat.includes(searchTerm);
 
-      const show = categoryMatch && searchMatch;
+      const show = categoryMatch && brandMatch && searchMatch;
       card.style.display = show ? "" : "none";
       if (show) {
         visible++;
-        // Stagger animation for visible cards
-        card.style.animationDelay = (visible * 0.04) + "s";
       }
     });
 
@@ -326,6 +343,23 @@ function initProductFiltering() {
         ? `Showing all ${total} products`
         : `Showing ${visible} of ${total} products`;
     }
+
+    const hasFilters = activeFilter !== "all" || activeBrand !== "all" || Boolean(searchTerm);
+    if (resetBtn) resetBtn.hidden = !hasFilters;
+  }
+
+  function resetFilters() {
+    activeFilter = "all";
+    activeBrand = "all";
+    searchTerm = "";
+    if (searchInput) searchInput.value = "";
+    if (brandSelect) brandSelect.value = "all";
+    filterBtns.forEach(btn => {
+      const match = btn.getAttribute("data-filter") === "all";
+      btn.classList.toggle("active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+    applyFilters();
   }
 
   // Filter button clicks
@@ -340,6 +374,18 @@ function initProductFiltering() {
     });
   });
 
+  // Brand select filter
+  if (brandSelect) {
+    brandSelect.addEventListener("change", () => {
+      activeBrand = brandSelect.value.toLowerCase();
+      applyFilters();
+    });
+  }
+
+  // Reset buttons
+  if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+  if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetFilters);
+
   // Search input
   if (searchInput) {
     let debounceTimer;
@@ -348,7 +394,7 @@ function initProductFiltering() {
       debounceTimer = setTimeout(() => {
         searchTerm = searchInput.value.trim().toLowerCase();
         applyFilters();
-      }, 200);
+      }, 150);
     });
 
     // Clear search on Escape
@@ -549,8 +595,10 @@ function initFormValidation() {
   if (quoteForm) {
     setupFormValidation(quoteForm, {
       name:    { required: true, label: "Name" },
+      company: { required: true, label: "Company" },
       email:   { required: true, type: "email", label: "Email" },
-      phone:   { required: false, type: "tel", label: "Phone" },
+      phone:   { required: true, type: "tel", label: "Phone" },
+      city:    { required: true, label: "City" },
       details: { required: true, label: "Enquiry details" },
     });
 

@@ -309,6 +309,57 @@ PRODUCT_GALLERY_IMAGES = {
     45: ["images/Libert-gxt-rt-1kva.webp", "images/Libert-gxt-rt-2kva.webp", "images/Libert-gxt-rt-3kva-LBS.webp"],
     46: ["images/60-kva-hitachi-i6e-ups-500x500.webp", "images/hitachi-i6e-three-phase.webp"],
     47: ["images/Hitachi-Three-i6-Series.webp"],
+    48: ["images/SRV2KUXI-IN-APC.webp", "images/srv2kuxi-in.webp", "images/SRV2KUXI.webp"],
+    49: ["images/SRV3KL-IN.png"],
+    50: ["images/SRC5KUXI.png"],
+    51: ["images/SRC6KUXI-IN.webp", "images/srv6kuxi.jpg"],
+    52: ["images/APCEasy_industrialUps.webp", "images/40kVA-easy-ups.webp"],
+    53: ["images/SURT192XLBP-IN.png"],
+    54: ["images/Liebert-ItON-vertiveups.webp", "images/emerson_600_va.jpg", "images/emerson_600_va_1.jpg"],
+    55: ["images/Liebert-gxt-mt-10kVA-3x1.webp", "images/Liebert-gxt-mt+10kVA.png", "images/Vertiv-10kVA.webp"],
+    56: ["images/20kVA-vertiv.webp"],
+    57: ["images/cp-ups-508x635-liebert-powerbank-lsa.png"],
+    58: ["images/60kVA-vertiv.webp", "images/60kVA-Vertiv.png"],
+    59: ["images/Liebert-eXM-80kW-200kW.webp"],
+    60: ["images/Liebert-APM-30kW-300kW.webp", "images/300KVAVertiv.webp"],
+    61: ["images/Liebert-APM-400kW-600kW.png", "images/Vertiv-Liebert-APM-2-UPS-30-600kW.png"],
+    63: ["images/Liebert-AF3.webp"],
+    64: ["images/bpe-ups.webp"],
+    65: ["images/bpe-ups.webp"],
+    66: ["images/BPE-HXi Series 10-40KVA.png", "images/BPE1-3.webp", "images/BPE-1-2.jpg"],
+    67: ["images/delta-RT-series.webp"],
+    68: ["images/HS11-Series-IT-UPS.webp"],
+    69: ["images/hitachi_single_phase.webp"],
+    70: ["images/hitachi_single_phase.webp"],
+    71: ["images/hitachi-30kva.jpg"],
+    72: ["images/Hitachi-Three-i6-Series.webp"],
+    73: ["images/hitachii4t-preview.png"],
+    74: ["images/Microtek-Online-UPS-1kVA.webp"],
+    75: ["images/Microtek-Online-UPS-5.5kVA.webp"],
+    76: ["images/numeric_ups.webp", "images/NumbericUPS1.jpg"],
+    77: ["images/numeric-three-phase.webp"],
+    78: ["images/numeric-three.webp"],
+    79: ["images/Alfa-7-50kvA.jpg", "images/10KVAAlfaUPS-1.webp", "images/10kvaAlphaUPS.webp"],
+    80: ["images/huawei-modular-ups.jpg"],
+    81: ["images/10-kva-Prostaar.jpg", "images/prostarups10kva.webp", "images/ProstramUps.webp"],
+    84: ["images/falconups1.jpg", "images/falconups2.jpg"],
+    85: ["images/SuKamUPS1.jpg", "images/SuKamUPS2.jpg"],
+    86: ["images/IntelliQ-1Phase1.jpg", "images/ColossalSeries2.jpg", "images/ColossalSeries3.jpg"],
+    87: ["images/IntelliQ-3Phase3.jpg", "images/IntelliQSeries1.jpg", "images/IntelliQSeries2.jpg"],
+    88: ["images/left_modular_ups.webp", "images/block_enterprise_ups.webp"],
+    89: ["images/block_diesel_rotary_ups.jpg"],
+    90: ["images/Rental-UPS.jpg"],
+    91: ["images/refurbishment.webp"],
+    92: ["images/luminous-electra-sq.webp", "images/luminous_ups.webp"],
+    93: ["images/quanta-batt.webp", "images/quanta-battery.webp", "images/QuantaBattery1.jpg", "images/QuantatBattery2.webp"],
+    97: ["images/26AhExidebattery.jpg"],
+    98: ["images/PanasonicsmfBatteries.jpg", "images/PanasonicsmfBatteries1.jpg", "images/PanasonicsmfBatteries2.webp", "images/panasonicBattery-1.jpg", "images/panasonicBattery-2.jpg", "images/pansonic_batteries.webp"],
+    99: ["images/60kVAExidebatti.jpeg", "images/exide_battery_dis.webp"],
+    102: ["images/wall_inverter.jpg", "images/luminous_inverter.webp", "images/left_home_inverter.jpg"],
+    103: ["images/microtekinverter.jpg", "images/microtek-inverter.webp"],
+    104: ["images/ServoStabilizers.webp", "images/voltage_stabilizer.webp"],
+    105: ["images/JointSingleVoltageStabilize.jpg", "images/left_home_stabilizer.jpg"],
+    106: ["images/JoinThreePhaseStabilizer.jpg", "images/80kVA-stabilizer.jpg", "images/left_industrial_stabilizer.jpg"],
 }
 
 
@@ -352,8 +403,49 @@ def home():
     portfolio = load_catalogue().get("portfolio", [])
     return render_template("index.html", products=products[:4], portfolio=portfolio)
 
+def _catalog_filter_group(product):
+    cat = str(product.get("category") or "").strip().casefold()
+    cf = str(product.get("category_filter") or "").strip().casefold()
+    if cat == "ups system":
+        return "ups-system"
+    if cat == "ups battery":
+        return "ups-battery"
+    if cat == "inverter battery":
+        return "inverter-battery"
+    if cat == "inverter":
+        return "inverter"
+    if cat == "voltage stabilizer":
+        return "stabilizer"
+    if cf in {"lithium", "solar", "industrial", "automotive"}:
+        return cf
+    return cf or "other"
+
+
+def _extract_product_brands(products):
+    ignore = {"confirmed on enquiry", "multiple brands", ""}
+    seen = {}
+    for p in products:
+        raw = str(p.get("brand_options") or "").strip()
+        if raw.casefold() in ignore:
+            continue
+        primary = raw.split("/")[0].strip()
+        if primary and primary.casefold() not in ignore:
+            seen[primary] = seen.get(primary, 0) + 1
+    return sorted(seen.items(), key=lambda kv: (-kv[1], kv[0].casefold()))
+
+
+def _get_spec_highlight(product):
+    specs = product.get("specs") or {}
+    for key in ("Rating", "Range", "Published rating range", "Published range", "Capacity", "Model", "Models", "Series", "Types"):
+        val = specs.get(key)
+        if val and len(str(val)) <= 28:
+            return str(val)
+    return ""
+
+
 @app.route("/products")
 def products_page():
+    all_products = load_products()
     products = load_batteries()
     category = request.args.get("category", "").strip().casefold()
     category_titles = {
@@ -376,12 +468,65 @@ def products_page():
         "products.html",
         products=products,
         product_category=range_title or category_titles.get(category),
-        active_page="products"
+        active_page="products",
+        brands=_extract_product_brands(products),
+        show_filters=len(products) > 3,
+        total_catalog_count=len(all_products),
     )
 
 @app.route("/catalogue")
 def catalogue_page():
-    return render_template("catalogue.html", catalogue=load_catalogue())
+    all_products = load_products()
+    catalog_items = []
+    group_counts = {}
+    for p in all_products:
+        group = _catalog_filter_group(p)
+        group_counts[group] = group_counts.get(group, 0) + 1
+        catalog_items.append({
+            **p,
+            "filter_group": group,
+            "brand_primary": (str(p.get("brand_options") or "").split("/")[0].strip()),
+            "spec_highlight": _get_spec_highlight(p),
+            "search_blob": " ".join([
+                str(p.get("name") or ""),
+                str(p.get("description") or ""),
+                str(p.get("brand_options") or ""),
+                str(p.get("category") or ""),
+                " ".join(str(v) for v in (p.get("specs") or {}).values()),
+            ]).casefold(),
+        })
+    filter_tabs = [
+        ("all", "All Products", len(all_products)),
+        ("ups-system", "UPS Systems", group_counts.get("ups-system", 0)),
+        ("ups-battery", "UPS Batteries", group_counts.get("ups-battery", 0)),
+        ("inverter-battery", "Inverter Batteries", group_counts.get("inverter-battery", 0)),
+        ("inverter", "Inverters", group_counts.get("inverter", 0)),
+        ("stabilizer", "Voltage Stabilizers", group_counts.get("stabilizer", 0)),
+        ("industrial", "Industrial Batteries", group_counts.get("industrial", 0)),
+        ("lithium", "Lithium", group_counts.get("lithium", 0)),
+        ("solar", "Solar", group_counts.get("solar", 0)),
+        ("automotive", "Automotive", group_counts.get("automotive", 0)),
+    ]
+    filter_tabs = [tab for tab in filter_tabs if tab[2] > 0]
+    brands = _extract_product_brands(all_products)
+    return render_template(
+        "catalogue.html",
+        catalogue=load_catalogue(),
+        products=catalog_items,
+        filter_tabs=filter_tabs,
+        brands=brands,
+        stats={
+            "total": len(all_products),
+            "ups": group_counts.get("ups-system", 0),
+            "batteries": sum(
+                group_counts.get(k, 0)
+                for k in ("ups-battery", "inverter-battery", "industrial", "lithium", "solar", "automotive")
+            ),
+            "inverters": group_counts.get("inverter", 0),
+            "stabilizers": group_counts.get("stabilizer", 0),
+            "brands": len(brands),
+        },
+    )
 
 
 PRODUCT_RANGE_TERMS = {
@@ -410,6 +555,18 @@ PRODUCT_RANGE_TERMS = {
     "alfa": ("alfa",),
     "v-guard": ("v guard",),
     "servo": ("servo",),
+    "amaron": ("amaron",),
+    "su-kam": ("su kam",),
+    "huawei": ("huawei",),
+    "prostar": ("prostar",),
+    "sentronics": ("sentronics",),
+    "nishon": ("nishon",),
+    "oil-cooled": ("oil cooled",),
+    "modular": ("modular",),
+    "drups": ("drups",),
+    "rental": ("rent",),
+    "pre-owned": ("pre owned",),
+    "line-interactive": ("line interactive",),
 }
 
 PRODUCT_RANGE_LABELS = {
@@ -424,6 +581,18 @@ PRODUCT_RANGE_LABELS = {
     "solar": "Solar Batteries",
     "servo": "Servo Voltage Stabilizers",
     "v-guard": "V-Guard Stabilizers",
+    "amaron": "Amaron Quanta Batteries",
+    "su-kam": "Su-Kam UPS",
+    "huawei": "Huawei Modular UPS",
+    "prostar": "Prostar UPS",
+    "sentronics": "Sentronics UPS",
+    "nishon": "Nishon UPS",
+    "oil-cooled": "Oil-Cooled Servo Stabilizers",
+    "modular": "Modular UPS",
+    "drups": "Diesel Rotary UPS (DRUPS)",
+    "rental": "UPS on Rent",
+    "pre-owned": "Pre-Owned / Refurbished UPS",
+    "line-interactive": "Line-Interactive UPS",
 }
 
 
@@ -470,7 +639,10 @@ def render_product_category(category, title, active_page, product_type=None):
         "products.html",
         products=products,
         product_category=range_title or title,
-        active_page=active_page
+        active_page=active_page,
+        brands=_extract_product_brands(products),
+        show_filters=len(products) > 3,
+        total_catalog_count=len(load_products()),
     )
 
 
@@ -554,10 +726,18 @@ def product_detail(product_id):
             product.get("category"),
             ("products_page", "products", "Batteries")
         )
+        related_products = []
+        for rel_id in product.get("related_ids") or []:
+            rel = get_product_by_id(rel_id)
+            if rel and rel.get("id") != product.get("id"):
+                related_products.append(rel)
+            if len(related_products) >= 4:
+                break
         return render_template(
             "product_detail.html",
             product=product,
             gallery_images=get_product_gallery_images(product),
+            related_products=related_products,
             active_page=active_page,
             browse_url=url_for(endpoint),
             browse_label=browse_label
@@ -686,19 +866,36 @@ def contact():
 
 @app.route("/request-quote", methods=["GET", "POST"])
 def request_quote():
-    products = load_batteries()
+    products = load_products()
 
     if request.method == "POST":
-        name = request.form.get("name", "N/A").strip()
+        name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip()
         phone = request.form.get("phone", "").strip()
-        company = request.form.get("company", "N/A").strip()
+        company = request.form.get("company", "").strip()
         selected_products = request.form.getlist("products")
         product_requirement = request.form.get("product_requirement", "").strip()
         if product_requirement and product_requirement not in selected_products:
             selected_products.append(product_requirement)
-        details = request.form.get("details", "N/A").strip()
+        details = request.form.get("details", "").strip()
         city = request.form.get("city", "").strip()
+
+        missing_fields = [
+            label for label, value in [
+                ("Full name", name),
+                ("Company", company),
+                ("Email", email),
+                ("Phone", phone),
+                ("City", city),
+            ] if not value
+        ]
+        if missing_fields:
+            return render_template(
+                "request_quote.html",
+                success=False,
+                error=f"Please fill in all required fields: {', '.join(missing_fields)}.",
+                products=products,
+            ), 400
         # Battery requirement fields
         industry = request.form.get("industry", "").strip()
         application = request.form.get("application", "").strip()

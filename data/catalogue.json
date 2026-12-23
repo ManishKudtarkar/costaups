@@ -4,42 +4,128 @@
     {
       "id": "ups-systems",
       "name": "UPS Systems",
+      "browse_endpoint": "ups_page",
       "summary": "Backup power systems for offices, IT rooms, commercial facilities and industrial loads. System sizing depends on connected load, runtime and site conditions.",
-      "offerings": ["Online UPS", "Offline / standby UPS", "Single-phase UPS", "Three-phase UPS", "Industrial UPS", "UPS rental enquiries", "Pre-owned UPS enquiries", "UPS installation"],
-      "brands": ["APC", "vertiv", "Numeric", "Hitachi", "Delta", "BPE", "Eaton", "Luminous", "Microtek", "AirKom"]
+      "offerings": [
+        "Online UPS",
+        "Offline / standby UPS",
+        "Single-phase UPS",
+        "Three-phase UPS",
+        "Modular UPS",
+        "Industrial UPS",
+        "Diesel Rotary UPS (DRUPS)",
+        "UPS rental & pre-owned enquiries"
+      ],
+      "brands": [
+        "APC",
+        "Vertiv",
+        "Numeric",
+        "Hitachi",
+        "Delta",
+        "BPE",
+        "Eaton",
+        "Luminous",
+        "Microtek",
+        "Alfa",
+        "Su-Kam",
+        "Huawei",
+        "Prostar",
+        "Sentronics",
+        "Nishon"
+      ]
     },
     {
       "id": "batteries",
       "name": "Batteries",
-      "summary": "Battery options for UPS, inverter, telecom, solar and selected industrial backup applications. Confirm the exact model and compatibility before purchase.",
-      "offerings": ["SMF VRLA batteries", "Tubular batteries", "Lithium-ion batteries", "Inverter batteries", "UPS battery banks", "Battery replacement"],
-      "brands": ["Exide", "Quanta", "Rocket", "Panasonic", "Rays"]
+      "browse_endpoint": "products_page",
+      "summary": "Battery options for UPS, inverter, telecom, solar, automotive and selected industrial backup applications. Confirm exact model and compatibility before purchase.",
+      "offerings": [
+        "SMF VRLA batteries",
+        "Tubular inverter batteries",
+        "Flat plate batteries",
+        "Front-terminal UPS batteries",
+        "Lithium-ion batteries",
+        "Solar deep-cycle batteries",
+        "Industrial battery banks",
+        "Automotive starting batteries"
+      ],
+      "brands": [
+        "Exide",
+        "Amaron Quanta",
+        "Quanta",
+        "Rocket",
+        "Panasonic",
+        "Luminous",
+        "APC"
+      ]
     },
     {
       "id": "inverters",
       "name": "Inverters",
+      "browse_endpoint": "inverter_page",
       "summary": "Inverter options for home backup and selected industrial applications, matched to battery chemistry, connected load and required backup duration.",
-      "offerings": ["Home and office inverters", "Industrial inverters", "Inverter battery systems", "Inverter installation enquiries", "Inverter maintenance enquiries"],
-      "brands": ["Luminous", "Microtek", "Exide"]
+      "offerings": [
+        "Home and office inverters",
+        "Wall-mount inverters",
+        "Integrated lithium inverters",
+        "Pure sinewave inverters",
+        "Industrial inverters",
+        "Inverter installation & AMC enquiries"
+      ],
+      "brands": [
+        "Luminous",
+        "Microtek",
+        "Alfa",
+        "Exide"
+      ]
     },
     {
       "id": "voltage-stabilizers",
       "name": "Voltage Stabilizers",
-      "summary": "Voltage control equipment for installations that need voltage correction or protection. The right phase and rating depend on the input supply and connected equipment.",
-      "offerings": ["Servo voltage stabilizers", "Single-phase stabilizers", "Three-phase stabilizers", "Servo voltage control systems"],
-      "brands": ["Servo Stabilizers"]
+      "browse_endpoint": "stabilizer_page",
+      "summary": "Voltage control equipment for residential, commercial and industrial installations needing voltage correction or appliance protection.",
+      "offerings": [
+        "Servo voltage stabilizers",
+        "Oil-cooled servo stabilizers",
+        "Single-phase stabilizers",
+        "Three-phase stabilizers (10–120 kVA)",
+        "AC, TV & appliance stabilizers"
+      ],
+      "brands": [
+        "Alfa",
+        "V-Guard",
+        "Servo Stabilizers"
+      ]
     },
     {
       "id": "maintenance",
       "name": "Maintenance & Field Services",
+      "browse_endpoint": "amc_page",
       "summary": "Planned service and repair enquiries for backup power equipment. Site assessment helps define the scope, schedule and parts needed.",
-      "offerings": ["UPS AMC enquiries", "UPS inspection and repair", "Battery replacement coordination", "Site surveys", "DG maintenance enquiries", "Inverter AMC enquiries"]
+      "offerings": [
+        "UPS AMC enquiries",
+        "UPS inspection and repair",
+        "Battery replacement coordination",
+        "Site surveys",
+        "DG maintenance enquiries",
+        "Inverter AMC enquiries"
+      ]
     },
     {
       "id": "critical-facilities",
       "name": "Critical Power & Facility Support",
+      "browse_endpoint": "industries_page",
       "summary": "Assessment and monitoring services for facilities where power quality, thermal conditions and continuity need attention.",
-      "offerings": ["Static transfer switches (STS)", "Transient voltage surge suppression (TVSS)", "Air audits", "Energy audits", "Thermography", "Precision cooling", "System monitoring", "Power quality audits", "Critical space management"]
+      "offerings": [
+        "Active harmonic filters (AF3)",
+        "Static transfer switches (STS)",
+        "Transient voltage surge suppression (TVSS)",
+        "Air & energy audits",
+        "Thermography",
+        "Precision cooling",
+        "System monitoring",
+        "Power quality audits"
+      ]
     }
   ],
   "brand_note": "Brand and product names are trademarks of their respective owners. Names are included as enquiry categories only; stock, product compatibility, current authorization and availability must be confirmed with Costa Power."

@@ -1,18 +1,107 @@
- {% extends "base.html" %}
+{% extends "base.html" %}
 {% set active_page = "portfolio" %}
-{% block title %}UPS, Batteries, Inverters &amp; Services | Costa Power{% endblock %}
-{% block meta_description %}Explore Costa Power's portfolio: UPS systems, batteries, inverters, voltage stabilizers, maintenance and critical facility support.{% endblock %}
+{% block title %}Complete Product Catalog — UPS, Batteries, Inverters &amp; Stabilizers | Costa Power{% endblock %}
+{% block meta_description %}Browse all {{ stats.total }} Costa Power products across UPS systems, SMF VRLA &amp; tubular batteries, inverters, voltage stabilizers and facility support services.{% endblock %}
 {% block canonical %}https://www.costaups.com/catalogue{% endblock %}
 {% block content %}
-<section class="page-head">
+<section class="page-head catalog-page-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Power Portfolio</span></nav>
-    <h1>Power systems, batteries &amp; support</h1>
-    <p class="subtitle">Explore Costa Power's equipment and service categories. Share your application and site requirements to check exact product models, compatibility and availability.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Product Catalog</span></nav>
+    <h1>Complete Product Catalog</h1>
+    <p class="subtitle">Browse all {{ stats.total }} UPS systems, batteries, inverters and voltage stabilizers across {{ stats.brands }} brands. Filter by category, brand or rating to find the right match.</p>
+    <div class="catalog-stats" aria-label="Catalog summary">
+      <div class="catalog-stat"><strong>{{ stats.total }}</strong><span>Total Products</span></div>
+      <div class="catalog-stat"><strong>{{ stats.ups }}</strong><span>UPS Systems</span></div>
+      <div class="catalog-stat"><strong>{{ stats.batteries }}</strong><span>Batteries</span></div>
+      <div class="catalog-stat"><strong>{{ stats.inverters }}</strong><span>Inverters</span></div>
+      <div class="catalog-stat"><strong>{{ stats.stabilizers }}</strong><span>Stabilizers</span></div>
+      <div class="catalog-stat"><strong>{{ stats.brands }}</strong><span>Brands</span></div>
+    </div>
   </div>
 </section>
-<section class="power-portfolio-section">
+
+<section class="catalog-browser-section" id="all-products" aria-label="Interactive product catalog">
   <div class="container">
+    <div class="catalog-toolbar">
+      <div class="filter-container" role="group" aria-label="Filter products by category">
+        {% for key, label, count in filter_tabs %}
+        <button type="button" class="filter-btn{% if loop.first %} active{% endif %}" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+          {{ label }} <span class="filter-count">{{ count }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="catalog-controls">
+        <label class="sr-only" for="brand-filter">Filter by brand</label>
+        <select id="brand-filter" class="catalog-brand-select" aria-label="Filter by brand">
+          <option value="all">All Brands</option>
+          {% for brand_name, brand_count in brands %}
+          <option value="{{ brand_name|lower }}">{{ brand_name }} ({{ brand_count }})</option>
+          {% endfor %}
+        </select>
+        <div class="product-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="product-search" class="product-search-input" type="search" placeholder="Search model, brand, kVA, Ah…" aria-label="Search products">
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog-meta-row">
+      <p id="product-count" class="catalog-count" aria-live="polite">Showing all {{ products|length }} products</p>
+      <button type="button" id="catalog-reset-btn" class="catalog-reset-link" hidden>Clear filters</button>
+    </div>
+
+    <div class="product-grid catalog-product-grid" id="product-grid" aria-live="polite" aria-label="Product catalog list">
+      {% for product in products %}
+      <article class="product-card catalog-card"
+        data-category="{{ product.filter_group }}"
+        data-brand="{{ product.brand_primary|lower }}"
+        data-name="{{ product.name|lower }}"
+        data-desc="{{ product.search_blob }}"
+        id="product-card-{{ product.id }}"
+        aria-label="{{ product.name }}">
+        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
+          <div class="product-card-image">
+            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+            {% if product.spec_highlight %}
+            <span class="product-card-badge">{{ product.spec_highlight }}</span>
+            {% endif %}
+          </div>
+        </a>
+        <div class="product-card-body">
+          <div class="catalog-card-meta">
+            <p class="product-card-category">{{ product.category }}</p>
+            {% if product.brand_primary and product.brand_primary|lower not in ['confirmed on enquiry', 'multiple brands'] %}
+            <span class="catalog-brand-chip">{{ product.brand_primary }}</span>
+            {% endif %}
+          </div>
+          <h2 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+          <p class="product-card-desc">{{ product.description }}</p>
+          <div class="product-card-footer">
+            <span class="product-price">{{ product.price }}</span>
+            <div class="catalog-card-actions">
+              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--sm">Details</a>
+              <a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--primary btn--sm">Quote</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div id="no-results-message" class="catalog-empty" role="status" aria-live="polite" style="display:none;">
+      <p class="catalog-empty-title">No matching products found</p>
+      <p>Try a different category, brand or search term.</p>
+      <button type="button" id="catalog-empty-reset" class="btn btn--secondary btn--sm">Reset all filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="power-portfolio-section" id="portfolio-overview">
+  <div class="container">
+    <div class="section-head">
+      <h2>Power Portfolio &amp; Service Categories</h2>
+      <p>Explore offerings and service enquiries grouped by equipment category.</p>
+    </div>
     <div class="power-portfolio-grid">
       {% for item in catalogue.portfolio %}
       <article class="power-portfolio-card" id="{{ item.id }}">
@@ -32,13 +121,19 @@
           {% for brand in item.brands %}<span id="{{ item.id }}-brand-{{ loop.index }}">{{ brand }}</span>{% endfor %}
         </div>
         {% endif %}
-        <a href="{{ url_for('request_quote') }}?application={{ item.name|urlencode }}" class="btn btn--secondary btn--sm">Enquire about {{ item.name }}</a>
+        <div class="portfolio-card-actions">
+          {% if item.browse_endpoint %}
+          <a href="{{ url_for(item.browse_endpoint) }}" class="btn btn--primary btn--sm">Browse {{ item.name }}</a>
+          {% endif %}
+          <a href="{{ url_for('request_quote') }}?application={{ item.name|urlencode }}" class="btn btn--secondary btn--sm">Enquire</a>
+        </div>
       </article>
       {% endfor %}
     </div>
     <p class="power-portfolio-note">{{ catalogue.brand_note }}</p>
   </div>
 </section>
+
 <section class="cta-banner">
   <div class="container">
     <h2>Need a solution for a complete site?</h2>

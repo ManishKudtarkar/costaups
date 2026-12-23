@@ -225,9 +225,10 @@
       <div class="corporate-form-heading"><h3>Request a quote</h3><p>Fields marked <span aria-hidden="true">*</span> are required.</p></div>
       <div class="corporate-form-grid">
         <div class="form-group"><label for="home-name">Full name <span class="required-mark">*</span></label><input id="home-name" name="name" autocomplete="name" required placeholder="Your name"></div>
-        <div class="form-group"><label for="home-company">Company</label><input id="home-company" name="company" autocomplete="organization" placeholder="Company or organisation"></div>
+        <div class="form-group"><label for="home-company">Company <span class="required-mark">*</span></label><input id="home-company" name="company" autocomplete="organization" required placeholder="Company or organisation"></div>
+        <div class="form-group"><label for="home-email">Email <span class="required-mark">*</span></label><input id="home-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
         <div class="form-group"><label for="home-phone">Phone number <span class="required-mark">*</span></label><input id="home-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91"></div>
-        <div class="form-group"><label for="home-city">City / location</label><input id="home-city" name="city" autocomplete="address-level2" placeholder="Where is the project?"></div>
+        <div class="form-group corporate-form-full"><label for="home-city">City / location <span class="required-mark">*</span></label><input id="home-city" name="city" autocomplete="address-level2" required placeholder="Where is the project?"></div>
         <div class="form-group corporate-form-full"><label for="home-requirement">Product requirement <span class="required-mark">*</span></label>
           <select id="home-requirement" name="product_requirement" required>
             <option value="">Select a product or service</option>

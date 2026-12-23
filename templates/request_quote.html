@@ -1,75 +1,119 @@
 {% extends "base.html" %}
 {% set active_page = "quote" %}
 {% block title %}Request a Product Quote | Costa Power{% endblock %}
-{% block meta_description %}Request pricing and availability for inverter, UPS, solar, lithium or industrial batteries. Share your system details for a compatibility check.{% endblock %}
+{% block meta_description %}Request pricing and availability for UPS systems, batteries, inverters and voltage stabilizers.{% endblock %}
 {% block canonical %}https://www.costaups.com/request-quote{% endblock %}
 {% block og_url %}https://www.costaups.com/request-quote{% endblock %}
 {% block content %}
-<section class="page-head">
+<section class="page-head quote-head-compact">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>Request a Quote</span></nav>
-    <h1>Tell us what you need powered</h1>
-    <p class="subtitle">Share your battery and backup requirements. We will follow up to confirm suitable options, availability and pricing.</p>
+    <h1>Request a Quote</h1>
+    <p class="subtitle">Share a few details below and we will get back to you with availability and pricing.</p>
   </div>
 </section>
-<section class="quote-section" style="padding:var(--space-3xl) 0 var(--space-5xl);">
+<section class="quote-section quote-section-compact">
   <div class="container--narrow">
-    <div class="quote-form-wrap">
+    <div class="quote-form-wrap quote-form-compact">
       {% if success %}
       <div class="success-message" role="alert"><div class="success-icon" aria-hidden="true">✓</div><div class="success-content"><h4>Quote request received</h4><p>Thank you. Our team will review your requirements and contact you.</p></div></div>
+      {% elif error %}
+      <div class="error-message" role="alert" style="margin-bottom:var(--space-md);">{{ error }}</div>
       {% endif %}
       <form class="contact-form" method="post" id="quote-form">
-        <fieldset class="battery-form-fieldset">
-          <legend>Contact details</legend>
-          <div class="form-row">
-            <div class="form-group"><label for="name">Full name <span class="required-mark">*</span></label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
-            <div class="form-group"><label for="company">Company <span class="optional-label">(optional)</span></label><input id="company" name="company" autocomplete="organization" placeholder="Company or organisation"></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="email">Email <span class="required-mark">*</span></label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-            <div class="form-group"><label for="phone">Phone <span class="optional-label">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
-          </div>
-        </fieldset>
-        <fieldset class="battery-form-fieldset">
-          <legend>Battery options</legend>
+        <div class="form-row">
           <div class="form-group">
-            <span class="form-field-label">Choose products you're interested in</span>
-            <div class="product-checklist" role="group" aria-label="Battery products">
-              {% for product in products %}
-              <label class="product-check-item"><input type="checkbox" name="products" value="{{ product.name }}" {% if request.args.get('product') == product.name %}checked{% endif %}>{{ product.name }}</label>
-              {% endfor %}
+            <label for="name">Full name <span class="required-mark">*</span></label>
+            <input id="name" name="name" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="company">Company <span class="required-mark">*</span></label>
+            <input id="company" name="company" required autocomplete="organization" placeholder="Company or organisation">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email <span class="required-mark">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone <span class="required-mark">*</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City <span class="required-mark">*</span></label>
+            <input id="city" name="city" required autocomplete="address-level2" placeholder="Your city / location">
+          </div>
+          <div class="form-group">
+            <label for="quantity">Quantity <span class="optional-label">(optional)</span></label>
+            <input id="quantity" name="quantity" placeholder="e.g. 2 units or 1 set">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="product_requirement">Product / model <span class="optional-label">(optional)</span></label>
+          <input id="product_requirement" name="product_requirement" list="product-options" value="{{ request.args.get('product') or request.args.get('application', '') }}" placeholder="Type or select a product…">
+          <datalist id="product-options">
+            <option value="UPS System"></option>
+            <option value="UPS Battery"></option>
+            <option value="Inverter Battery"></option>
+            <option value="Lithium Battery"></option>
+            <option value="Solar Battery"></option>
+            <option value="Industrial Battery"></option>
+            <option value="Voltage Stabilizer"></option>
+            <option value="UPS AMC / Service"></option>
+            {% for product in products %}
+            <option value="{{ product.name }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+        <div class="form-group">
+          <label for="details">Requirements <span class="required-mark">*</span></label>
+          <textarea id="details" name="details" rows="3" required placeholder="Share kVA/Ah rating, backup time needed, or any site details."></textarea>
+        </div>
+        <details class="quote-more-details">
+          <summary>Add technical details <span>(optional: application, voltage, capacity, backup time)</span></summary>
+          <div class="quote-more-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="industry">Application</label>
+                <select id="industry" name="industry">
+                  <option value="">Select an application…</option>
+                  <option value="home-office-backup">Home &amp; office backup</option>
+                  <option value="data-centres">Data centres &amp; IT</option>
+                  <option value="solar-energy">Solar energy</option>
+                  <option value="telecom-infrastructure">Telecom &amp; infrastructure</option>
+                  <option value="mobility">Mobility &amp; vehicles</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="application">Equipment / load</label>
+                <input id="application" name="application" value="{{ request.args.get('application', '') }}" placeholder="Servers, inverter, AC, etc.">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="system_voltage">System voltage</label>
+                <input id="system_voltage" name="system_voltage" placeholder="e.g. 12 V, 48 V, 240 VDC">
+              </div>
+              <div class="form-group">
+                <label for="capacity">Capacity / model</label>
+                <input id="capacity" name="capacity" placeholder="e.g. 10 kVA, 100 Ah">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="backup_time">Backup time</label>
+              <input id="backup_time" name="backup_time" placeholder="e.g. 2 hours">
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group"><label for="industry">Application</label>
-              <select id="industry" name="industry">
-                <option value="">Select an application…</option>
-                <option value="home-office-backup">Home &amp; office backup</option>
-                <option value="data-centres">Data centres &amp; IT</option>
-                <option value="solar-energy">Solar energy</option>
-                <option value="telecom-infrastructure">Telecom &amp; infrastructure</option>
-                <option value="mobility">Mobility &amp; vehicles</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="system_voltage">System voltage</label><input id="system_voltage" name="system_voltage" placeholder="e.g. 12 V, 48 V"></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="capacity">Battery capacity or model</label><input id="capacity" name="capacity" placeholder="e.g. Ah rating or model from label"></div>
-            <div class="form-group"><label for="backup_time">Desired backup time</label><input id="backup_time" name="backup_time" placeholder="e.g. 2 hours"></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="quantity">Quantity</label><input id="quantity" name="quantity" placeholder="Number of batteries or sets"></div>
-            <div class="form-group"><label for="application">Equipment / load details</label><input id="application" name="application" value="{{ request.args.get('application', '') }}" placeholder="UPS, inverter, appliances or equipment"></div>
-          </div>
-          <div class="form-group"><label for="details">Additional requirements <span class="required-mark">*</span></label><textarea id="details" name="details" rows="5" required placeholder="Share the equipment make/model, current battery label, installation constraints or anything else we should know."></textarea></div>
-        </fieldset>
-        <div class="form-group battery-consent">
+        </details>
+        <div class="form-group battery-consent quote-consent-compact">
           <input type="checkbox" id="privacy-consent" name="privacy_consent" required>
-          <label for="privacy-consent">I agree to the <a href="{{ url_for('privacy_policy') }}" target="_blank">Privacy Policy</a> and consent to Costa Power Industries using this information to respond to my enquiry.</label>
+          <label for="privacy-consent">I agree to the <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">Privacy Policy</a> and consent to Costa Power contacting me about this enquiry.</label>
         </div>
         <button type="submit" class="btn btn--primary btn--lg" style="width:100%; justify-content:center;">Send Quote Request</button>
-        <p class="form-privacy-note">Specifications and compatibility are confirmed for the selected battery model before purchase.</p>
       </form>
     </div>
   </div>

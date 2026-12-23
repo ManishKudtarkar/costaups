@@ -10,8 +10,15 @@
     "description": "Deep-cycle tubular battery options for home and small-business inverter backup.",
     "long_description": "Explore tubular lead-acid batteries for inverter systems that need dependable backup through regular power cuts. Capacity, dimensions, terminal layout and charging compatibility vary by model. Share your inverter details and expected backup duration so the right option can be confirmed.",
     "img": "images/exide-inva-tubular-battery.jpg",
-    "applications": ["Home inverter backup", "Small office backup", "Frequent power-cut areas", "Lighting and essential loads"],
-    "battery_chemistry": ["Tubular lead-acid"],
+    "applications": [
+      "Home inverter backup",
+      "Small office backup",
+      "Frequent power-cut areas",
+      "Lighting and essential loads"
+    ],
+    "battery_chemistry": [
+      "Tubular lead-acid"
+    ],
     "specs": {
       "Battery type": "Tubular lead-acid",
       "Capacity": "Multiple capacities available",
@@ -20,7 +27,10 @@
       "Selection note": "Confirm inverter compatibility, load and backup time"
     },
     "datasheet": null,
-    "related_ids": [2, 5]
+    "related_ids": [
+      2,
+      5
+    ]
   },
   {
     "id": 2,
@@ -33,8 +43,15 @@
     "description": "Compact inverter battery choices for everyday home and office power backup.",
     "long_description": "Flat plate batteries are a practical option for many standard inverter installations. Available capacities and service requirements depend on the selected model. We can help compare suitable options when you provide the inverter rating, connected load and desired backup time.",
     "img": "images/Exide-Inva-flat-battery.jpg",
-    "applications": ["Home backup", "Small offices", "Shops", "Emergency lighting"],
-    "battery_chemistry": ["Flat plate lead-acid"],
+    "applications": [
+      "Home backup",
+      "Small offices",
+      "Shops",
+      "Emergency lighting"
+    ],
+    "battery_chemistry": [
+      "Flat plate lead-acid"
+    ],
     "specs": {
       "Battery type": "Flat plate lead-acid",
       "Capacity": "Multiple capacities available",
@@ -43,7 +60,10 @@
       "Selection note": "Confirm inverter compatibility and charging profile"
     },
     "datasheet": null,
-    "related_ids": [1, 5]
+    "related_ids": [
+      1,
+      5
+    ]
   },
   {
     "id": 3,
@@ -56,8 +76,15 @@
     "description": "Sealed maintenance-free VRLA batteries for compatible UPS backup systems.",
     "long_description": "Sealed maintenance-free (SMF) valve-regulated lead-acid batteries are commonly used in standby UPS systems. Battery dimensions, terminal types, string voltage and runtime depend on the UPS model and load. Confirm the original battery specifications before ordering replacement units.",
     "img": "images/PanasonicsmfBatteries1.jpg",
-    "applications": ["Desktop and server UPS", "Network equipment", "Security systems", "Emergency lighting"],
-    "battery_chemistry": ["Sealed VRLA lead-acid"],
+    "applications": [
+      "Desktop and server UPS",
+      "Network equipment",
+      "Security systems",
+      "Emergency lighting"
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ],
     "specs": {
       "Battery type": "SMF VRLA",
       "Capacity": "Multiple capacities available",
@@ -66,7 +93,10 @@
       "Selection note": "Match dimensions, terminals and UPS battery string"
     },
     "datasheet": null,
-    "related_ids": [4, 7]
+    "related_ids": [
+      4,
+      7
+    ]
   },
   {
     "id": 4,
@@ -79,8 +109,15 @@
     "description": "Front-terminal battery options for telecom and space-conscious UPS cabinets.",
     "long_description": "Front-terminal VRLA batteries are designed for racks and cabinets where front access can simplify inspection and installation. The correct model depends on cabinet dimensions, system voltage, required autonomy and the UPS or rectifier charging specifications.",
     "img": "images/2V-Cells-VRLA.jpg",
-    "applications": ["Telecom cabinets", "Data and network rooms", "UPS battery racks", "Control and monitoring systems"],
-    "battery_chemistry": ["Front-terminal VRLA lead-acid"],
+    "applications": [
+      "Telecom cabinets",
+      "Data and network rooms",
+      "UPS battery racks",
+      "Control and monitoring systems"
+    ],
+    "battery_chemistry": [
+      "Front-terminal VRLA lead-acid"
+    ],
     "specs": {
       "Battery type": "Front-terminal VRLA",
       "Capacity": "Multiple capacities available",
@@ -89,7 +126,10 @@
       "Selection note": "Verify rack dimensions and charging specifications"
     },
     "datasheet": null,
-    "related_ids": [3, 7]
+    "related_ids": [
+      3,
+      7
+    ]
   },
   {
     "id": 5,
@@ -102,8 +142,15 @@
     "description": "Lithium battery options for compatible inverter, solar and energy storage systems.",
     "long_description": "Lithium-ion battery systems can provide a compact energy-storage option where the inverter or energy-management system is designed for the selected chemistry. Voltage range, battery management system, communications and protection requirements must be checked together before installation.",
     "img": "images/lithium_battery.webp",
-    "applications": ["Compatible inverter systems", "Solar energy storage", "Backup power", "Selected mobility applications"],
-    "battery_chemistry": ["Lithium-ion cells with battery management system"],
+    "applications": [
+      "Compatible inverter systems",
+      "Solar energy storage",
+      "Backup power",
+      "Selected mobility applications"
+    ],
+    "battery_chemistry": [
+      "Lithium-ion cells with battery management system"
+    ],
     "specs": {
       "Battery type": "Lithium-ion (chemistry varies by model)",
       "Capacity": "System-dependent",
@@ -112,7 +159,10 @@
       "Selection note": "Confirm inverter compatibility and installation requirements"
     },
     "datasheet": null,
-    "related_ids": [1, 6]
+    "related_ids": [
+      1,
+      6
+    ]
   },
   {
     "id": 6,
@@ -125,8 +175,15 @@
     "description": "Energy-storage batteries for compatible off-grid and hybrid solar installations.",
     "long_description": "Solar storage batteries are selected around the system voltage, usable energy, charge controller or inverter settings, daily energy demand and expected autonomy. Both lead-acid and lithium options may be available depending on the project; confirm the complete system design before purchase.",
     "img": "images/left_solar.jpg",
-    "applications": ["Off-grid solar", "Hybrid solar backup", "Rural electrification", "Solar-powered essential loads"],
-    "battery_chemistry": ["Lead-acid or lithium options, model-dependent"],
+    "applications": [
+      "Off-grid solar",
+      "Hybrid solar backup",
+      "Rural electrification",
+      "Solar-powered essential loads"
+    ],
+    "battery_chemistry": [
+      "Lead-acid or lithium options, model-dependent"
+    ],
     "specs": {
       "Battery type": "Deep-cycle energy storage",
       "Chemistry": "Lead-acid or lithium options, subject to system compatibility",
@@ -135,7 +192,10 @@
       "Selection note": "Size from daily energy use and required autonomy"
     },
     "datasheet": null,
-    "related_ids": [5, 1]
+    "related_ids": [
+      5,
+      1
+    ]
   },
   {
     "id": 7,
@@ -148,8 +208,15 @@
     "description": "Stationary battery configurations for critical power and industrial backup systems.",
     "long_description": "Industrial standby battery banks support critical loads where the battery string must be engineered around the DC bus, discharge duty, autonomy, room or cabinet constraints and charger settings. Share the equipment nameplate and backup requirement for a configuration review.",
     "img": "images/industrial-ups-battery.webp",
-    "applications": ["Industrial control systems", "Critical power backup", "Substations and infrastructure", "Process and safety systems"],
-    "battery_chemistry": ["VRLA or other stationary battery options"],
+    "applications": [
+      "Industrial control systems",
+      "Critical power backup",
+      "Substations and infrastructure",
+      "Process and safety systems"
+    ],
+    "battery_chemistry": [
+      "VRLA or other stationary battery options"
+    ],
     "specs": {
       "Battery type": "Stationary battery bank",
       "System voltage": "Project-dependent",
@@ -158,7 +225,10 @@
       "Selection note": "Confirm discharge duty, charger and installation conditions"
     },
     "datasheet": null,
-    "related_ids": [3, 4]
+    "related_ids": [
+      3,
+      4
+    ]
   },
   {
     "id": 8,
@@ -171,8 +241,14 @@
     "description": "Vehicle starting battery options matched to application and manufacturer requirements.",
     "long_description": "Automotive starting batteries are chosen by vehicle fitment, battery group size, terminal orientation, starting requirement and the vehicle manufacturer's specification. Provide the vehicle make, model and year or the existing battery label so fitment can be checked.",
     "img": "images/sealedcalcium.jpg",
-    "applications": ["Passenger vehicles", "Light commercial vehicles", "Fleet replacement"],
-    "battery_chemistry": ["Lead-acid; technology varies by model"],
+    "applications": [
+      "Passenger vehicles",
+      "Light commercial vehicles",
+      "Fleet replacement"
+    ],
+    "battery_chemistry": [
+      "Lead-acid; technology varies by model"
+    ],
     "specs": {
       "Battery type": "Automotive starting battery",
       "Capacity": "Vehicle-dependent",
@@ -181,7 +257,10 @@
       "Selection note": "Match the vehicle manufacturer's battery specification"
     },
     "datasheet": null,
-    "related_ids": [1, 5]
+    "related_ids": [
+      1,
+      5
+    ]
   },
   {
     "id": 9,
@@ -194,11 +273,27 @@
     "description": "Compact 1 kVA online UPS for desktops, routers and essential electronic loads.",
     "long_description": "An external-battery 1 kVA online UPS option for applications that need stable output and short to medium runtime. Battery capacity and runtime are selected separately according to the connected load.",
     "img": "images/SRC1KUXI.png",
-    "applications": ["Desktop computers", "Networking equipment", "Small offices", "Point-of-sale systems"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "1 kVA", "Model": "SRC1KUXI-IN", "DC voltage": "24 VDC", "Selection note": "Confirm runtime and battery configuration"},
+    "applications": [
+      "Desktop computers",
+      "Networking equipment",
+      "Small offices",
+      "Point-of-sale systems"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "1 kVA",
+      "Model": "SRC1KUXI-IN",
+      "DC voltage": "24 VDC",
+      "Selection note": "Confirm runtime and battery configuration"
+    },
     "datasheet": null,
-    "related_ids": [3, 10]
+    "related_ids": [
+      3,
+      10
+    ]
   },
   {
     "id": 10,
@@ -211,11 +306,27 @@
     "description": "Three-kilovolt-ampere online UPS for workstations and critical office equipment.",
     "long_description": "A 3 kVA online UPS for single-phase critical loads requiring continuous online protection. Select compatible external batteries for the required backup duration.",
     "img": "images/SRV3KUXI.webp",
-    "applications": ["Workstations", "Servers", "Security systems", "Office equipment"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "3 kVA", "Model": "SRV3KUXI-IN", "DC voltage": "72 VDC", "Selection note": "Confirm battery bank and runtime"},
+    "applications": [
+      "Workstations",
+      "Servers",
+      "Security systems",
+      "Office equipment"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "3 kVA",
+      "Model": "SRV3KUXI-IN",
+      "DC voltage": "72 VDC",
+      "Selection note": "Confirm battery bank and runtime"
+    },
     "datasheet": null,
-    "related_ids": [9, 11]
+    "related_ids": [
+      9,
+      11
+    ]
   },
   {
     "id": 11,
@@ -228,11 +339,27 @@
     "description": "High-capacity online UPS for server rooms and single or three-phase applications.",
     "long_description": "The APC SRV10KUXI family is an online UPS category for racks, server rooms and critical commercial loads. Final phase configuration and external battery autonomy must be confirmed.",
     "img": "images/10KvaApcUps.jpg",
-    "applications": ["Server rooms", "Data and network rooms", "Commercial offices", "Critical process equipment"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "10 kVA", "Model": "SRV10KUXI-IN", "DC voltage": "240 VDC", "Selection note": "Confirm phase and battery autonomy"},
+    "applications": [
+      "Server rooms",
+      "Data and network rooms",
+      "Commercial offices",
+      "Critical process equipment"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "10 kVA",
+      "Model": "SRV10KUXI-IN",
+      "DC voltage": "240 VDC",
+      "Selection note": "Confirm phase and battery autonomy"
+    },
     "datasheet": null,
-    "related_ids": [10, 12]
+    "related_ids": [
+      10,
+      12
+    ]
   },
   {
     "id": 12,
@@ -245,11 +372,27 @@
     "description": "Three-phase or single-phase 10 kVA online UPS options for commercial loads.",
     "long_description": "BPE 10 kVA online UPS models are available in isolation and standard configurations. System phase, DC voltage and external battery bank should be matched to the site.",
     "img": "images/10kva-bpeups.webp",
-    "applications": ["Offices", "Medical equipment", "CCTV and security", "Network rooms"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "10 kVA", "Models": "MF1110L16 / HXI3110L16", "Configuration": "1:1 or 3:1", "Selection note": "Confirm model, phase and runtime"},
+    "applications": [
+      "Offices",
+      "Medical equipment",
+      "CCTV and security",
+      "Network rooms"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "10 kVA",
+      "Models": "MF1110L16 / HXI3110L16",
+      "Configuration": "1:1 or 3:1",
+      "Selection note": "Confirm model, phase and runtime"
+    },
     "datasheet": null,
-    "related_ids": [11, 13]
+    "related_ids": [
+      11,
+      13
+    ]
   },
   {
     "id": 13,
@@ -262,11 +405,27 @@
     "description": "20 kVA online UPS configurations for larger office and industrial loads.",
     "long_description": "BPE HXI and EPX 20 kVA systems cover three-phase and single-phase input configurations. Final model, isolation, DC bus and battery capacity need site-level confirmation.",
     "img": "images/20kVA-BPE.jpg",
-    "applications": ["Industrial automation", "Server rooms", "Commercial buildings", "Critical equipment"],
-    "battery_chemistry": ["External UPS battery bank required"],
-    "specs": {"Type": "Online UPS", "Rating": "20 kVA", "Models": "HXI3120L30 / EPX3320L32", "Configuration": "3:1 or 3:3", "Selection note": "Confirm phase and battery bank"},
+    "applications": [
+      "Industrial automation",
+      "Server rooms",
+      "Commercial buildings",
+      "Critical equipment"
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "20 kVA",
+      "Models": "HXI3120L30 / EPX3320L32",
+      "Configuration": "3:1 or 3:3",
+      "Selection note": "Confirm phase and battery bank"
+    },
     "datasheet": null,
-    "related_ids": [12, 14]
+    "related_ids": [
+      12,
+      14
+    ]
   },
   {
     "id": 14,
@@ -279,11 +438,27 @@
     "description": "Rack and tower 6 kVA online UPS for important commercial loads.",
     "long_description": "Vertiv GXT MT+ and GXT MTX+ 6 kVA UPS options support external battery configurations and, on selected models, isolation. Confirm exact topology and runtime.",
     "img": "images/6KVAVertiv.jpg",
-    "applications": ["Network rooms", "Servers", "Point-of-sale infrastructure", "Small industrial controls"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "6 kVA", "Models": "GXT MT+ / GXT MTX+", "DC voltage": "192 VDC", "Selection note": "Confirm isolation and runtime"},
+    "applications": [
+      "Network rooms",
+      "Servers",
+      "Point-of-sale infrastructure",
+      "Small industrial controls"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "6 kVA",
+      "Models": "GXT MT+ / GXT MTX+",
+      "DC voltage": "192 VDC",
+      "Selection note": "Confirm isolation and runtime"
+    },
     "datasheet": null,
-    "related_ids": [13, 15]
+    "related_ids": [
+      13,
+      15
+    ]
   },
   {
     "id": 15,
@@ -296,16 +471,42 @@
     "description": "Liebert ITA2 online UPS models in 6 kVA, 10 kVA and 20 kVA ratings.",
     "long_description": "The archived ITA2 specification table lists 6, 10 and 20 kVA models. Phase and output configuration differ by rating; confirm the exact current specification and battery arrangement before ordering.",
     "img": "images/ITA2-20kva-vertiv.webp",
-    "applications": ["Data rooms", "Industrial controls", "Commercial facilities", "Critical infrastructure"],
-    "battery_chemistry": ["External UPS battery bank required"],
-    "specs": {"Type": "Online UPS", "Published range": "6-20 kVA", "Selection note": "Confirm output phase and battery autonomy"},
+    "applications": [
+      "Data rooms",
+      "Industrial controls",
+      "Commercial facilities",
+      "Critical infrastructure"
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Published range": "6-20 kVA",
+      "Selection note": "Confirm output phase and battery autonomy"
+    },
     "models": [
-      {"Model": "ITA2 6 kVA", "Rating": "6 kVA / 6 kW", "Rated output": "Single-phase 220/230 Vac"},
-      {"Model": "ITA2 10 kVA", "Rating": "10 kVA / 10 kW", "Rated output": "Single-phase 220/230 Vac"},
-      {"Model": "ITA2 20 kVA", "Rating": "20 kVA / 20 kW", "Rated output": "Three-phase 380/400/415 Vac or single-phase 220/230 Vac"}
+      {
+        "Model": "ITA2 6 kVA",
+        "Rating": "6 kVA / 6 kW",
+        "Rated output": "Single-phase 220/230 Vac"
+      },
+      {
+        "Model": "ITA2 10 kVA",
+        "Rating": "10 kVA / 10 kW",
+        "Rated output": "Single-phase 220/230 Vac"
+      },
+      {
+        "Model": "ITA2 20 kVA",
+        "Rating": "20 kVA / 20 kW",
+        "Rated output": "Three-phase 380/400/415 Vac or single-phase 220/230 Vac"
+      }
     ],
     "datasheet": null,
-    "related_ids": [14, 16]
+    "related_ids": [
+      14,
+      16
+    ]
   },
   {
     "id": 16,
@@ -318,11 +519,25 @@
     "description": "Three-phase Liebert Hipulse-U industrial UPS range listed from 30 kVA to 500 kVA.",
     "long_description": "The archived product page describes the Hipulse-U range from 30 kVA to 500 kVA. Exact model ratings and configurations vary; confirm current model specifications and site requirements before selection.",
     "img": "images/Hipulse-U30kVA500kVa_industrialUps.webp",
-    "applications": ["Industrial plants", "Large server rooms", "Hospitals and laboratories", "Commercial infrastructure"],
-    "battery_chemistry": ["External UPS battery bank required"],
-    "specs": {"Type": "Three-phase online UPS", "Published rating range": "30-500 kVA", "Selection note": "Confirm model and complete site configuration"},
+    "applications": [
+      "Industrial plants",
+      "Large server rooms",
+      "Hospitals and laboratories",
+      "Commercial infrastructure"
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Published rating range": "30-500 kVA",
+      "Selection note": "Confirm model and complete site configuration"
+    },
     "datasheet": null,
-    "related_ids": [15, 17]
+    "related_ids": [
+      15,
+      17
+    ]
   },
   {
     "id": 17,
@@ -335,11 +550,27 @@
     "description": "10 kVA online UPS with standard or isolated configurations.",
     "long_description": "Microtek 10 kVA UPS options cover online external-battery and selected isolated configurations. Confirm phase, battery capacity and runtime before purchase.",
     "img": "images/Microtek-Online-UPS-10kVA.jpg",
-    "applications": ["CNC and commercial equipment", "Offices", "Network infrastructure", "Security systems"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "10 kVA", "Models": "MAX+ / I MAXX", "Configuration": "1:1 or 3:1", "Selection note": "Confirm isolation and runtime"},
+    "applications": [
+      "CNC and commercial equipment",
+      "Offices",
+      "Network infrastructure",
+      "Security systems"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "10 kVA",
+      "Models": "MAX+ / I MAXX",
+      "Configuration": "1:1 or 3:1",
+      "Selection note": "Confirm isolation and runtime"
+    },
     "datasheet": null,
-    "related_ids": [12, 16]
+    "related_ids": [
+      12,
+      16
+    ]
   },
   {
     "id": 18,
@@ -352,11 +583,26 @@
     "description": "Compact online Hitachi UPS for demanding single-phase equipment.",
     "long_description": "The Hitachi iP11 series provides online backup for office and industrial single-phase applications. Battery configuration and runtime depend on the selected model.",
     "img": "images/hitachi-ip11-3kva.jpg",
-    "applications": ["Office equipment", "Servers", "Laboratory loads", "Light industrial controls"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "3 kVA", "Series": "iP11", "Selection note": "Confirm battery and runtime"},
+    "applications": [
+      "Office equipment",
+      "Servers",
+      "Laboratory loads",
+      "Light industrial controls"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "3 kVA",
+      "Series": "iP11",
+      "Selection note": "Confirm battery and runtime"
+    },
     "datasheet": null,
-    "related_ids": [10, 19]
+    "related_ids": [
+      10,
+      19
+    ]
   },
   {
     "id": 19,
@@ -369,11 +615,26 @@
     "description": "Online 3 kVA Numeric UPS for workstations and critical office loads.",
     "long_description": "Numeric Digital 3000 series UPS is a compact online option for single-phase loads. External battery details and runtime must be specified during enquiry.",
     "img": "images/Numeric-Digital-3000-Intelligent-UPS-Series-3-KVA-UPS.jpg",
-    "applications": ["Workstations", "Servers", "Office automation", "Security systems"],
-    "battery_chemistry": ["External UPS battery required"],
-    "specs": {"Type": "Online UPS", "Rating": "3 kVA", "Series": "Digital 3000", "Selection note": "Confirm external battery bank"},
+    "applications": [
+      "Workstations",
+      "Servers",
+      "Office automation",
+      "Security systems"
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "3 kVA",
+      "Series": "Digital 3000",
+      "Selection note": "Confirm external battery bank"
+    },
     "datasheet": null,
-    "related_ids": [10, 18]
+    "related_ids": [
+      10,
+      18
+    ]
   },
   {
     "id": 20,
@@ -386,16 +647,57 @@
     "description": "Servo voltage stabilizer range for industrial and commercial equipment.",
     "long_description": "Alfa servo stabilizers are available across higher kVA ratings for equipment that needs input voltage correction. Rating, phase and voltage range must be matched to the site supply.",
     "img": "images/Alfa-10-120kVA.jpg",
-    "applications": ["CNC machines", "Industrial equipment", "Commercial facilities", "Voltage-sensitive loads"],
-    "battery_chemistry": ["Not applicable"],
-    "specs": {"Type": "Servo voltage stabilizer", "Range": "10–120 kVA", "Phase": "Configuration dependent", "Selection note": "Confirm input voltage range and phase"},
+    "applications": [
+      "CNC machines",
+      "Industrial equipment",
+      "Commercial facilities",
+      "Voltage-sensitive loads"
+    ],
+    "battery_chemistry": [
+      "Not applicable"
+    ],
+    "specs": {
+      "Type": "Servo voltage stabilizer",
+      "Range": "10–120 kVA",
+      "Phase": "Configuration dependent",
+      "Selection note": "Confirm input voltage range and phase"
+    },
     "models": [
-      {"Rating": "10 kVA"}, {"Rating": "15 kVA"}, {"Rating": "20 kVA"}, {"Rating": "30 kVA"},
-      {"Rating": "40 kVA"}, {"Rating": "50 kVA"}, {"Rating": "60 kVA"}, {"Rating": "80 kVA"},
-      {"Rating": "100 kVA"}, {"Rating": "120 kVA"}
+      {
+        "Rating": "10 kVA"
+      },
+      {
+        "Rating": "15 kVA"
+      },
+      {
+        "Rating": "20 kVA"
+      },
+      {
+        "Rating": "30 kVA"
+      },
+      {
+        "Rating": "40 kVA"
+      },
+      {
+        "Rating": "50 kVA"
+      },
+      {
+        "Rating": "60 kVA"
+      },
+      {
+        "Rating": "80 kVA"
+      },
+      {
+        "Rating": "100 kVA"
+      },
+      {
+        "Rating": "120 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [21]
+    "related_ids": [
+      21
+    ]
   },
   {
     "id": 21,
@@ -408,11 +710,25 @@
     "description": "Three-phase voltage stabilization options for connected commercial loads.",
     "long_description": "Three-phase stabilizer selection depends on supply voltage, load kVA, phase configuration and operating range. A site or nameplate review is required before recommending a model.",
     "img": "images/v-guard-banner.webp",
-    "applications": ["Air-conditioning systems", "Machinery", "Commercial buildings", "Voltage-sensitive equipment"],
-    "battery_chemistry": ["Not applicable"],
-    "specs": {"Type": "Voltage stabilizer", "Phase": "Three-phase", "Rating": "Load-dependent", "Selection note": "Verify supply and connected load"},
+    "applications": [
+      "Air-conditioning systems",
+      "Machinery",
+      "Commercial buildings",
+      "Voltage-sensitive equipment"
+    ],
+    "battery_chemistry": [
+      "Not applicable"
+    ],
+    "specs": {
+      "Type": "Voltage stabilizer",
+      "Phase": "Three-phase",
+      "Rating": "Load-dependent",
+      "Selection note": "Verify supply and connected load"
+    },
     "datasheet": null,
-    "related_ids": [20]
+    "related_ids": [
+      20
+    ]
   },
   {
     "id": 22,
@@ -425,11 +741,26 @@
     "description": "42 Ah sealed VRLA battery for compatible UPS battery strings.",
     "long_description": "A 42 Ah SMF VRLA battery option for UPS systems that specify this capacity and physical format. Match dimensions, terminal layout and string voltage before replacement.",
     "img": "images/42ahQuantaBatteries.webp",
-    "applications": ["UPS battery replacement", "Network equipment", "Security systems", "Control panels"],
-    "battery_chemistry": ["Sealed VRLA lead-acid"],
-    "specs": {"Type": "SMF VRLA", "Capacity": "42 Ah", "Brand": "Quanta", "Selection note": "Match UPS string and physical dimensions"},
+    "applications": [
+      "UPS battery replacement",
+      "Network equipment",
+      "Security systems",
+      "Control panels"
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Capacity": "42 Ah",
+      "Brand": "Quanta",
+      "Selection note": "Match UPS string and physical dimensions"
+    },
     "datasheet": null,
-    "related_ids": [3, 23]
+    "related_ids": [
+      3,
+      23
+    ]
   },
   {
     "id": 23,
@@ -442,11 +773,26 @@
     "description": "100 Ah VRLA battery for higher-autonomy UPS and industrial backup banks.",
     "long_description": "A 100 Ah Quanta SMF VRLA battery option for compatible external UPS battery banks. Bank voltage, tray design and environmental conditions must be checked during system sizing.",
     "img": "images/100AHQuanta40osBattery.webp",
-    "applications": ["UPS battery banks", "Telecom backup", "Industrial control", "Extended runtime systems"],
-    "battery_chemistry": ["Sealed VRLA lead-acid"],
-    "specs": {"Type": "SMF VRLA", "Capacity": "100 Ah", "Brand": "Quanta", "Selection note": "Confirm bank voltage and rack fitment"},
+    "applications": [
+      "UPS battery banks",
+      "Telecom backup",
+      "Industrial control",
+      "Extended runtime systems"
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Capacity": "100 Ah",
+      "Brand": "Quanta",
+      "Selection note": "Confirm bank voltage and rack fitment"
+    },
     "datasheet": null,
-    "related_ids": [22, 7]
+    "related_ids": [
+      22,
+      7
+    ]
   },
   {
     "id": 24,
@@ -459,11 +805,26 @@
     "description": "Deep-cycle inverter battery options in higher capacities for extended backup.",
     "long_description": "Exide 150–200 Ah inverter battery options suit larger residential or commercial backup requirements. Confirm whether the application calls for tubular or flat-plate construction and the inverter's charging profile.",
     "img": "images/200AhExideMakeN.webp",
-    "applications": ["Home inverter backup", "Shops", "Offices", "Extended power-cut support"],
-    "battery_chemistry": ["Tubular or flat-plate lead-acid options"],
-    "specs": {"Type": "Inverter battery", "Capacity": "150–200 Ah", "Brand": "Exide", "Selection note": "Match inverter voltage and required runtime"},
+    "applications": [
+      "Home inverter backup",
+      "Shops",
+      "Offices",
+      "Extended power-cut support"
+    ],
+    "battery_chemistry": [
+      "Tubular or flat-plate lead-acid options"
+    ],
+    "specs": {
+      "Type": "Inverter battery",
+      "Capacity": "150–200 Ah",
+      "Brand": "Exide",
+      "Selection note": "Match inverter voltage and required runtime"
+    },
     "datasheet": null,
-    "related_ids": [1, 2]
+    "related_ids": [
+      1,
+      2
+    ]
   },
   {
     "id": 25,
@@ -476,11 +837,26 @@
     "description": "Tubular battery options for inverter and solar deep-cycle applications.",
     "long_description": "Rocket tubular batteries are intended for applications requiring deep cycling and regular discharge. Confirm capacity, terminal layout and charging compatibility for the complete system.",
     "img": "images/rocket_battery.webp",
-    "applications": ["Inverter backup", "Solar storage", "Frequent power cuts", "Commercial essentials"],
-    "battery_chemistry": ["Tubular lead-acid"],
-    "specs": {"Type": "Tubular lead-acid", "Capacity": "Model-dependent", "Brand": "Rocket", "Selection note": "Confirm capacity and inverter charger"},
+    "applications": [
+      "Inverter backup",
+      "Solar storage",
+      "Frequent power cuts",
+      "Commercial essentials"
+    ],
+    "battery_chemistry": [
+      "Tubular lead-acid"
+    ],
+    "specs": {
+      "Type": "Tubular lead-acid",
+      "Capacity": "Model-dependent",
+      "Brand": "Rocket",
+      "Selection note": "Confirm capacity and inverter charger"
+    },
     "datasheet": null,
-    "related_ids": [1, 6]
+    "related_ids": [
+      1,
+      6
+    ]
   },
   {
     "id": 26,
@@ -493,14 +869,31 @@
     "description": "APC Back-UPS options for home and office electronics, with two model ratings listed.",
     "long_description": "The legacy Costa Power product table lists BR1000G-IN and BR1500G-IN. Confirm the current model suffix, load, runtime and outlet configuration before ordering.",
     "img": "images/BR1000G-IN.webp",
-    "applications": ["Home office", "Networking equipment", "Workstations", "Small office electronics"],
-    "specs": {"Type": "Line-interactive UPS", "Selection note": "Confirm present availability and load compatibility"},
+    "applications": [
+      "Home office",
+      "Networking equipment",
+      "Workstations",
+      "Small office electronics"
+    ],
+    "specs": {
+      "Type": "Line-interactive UPS",
+      "Selection note": "Confirm present availability and load compatibility"
+    },
     "models": [
-      {"Model": "BR1000G-IN", "Rating": "1000 VA"},
-      {"Model": "BR1500G-IN", "Rating": "1500 VA"}
+      {
+        "Model": "BR1000G-IN",
+        "Rating": "1000 VA"
+      },
+      {
+        "Model": "BR1500G-IN",
+        "Rating": "1500 VA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [9, 10]
+    "related_ids": [
+      9,
+      10
+    ]
   },
   {
     "id": 27,
@@ -513,16 +906,44 @@
     "description": "APC online UPS models from 3 kVA to 20 kVA for critical single-site loads.",
     "long_description": "This model family consolidates distinct SRC and SURT models listed in the legacy product pages. Confirm phase, input and output voltage, runtime, battery configuration and current model availability.",
     "img": "images/SRC3000XLI-CC.webp",
-    "applications": ["Servers", "Network rooms", "Commercial facilities", "Critical equipment"],
-    "specs": {"Type": "Online double-conversion UPS", "Selection note": "Model configurations vary; verify before purchase"},
+    "applications": [
+      "Servers",
+      "Network rooms",
+      "Commercial facilities",
+      "Critical equipment"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Selection note": "Model configurations vary; verify before purchase"
+    },
     "models": [
-      {"Model": "SRC3000XLI", "Rating": "3 kVA", "Output power": "2.1 kW"},
-      {"Model": "SRC6KUXI", "Rating": "6 kVA", "Output power": "5.4 kW"},
-      {"Model": "SRC10KUXI", "Rating": "10 kVA", "Output power": "8 kW nominal; 9 kW maximum configurable"},
-      {"Model": "SURT20KUXI", "Rating": "20 kVA", "Output power": "16 kW"}
+      {
+        "Model": "SRC3000XLI",
+        "Rating": "3 kVA",
+        "Output power": "2.1 kW"
+      },
+      {
+        "Model": "SRC6KUXI",
+        "Rating": "6 kVA",
+        "Output power": "5.4 kW"
+      },
+      {
+        "Model": "SRC10KUXI",
+        "Rating": "10 kVA",
+        "Output power": "8 kW nominal; 9 kW maximum configurable"
+      },
+      {
+        "Model": "SURT20KUXI",
+        "Rating": "20 kVA",
+        "Output power": "16 kW"
+      }
     ],
     "datasheet": null,
-    "related_ids": [9, 10, 11]
+    "related_ids": [
+      9,
+      10,
+      11
+    ]
   },
   {
     "id": 28,
@@ -535,14 +956,36 @@
     "description": "Three-phase APC Easy UPS configurations for commercial and industrial loads.",
     "long_description": "The archived product tables list Easy UPS ratings in the 10-30 kVA range. The exact model, phase arrangement, battery cabinet and output configuration must be confirmed for each site.",
     "img": "images/APCEasy_industrialUps.webp",
-    "applications": ["Commercial buildings", "Industrial controls", "Server rooms", "Critical infrastructure"],
-    "specs": {"Type": "Three-phase online UPS", "Published rating range": "10-30 kVA", "Selection note": "Confirm exact model and configuration"},
+    "applications": [
+      "Commercial buildings",
+      "Industrial controls",
+      "Server rooms",
+      "Critical infrastructure"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Published rating range": "10-30 kVA",
+      "Selection note": "Confirm exact model and configuration"
+    },
     "models": [
-      {"Rating": "10 kVA"}, {"Rating": "15 kVA"}, {"Rating": "20 kVA"},
-      {"Rating": "30 kVA"}
+      {
+        "Rating": "10 kVA"
+      },
+      {
+        "Rating": "15 kVA"
+      },
+      {
+        "Rating": "20 kVA"
+      },
+      {
+        "Rating": "30 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [11, 16]
+    "related_ids": [
+      11,
+      16
+    ]
   },
   {
     "id": 29,
@@ -555,10 +998,22 @@
     "description": "40 kVA APC Easy UPS option for three-phase critical-power installations.",
     "long_description": "The legacy product listing identifies the E3SUPS40KH at 40 kVA / 40 kW. Verify the suffix, battery arrangement, bypass, installation requirements and current product specification before purchase.",
     "img": "images/APCUPS3S40kVA.webp",
-    "applications": ["Data centres", "Industrial systems", "Commercial facilities", "Critical loads"],
-    "specs": {"Type": "Three-phase online UPS", "Model": "E3SUPS40KH", "Rating": "40 kVA / 40 kW"},
+    "applications": [
+      "Data centres",
+      "Industrial systems",
+      "Commercial facilities",
+      "Critical loads"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Model": "E3SUPS40KH",
+      "Rating": "40 kVA / 40 kW"
+    },
     "datasheet": null,
-    "related_ids": [16, 17]
+    "related_ids": [
+      16,
+      17
+    ]
   },
   {
     "id": 30,
@@ -571,13 +1026,31 @@
     "description": "Alfa home sinewave UPS options in 600 VA, 800 VA and 1400 VA ratings.",
     "long_description": "Model capacities are taken from the archived Alfa product listing. Confirm output rating, battery compatibility, backup time and connected load for the current model.",
     "img": "images/Alfa-sine-wave-ups.jpg",
-    "applications": ["Home backup", "Small offices", "Networking equipment", "Essential electronics"],
-    "specs": {"Type": "Sinewave home UPS", "Selection note": "Battery and runtime depend on the selected configuration"},
+    "applications": [
+      "Home backup",
+      "Small offices",
+      "Networking equipment",
+      "Essential electronics"
+    ],
+    "specs": {
+      "Type": "Sinewave home UPS",
+      "Selection note": "Battery and runtime depend on the selected configuration"
+    },
     "models": [
-      {"Rating": "600 VA"}, {"Rating": "800 VA"}, {"Rating": "1400 VA"}
+      {
+        "Rating": "600 VA"
+      },
+      {
+        "Rating": "800 VA"
+      },
+      {
+        "Rating": "1400 VA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18]
+    "related_ids": [
+      18
+    ]
   },
   {
     "id": 31,
@@ -590,14 +1063,37 @@
     "description": "Alfa static UPS models listed from 2.5 kVA through 10 kVA.",
     "long_description": "The legacy Alfa technical table lists five static UPS ratings. Confirm topology, phase, battery arrangement and load requirements for the exact model.",
     "img": "images/Alfa Sinewave Static.jpg",
-    "applications": ["Office equipment", "IT loads", "Commercial systems", "Critical single-phase loads"],
-    "specs": {"Type": "Static UPS", "Selection note": "Confirm phase and battery configuration"},
+    "applications": [
+      "Office equipment",
+      "IT loads",
+      "Commercial systems",
+      "Critical single-phase loads"
+    ],
+    "specs": {
+      "Type": "Static UPS",
+      "Selection note": "Confirm phase and battery configuration"
+    },
     "models": [
-      {"Rating": "2.5 kVA"}, {"Rating": "3.5 kVA"}, {"Rating": "5 kVA"},
-      {"Rating": "7.5 kVA"}, {"Rating": "10 kVA"}
+      {
+        "Rating": "2.5 kVA"
+      },
+      {
+        "Rating": "3.5 kVA"
+      },
+      {
+        "Rating": "5 kVA"
+      },
+      {
+        "Rating": "7.5 kVA"
+      },
+      {
+        "Rating": "10 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18]
+    "related_ids": [
+      18
+    ]
   },
   {
     "id": 32,
@@ -610,18 +1106,46 @@
     "description": "Alfa online UPS options from 3 kVA to 20 kVA with model-specific DC battery voltages.",
     "long_description": "The archived online UPS table lists the model ratings and nominal DC battery voltages below. Verify current model availability, phase, runtime and required battery bank before quoting.",
     "img": "images/alfa_Online_Ups.webp",
-    "applications": ["Servers", "Business systems", "Industrial control", "Critical equipment"],
-    "specs": {"Type": "Online UPS", "Selection note": "Battery voltage varies by model"},
+    "applications": [
+      "Servers",
+      "Business systems",
+      "Industrial control",
+      "Critical equipment"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Selection note": "Battery voltage varies by model"
+    },
     "models": [
-      {"Rating": "3 kVA", "Nominal DC battery voltage": "96 V"},
-      {"Rating": "5 kVA", "Nominal DC battery voltage": "180 V"},
-      {"Rating": "7.5 kVA", "Nominal DC battery voltage": "180 V"},
-      {"Rating": "10 kVA", "Nominal DC battery voltage": "180 V"},
-      {"Rating": "15 kVA", "Nominal DC battery voltage": "360 V"},
-      {"Rating": "20 kVA", "Nominal DC battery voltage": "360 V"}
+      {
+        "Rating": "3 kVA",
+        "Nominal DC battery voltage": "96 V"
+      },
+      {
+        "Rating": "5 kVA",
+        "Nominal DC battery voltage": "180 V"
+      },
+      {
+        "Rating": "7.5 kVA",
+        "Nominal DC battery voltage": "180 V"
+      },
+      {
+        "Rating": "10 kVA",
+        "Nominal DC battery voltage": "180 V"
+      },
+      {
+        "Rating": "15 kVA",
+        "Nominal DC battery voltage": "360 V"
+      },
+      {
+        "Rating": "20 kVA",
+        "Nominal DC battery voltage": "360 V"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18]
+    "related_ids": [
+      18
+    ]
   },
   {
     "id": 33,
@@ -634,14 +1158,32 @@
     "description": "Delta VX line-interactive UPS models with 600 VA and 1000 VA ratings.",
     "long_description": "The archived Delta specification table lists two VX models and their battery configurations. Confirm outlet, runtime and local model availability before ordering.",
     "img": "images/delta_ups_series.webp",
-    "applications": ["Home office", "Workstations", "Networking equipment", "Small business electronics"],
-    "specs": {"Type": "Line-interactive UPS", "Selection note": "Confirm model and load requirements"},
+    "applications": [
+      "Home office",
+      "Workstations",
+      "Networking equipment",
+      "Small business electronics"
+    ],
+    "specs": {
+      "Type": "Line-interactive UPS",
+      "Selection note": "Confirm model and load requirements"
+    },
     "models": [
-      {"Model": "VX-600VA", "Rating": "600 VA / 360 W", "Battery": "12 V / 7 Ah x 1"},
-      {"Model": "VX-1000VA", "Rating": "1000 VA / 600 W", "Battery": "12 V / 7 Ah x 2"}
+      {
+        "Model": "VX-600VA",
+        "Rating": "600 VA / 360 W",
+        "Battery": "12 V / 7 Ah x 1"
+      },
+      {
+        "Model": "VX-1000VA",
+        "Rating": "1000 VA / 600 W",
+        "Battery": "12 V / 7 Ah x 2"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18]
+    "related_ids": [
+      18
+    ]
   },
   {
     "id": 34,
@@ -654,15 +1196,41 @@
     "description": "Delta Amplon INX online UPS models from 1 kVA to 3 kVA.",
     "long_description": "The archived Delta table lists standard and long-backup configurations. Battery voltages differ between configurations, so confirm the exact model and external battery bank during enquiry.",
     "img": "images/delta-INX-series.webp",
-    "applications": ["Servers", "Network equipment", "Office IT", "Critical single-phase loads"],
-    "specs": {"Type": "Online UPS", "Selection note": "Standard and long-backup battery configurations differ"},
+    "applications": [
+      "Servers",
+      "Network equipment",
+      "Office IT",
+      "Critical single-phase loads"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Selection note": "Standard and long-backup battery configurations differ"
+    },
     "models": [
-      {"Model": "INX-1K", "Rating": "1 kVA / 0.8 kW", "Standard battery": "24 Vdc", "Long-backup battery": "36 Vdc"},
-      {"Model": "INX-2K", "Rating": "2 kVA / 1.6 kW", "Standard battery": "48 Vdc", "Long-backup battery": "72 Vdc"},
-      {"Model": "INX-3K", "Rating": "3 kVA / 2.4 kW", "Standard battery": "72 Vdc", "Long-backup battery": "72 Vdc"}
+      {
+        "Model": "INX-1K",
+        "Rating": "1 kVA / 0.8 kW",
+        "Standard battery": "24 Vdc",
+        "Long-backup battery": "36 Vdc"
+      },
+      {
+        "Model": "INX-2K",
+        "Rating": "2 kVA / 1.6 kW",
+        "Standard battery": "48 Vdc",
+        "Long-backup battery": "72 Vdc"
+      },
+      {
+        "Model": "INX-3K",
+        "Rating": "3 kVA / 2.4 kW",
+        "Standard battery": "72 Vdc",
+        "Long-backup battery": "72 Vdc"
+      }
     ],
     "datasheet": null,
-    "related_ids": [10, 18]
+    "related_ids": [
+      10,
+      18
+    ]
   },
   {
     "id": 35,
@@ -675,15 +1243,38 @@
     "description": "Delta E Series UPS models in 1 kVA, 2 kVA and 3 kVA ratings.",
     "long_description": "Model ratings and DC battery voltages are transcribed from the archived Delta E Series table. Confirm current technical documentation and system requirements before selection.",
     "img": "images/delta-E-series.webp",
-    "applications": ["Office IT", "Servers", "Networking equipment", "Critical loads"],
-    "specs": {"Type": "UPS", "Selection note": "Confirm topology and runtime for the selected model"},
+    "applications": [
+      "Office IT",
+      "Servers",
+      "Networking equipment",
+      "Critical loads"
+    ],
+    "specs": {
+      "Type": "UPS",
+      "Selection note": "Confirm topology and runtime for the selected model"
+    },
     "models": [
-      {"Model": "E-1K", "Rating": "1 kVA / 700 W", "Battery voltage": "36 Vdc"},
-      {"Model": "E-2K", "Rating": "2 kVA / 1400 W", "Battery voltage": "72 Vdc"},
-      {"Model": "E-3K", "Rating": "3 kVA / 2100 W", "Battery voltage": "72 Vdc"}
+      {
+        "Model": "E-1K",
+        "Rating": "1 kVA / 700 W",
+        "Battery voltage": "36 Vdc"
+      },
+      {
+        "Model": "E-2K",
+        "Rating": "2 kVA / 1400 W",
+        "Battery voltage": "72 Vdc"
+      },
+      {
+        "Model": "E-3K",
+        "Rating": "3 kVA / 2100 W",
+        "Battery voltage": "72 Vdc"
+      }
     ],
     "datasheet": null,
-    "related_ids": [10, 18]
+    "related_ids": [
+      10,
+      18
+    ]
   },
   {
     "id": 36,
@@ -696,28 +1287,148 @@
     "description": "Exide EP 12 V sealed VRLA models from 7 Ah to 200 Ah with legacy-table dimensions and weights.",
     "long_description": "The model capacities, dimensions and weights below are transcribed from the archived Exide EP table. Confirm current datasheets, terminal layout and battery-bank compatibility before purchase.",
     "img": "images/Exidebattery3.webp",
-    "applications": ["UPS battery banks", "Emergency backup", "Telecom", "Control and protection systems"],
-    "battery_chemistry": ["Sealed VRLA lead-acid"],
-    "specs": {"Nominal voltage": "12 V", "Capacity basis": "20-hour rate at 1.75 V/cell", "Selection note": "Check current datasheet and terminal arrangement"},
+    "applications": [
+      "UPS battery banks",
+      "Emergency backup",
+      "Telecom",
+      "Control and protection systems"
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ],
+    "specs": {
+      "Nominal voltage": "12 V",
+      "Capacity basis": "20-hour rate at 1.75 V/cell",
+      "Selection note": "Check current datasheet and terminal arrangement"
+    },
     "models": [
-      {"Model": "EP 7-12", "C20 capacity": "7 Ah", "Overall height": "100 mm", "Height to lid": "94 mm", "Length x width": "151 x 65 mm", "Weight": "2.4 kg"},
-      {"Model": "EP 9-12 / EP 1234 W", "C20 capacity": "9 Ah", "Overall height": "100 mm", "Height to lid": "94 mm", "Length x width": "151 x 65 mm", "Weight": "2.4 kg"},
-      {"Model": "EP 12-12", "C20 capacity": "12 Ah", "Overall height": "100 mm", "Height to lid": "94 mm", "Length x width": "151 x 98 mm", "Weight": "3.8 kg"},
-      {"Model": "EP 17-12", "C20 capacity": "17 Ah", "Overall height": "167 mm", "Height to lid": "167 mm", "Length x width": "181 x 76 mm", "Weight": "5.0 kg"},
-      {"Model": "EP 26-12W (PP)", "C20 capacity": "26 Ah", "Overall height": "175 mm", "Height to lid": "175 mm", "Length x width": "166 x 125 mm", "Weight": "8.8 kg"},
-      {"Model": "EP 26-12 (ABS)", "C20 capacity": "26 Ah", "Overall height": "179 mm", "Height to lid": "179 mm", "Length x width": "178 x 124 mm", "Weight": "9.2 kg"},
-      {"Model": "EP 32-12 (ABS)", "C20 capacity": "32 Ah", "Overall height": "179 mm", "Height to lid": "179 mm", "Length x width": "178 x 124 mm", "Weight": "9.9 kg"},
-      {"Model": "EP 42-12", "C20 capacity": "42 Ah", "Overall height": "170 mm", "Height to lid": "170 mm", "Length x width": "200 x 165 mm", "Weight": "14.0 kg"},
-      {"Model": "EP 65-12", "C20 capacity": "65 Ah", "Overall height": "174 mm", "Height to lid": "174 mm", "Length x width": "350 x 166 mm", "Weight": "20.3 kg"},
-      {"Model": "EP 75-12", "C20 capacity": "75 Ah", "Overall height": "174 mm", "Height to lid": "174 mm", "Length x width": "391 x 166 mm", "Weight": "23.0 kg"},
-      {"Model": "EP 84-12", "C20 capacity": "84 Ah", "Overall height": "235 mm", "Height to lid": "235 mm", "Length x width": "407 x 173 mm", "Weight": "30.0 kg"},
-      {"Model": "EP 100-12", "C20 capacity": "100 Ah", "Overall height": "235 mm", "Height to lid": "235 mm", "Length x width": "407 x 173 mm", "Weight": "32.5 kg"},
-      {"Model": "EP 120-12", "C20 capacity": "120 Ah", "Overall height": "239 mm", "Height to lid": "239 mm", "Length x width": "452 x 172 mm", "Weight": "38.0 kg"},
-      {"Model": "EP 150-12", "C20 capacity": "150 Ah", "Overall height": "240 mm", "Height to lid": "240 mm", "Length x width": "557 x 172 mm", "Weight": "48.3 kg"},
-      {"Model": "EP 200-12", "C20 capacity": "200 Ah", "Overall height": "240 mm", "Height to lid": "240 mm", "Length x width": "533 x 250 mm", "Weight": "67.2 kg"}
+      {
+        "Model": "EP 7-12",
+        "C20 capacity": "7 Ah",
+        "Overall height": "100 mm",
+        "Height to lid": "94 mm",
+        "Length x width": "151 x 65 mm",
+        "Weight": "2.4 kg"
+      },
+      {
+        "Model": "EP 9-12 / EP 1234 W",
+        "C20 capacity": "9 Ah",
+        "Overall height": "100 mm",
+        "Height to lid": "94 mm",
+        "Length x width": "151 x 65 mm",
+        "Weight": "2.4 kg"
+      },
+      {
+        "Model": "EP 12-12",
+        "C20 capacity": "12 Ah",
+        "Overall height": "100 mm",
+        "Height to lid": "94 mm",
+        "Length x width": "151 x 98 mm",
+        "Weight": "3.8 kg"
+      },
+      {
+        "Model": "EP 17-12",
+        "C20 capacity": "17 Ah",
+        "Overall height": "167 mm",
+        "Height to lid": "167 mm",
+        "Length x width": "181 x 76 mm",
+        "Weight": "5.0 kg"
+      },
+      {
+        "Model": "EP 26-12W (PP)",
+        "C20 capacity": "26 Ah",
+        "Overall height": "175 mm",
+        "Height to lid": "175 mm",
+        "Length x width": "166 x 125 mm",
+        "Weight": "8.8 kg"
+      },
+      {
+        "Model": "EP 26-12 (ABS)",
+        "C20 capacity": "26 Ah",
+        "Overall height": "179 mm",
+        "Height to lid": "179 mm",
+        "Length x width": "178 x 124 mm",
+        "Weight": "9.2 kg"
+      },
+      {
+        "Model": "EP 32-12 (ABS)",
+        "C20 capacity": "32 Ah",
+        "Overall height": "179 mm",
+        "Height to lid": "179 mm",
+        "Length x width": "178 x 124 mm",
+        "Weight": "9.9 kg"
+      },
+      {
+        "Model": "EP 42-12",
+        "C20 capacity": "42 Ah",
+        "Overall height": "170 mm",
+        "Height to lid": "170 mm",
+        "Length x width": "200 x 165 mm",
+        "Weight": "14.0 kg"
+      },
+      {
+        "Model": "EP 65-12",
+        "C20 capacity": "65 Ah",
+        "Overall height": "174 mm",
+        "Height to lid": "174 mm",
+        "Length x width": "350 x 166 mm",
+        "Weight": "20.3 kg"
+      },
+      {
+        "Model": "EP 75-12",
+        "C20 capacity": "75 Ah",
+        "Overall height": "174 mm",
+        "Height to lid": "174 mm",
+        "Length x width": "391 x 166 mm",
+        "Weight": "23.0 kg"
+      },
+      {
+        "Model": "EP 84-12",
+        "C20 capacity": "84 Ah",
+        "Overall height": "235 mm",
+        "Height to lid": "235 mm",
+        "Length x width": "407 x 173 mm",
+        "Weight": "30.0 kg"
+      },
+      {
+        "Model": "EP 100-12",
+        "C20 capacity": "100 Ah",
+        "Overall height": "235 mm",
+        "Height to lid": "235 mm",
+        "Length x width": "407 x 173 mm",
+        "Weight": "32.5 kg"
+      },
+      {
+        "Model": "EP 120-12",
+        "C20 capacity": "120 Ah",
+        "Overall height": "239 mm",
+        "Height to lid": "239 mm",
+        "Length x width": "452 x 172 mm",
+        "Weight": "38.0 kg"
+      },
+      {
+        "Model": "EP 150-12",
+        "C20 capacity": "150 Ah",
+        "Overall height": "240 mm",
+        "Height to lid": "240 mm",
+        "Length x width": "557 x 172 mm",
+        "Weight": "48.3 kg"
+      },
+      {
+        "Model": "EP 200-12",
+        "C20 capacity": "200 Ah",
+        "Overall height": "240 mm",
+        "Height to lid": "240 mm",
+        "Length x width": "533 x 250 mm",
+        "Weight": "67.2 kg"
+      }
     ],
     "datasheet": null,
-    "related_ids": [3, 4, 23]
+    "related_ids": [
+      3,
+      4,
+      23
+    ]
   },
   {
     "id": 37,
@@ -730,32 +1441,162 @@
     "description": "Luminous home and higher-capacity UPS models with ratings and battery details listed by model.",
     "long_description": "This family consolidates the named Luminous models from the legacy comparison table. Confirm the exact model, battery system, load and current product specification before ordering.",
     "img": "images/LUMINOUSUPS1.webp",
-    "applications": ["Home backup", "Offices", "Small commercial loads", "Essential electronics"],
-    "specs": {"Selection note": "Bulb-load figures are legacy-table values; verify current datasheet"},
+    "applications": [
+      "Home backup",
+      "Offices",
+      "Small commercial loads",
+      "Essential electronics"
+    ],
+    "specs": {
+      "Selection note": "Bulb-load figures are legacy-table values; verify current datasheet"
+    },
     "models": [
-      {"Model": "Electra Square 665i", "Rating": "600 VA", "Battery": "12 V", "Charger": "13 A", "Max bulb load": "540 W"},
-      {"Model": "Electra Square 765", "Rating": "700 VA", "Battery": "12 V", "Charger": "14 A", "Max bulb load": "600 W"},
-      {"Model": "Electra Square 865+", "Rating": "800 VA", "Battery": "12 V", "Charger": "14 A", "Max bulb load": "680 W"},
-      {"Model": "Electra Square 965", "Rating": "875 VA", "Battery": "12 V", "Charger": "17 A", "Max bulb load": "700 W"},
-      {"Model": "Electra Square 1065", "Rating": "900 VA", "Battery": "12 V", "Charger": "17 A", "Max bulb load": "740 W"},
-      {"Model": "Electra Square 1665", "Rating": "1500 VA", "Battery": "24 V", "Charger": "17 A", "Max bulb load": "1350 W"},
-      {"Model": "Rhino Charge 1125", "Rating": "900 VA", "Battery": "12 V", "Charger": "16 A", "Max bulb load": "720 W"},
-      {"Model": "Rhino Charge 1425", "Rating": "1100 VA", "Battery": "12 V", "Charger": "20 A", "Max bulb load": "780 W"},
-      {"Model": "Rhino Charge 1725", "Rating": "1500 VA", "Battery": "24 V", "Charger": "20 A", "Max bulb load": "1200 W"},
-      {"Model": "Electra Sine 865", "Rating": "700 VA", "Battery": "12 V", "Charger": "14 A", "Max bulb load": "600 W"},
-      {"Model": "Electra Sine 1065", "Rating": "900 VA", "Battery": "12 V", "Charger": "17 A", "Max bulb load": "720 W"},
-      {"Model": "Pro UPS 2250", "Rating": "2000 VA", "Battery": "24 V", "Charger": "20 A", "Max bulb load": "1600 W"},
-      {"Model": "Cruze 2000", "Rating": "2 kVA", "Battery": "24 V", "Charger": "21 A", "Max bulb load": "1600 W"},
-      {"Model": "Cruze 2500", "Rating": "2.5 kVA", "Battery": "36 V", "Charger": "21 A", "Max bulb load": "2000 W"},
-      {"Model": "Cruze 3500 48V", "Rating": "3.5 kVA", "Battery": "48 V", "Charger": "21 A", "Max bulb load": "2800 W"},
-      {"Model": "Cruze 5200 72V", "Rating": "5.2 kVA", "Battery": "72 V", "Charger": "21 A", "Max bulb load": "4000 W"},
-      {"Model": "Cruze 5500", "Rating": "5.5 kVA", "Battery": "96 V", "Charger": "12 A", "Max bulb load": "4200 W"},
-      {"Model": "Cruze 6000", "Rating": "6 kVA", "Battery": "120 V", "Charger": "12 A", "Max bulb load": "4800 W"},
-      {"Model": "Cruze 7500", "Rating": "7.5 kVA", "Battery": "120 V", "Charger": "12 A", "Max bulb load": "6000 W"},
-      {"Model": "Cruze 10000 180V", "Rating": "10 kVA", "Battery": "180 V", "Charger": "12 A", "Max bulb load": "8000 W"}
+      {
+        "Model": "Electra Square 665i",
+        "Rating": "600 VA",
+        "Battery": "12 V",
+        "Charger": "13 A",
+        "Max bulb load": "540 W"
+      },
+      {
+        "Model": "Electra Square 765",
+        "Rating": "700 VA",
+        "Battery": "12 V",
+        "Charger": "14 A",
+        "Max bulb load": "600 W"
+      },
+      {
+        "Model": "Electra Square 865+",
+        "Rating": "800 VA",
+        "Battery": "12 V",
+        "Charger": "14 A",
+        "Max bulb load": "680 W"
+      },
+      {
+        "Model": "Electra Square 965",
+        "Rating": "875 VA",
+        "Battery": "12 V",
+        "Charger": "17 A",
+        "Max bulb load": "700 W"
+      },
+      {
+        "Model": "Electra Square 1065",
+        "Rating": "900 VA",
+        "Battery": "12 V",
+        "Charger": "17 A",
+        "Max bulb load": "740 W"
+      },
+      {
+        "Model": "Electra Square 1665",
+        "Rating": "1500 VA",
+        "Battery": "24 V",
+        "Charger": "17 A",
+        "Max bulb load": "1350 W"
+      },
+      {
+        "Model": "Rhino Charge 1125",
+        "Rating": "900 VA",
+        "Battery": "12 V",
+        "Charger": "16 A",
+        "Max bulb load": "720 W"
+      },
+      {
+        "Model": "Rhino Charge 1425",
+        "Rating": "1100 VA",
+        "Battery": "12 V",
+        "Charger": "20 A",
+        "Max bulb load": "780 W"
+      },
+      {
+        "Model": "Rhino Charge 1725",
+        "Rating": "1500 VA",
+        "Battery": "24 V",
+        "Charger": "20 A",
+        "Max bulb load": "1200 W"
+      },
+      {
+        "Model": "Electra Sine 865",
+        "Rating": "700 VA",
+        "Battery": "12 V",
+        "Charger": "14 A",
+        "Max bulb load": "600 W"
+      },
+      {
+        "Model": "Electra Sine 1065",
+        "Rating": "900 VA",
+        "Battery": "12 V",
+        "Charger": "17 A",
+        "Max bulb load": "720 W"
+      },
+      {
+        "Model": "Pro UPS 2250",
+        "Rating": "2000 VA",
+        "Battery": "24 V",
+        "Charger": "20 A",
+        "Max bulb load": "1600 W"
+      },
+      {
+        "Model": "Cruze 2000",
+        "Rating": "2 kVA",
+        "Battery": "24 V",
+        "Charger": "21 A",
+        "Max bulb load": "1600 W"
+      },
+      {
+        "Model": "Cruze 2500",
+        "Rating": "2.5 kVA",
+        "Battery": "36 V",
+        "Charger": "21 A",
+        "Max bulb load": "2000 W"
+      },
+      {
+        "Model": "Cruze 3500 48V",
+        "Rating": "3.5 kVA",
+        "Battery": "48 V",
+        "Charger": "21 A",
+        "Max bulb load": "2800 W"
+      },
+      {
+        "Model": "Cruze 5200 72V",
+        "Rating": "5.2 kVA",
+        "Battery": "72 V",
+        "Charger": "21 A",
+        "Max bulb load": "4000 W"
+      },
+      {
+        "Model": "Cruze 5500",
+        "Rating": "5.5 kVA",
+        "Battery": "96 V",
+        "Charger": "12 A",
+        "Max bulb load": "4200 W"
+      },
+      {
+        "Model": "Cruze 6000",
+        "Rating": "6 kVA",
+        "Battery": "120 V",
+        "Charger": "12 A",
+        "Max bulb load": "4800 W"
+      },
+      {
+        "Model": "Cruze 7500",
+        "Rating": "7.5 kVA",
+        "Battery": "120 V",
+        "Charger": "12 A",
+        "Max bulb load": "6000 W"
+      },
+      {
+        "Model": "Cruze 10000 180V",
+        "Rating": "10 kVA",
+        "Battery": "180 V",
+        "Charger": "12 A",
+        "Max bulb load": "8000 W"
+      }
     ],
     "datasheet": null,
-    "related_ids": [9, 10]
+    "related_ids": [
+      9,
+      10
+    ]
   },
   {
     "id": 38,
@@ -768,24 +1609,114 @@
     "description": "Luminous flat-plate and short-tubular battery models with capacities, warranty listings and dimensions.",
     "long_description": "Model specifications below are transcribed from the archived Luminous comparison table. Backup times depend on the table's load assumptions; confirm current warranty and dimensions with the latest product datasheet.",
     "img": "images/LuminousInventor1.webp",
-    "applications": ["Home inverters", "Small businesses", "Backup power"],
-    "battery_chemistry": ["Lead-acid flat plate", "Lead-acid short tubular"],
-    "specs": {"Selection note": "Warranty formats and backup estimates are legacy listings and must be reconfirmed"},
+    "applications": [
+      "Home inverters",
+      "Small businesses",
+      "Backup power"
+    ],
+    "battery_chemistry": [
+      "Lead-acid flat plate",
+      "Lead-acid short tubular"
+    ],
+    "specs": {
+      "Selection note": "Warranty formats and backup estimates are legacy listings and must be reconfirmed"
+    },
     "models": [
-      {"Model": "IL 16039", "Type": "Flat plate", "Capacity": "135 Ah", "Warranty": "21+18* months; replacement 21 months", "Dimensions (L x W x H)": "505 x 220 x 258 mm", "Backup": "2:10"},
-      {"Model": "IL 1800", "Type": "Flat plate", "Capacity": "150 Ah", "Warranty": "12+6* months; replacement 12 months", "Dimensions (L x W x H)": "505 x 220 x 258 mm", "Backup": "2:45"},
-      {"Model": "IL 18039", "Type": "Flat plate", "Capacity": "150 Ah", "Warranty": "21+18* months; replacement 21 months", "Dimensions (L x W x H)": "505 x 220 x 258 mm", "Backup": "2:50"},
-      {"Model": "ILT 6000", "Type": "Short tubular", "Capacity": "60 Ah", "Warranty": "24+12* months; replacement 24 months", "Dimensions (L x W x H)": "410 x 174 x 233 mm", "Backup": "0:40"},
-      {"Model": "LT 300", "Type": "Short tubular", "Capacity": "80 Ah", "Warranty": "24+6* months; replacement 24 months", "Dimensions (L x W x H)": "410 x 174 x 285 mm", "Backup": "1:20"},
-      {"Model": "ILT 1224", "Type": "Short tubular", "Capacity": "100 Ah", "Warranty": "24 months; replacement 24 months", "Dimensions (L x W x H)": "505 x 220 x 292 mm", "Backup": "1:45"},
-      {"Model": "RC 15000", "Type": "Short tubular", "Capacity": "120 Ah", "Warranty": "18+18* months; replacement 18 months", "Dimensions (L x W x H)": "505 x 220 x 292 mm", "Backup": "2:15"},
-      {"Model": "PC 15000", "Type": "Short tubular", "Capacity": "120 Ah", "Warranty": "18+18* months; replacement 18 months", "Dimensions (L x W x H)": "505 x 220 x 292 mm", "Backup": "2:15"},
-      {"Model": "ILT 14048XL", "Type": "Short tubular", "Capacity": "120 Ah", "Warranty": "30+18* months; replacement 30 months", "Dimensions (L x W x H)": "505 x 220 x 292 mm", "Backup": "2:15"},
-      {"Model": "ILTJ 18030", "Type": "Short tubular", "Capacity": "150 Ah", "Warranty": "30 months; replacement 30 months", "Dimensions (L x W x H)": "517 x 272 x 288 mm", "Backup": "3:00"},
-      {"Model": "ILTT 18000", "Type": "Short tubular", "Capacity": "145 Ah", "Warranty": "30+12* months; replacement 30 months", "Dimensions (L x W x H)": "503 x 189 x 362 mm", "Backup": "2:25"}
+      {
+        "Model": "IL 16039",
+        "Type": "Flat plate",
+        "Capacity": "135 Ah",
+        "Warranty": "21+18* months; replacement 21 months",
+        "Dimensions (L x W x H)": "505 x 220 x 258 mm",
+        "Backup": "2:10"
+      },
+      {
+        "Model": "IL 1800",
+        "Type": "Flat plate",
+        "Capacity": "150 Ah",
+        "Warranty": "12+6* months; replacement 12 months",
+        "Dimensions (L x W x H)": "505 x 220 x 258 mm",
+        "Backup": "2:45"
+      },
+      {
+        "Model": "IL 18039",
+        "Type": "Flat plate",
+        "Capacity": "150 Ah",
+        "Warranty": "21+18* months; replacement 21 months",
+        "Dimensions (L x W x H)": "505 x 220 x 258 mm",
+        "Backup": "2:50"
+      },
+      {
+        "Model": "ILT 6000",
+        "Type": "Short tubular",
+        "Capacity": "60 Ah",
+        "Warranty": "24+12* months; replacement 24 months",
+        "Dimensions (L x W x H)": "410 x 174 x 233 mm",
+        "Backup": "0:40"
+      },
+      {
+        "Model": "LT 300",
+        "Type": "Short tubular",
+        "Capacity": "80 Ah",
+        "Warranty": "24+6* months; replacement 24 months",
+        "Dimensions (L x W x H)": "410 x 174 x 285 mm",
+        "Backup": "1:20"
+      },
+      {
+        "Model": "ILT 1224",
+        "Type": "Short tubular",
+        "Capacity": "100 Ah",
+        "Warranty": "24 months; replacement 24 months",
+        "Dimensions (L x W x H)": "505 x 220 x 292 mm",
+        "Backup": "1:45"
+      },
+      {
+        "Model": "RC 15000",
+        "Type": "Short tubular",
+        "Capacity": "120 Ah",
+        "Warranty": "18+18* months; replacement 18 months",
+        "Dimensions (L x W x H)": "505 x 220 x 292 mm",
+        "Backup": "2:15"
+      },
+      {
+        "Model": "PC 15000",
+        "Type": "Short tubular",
+        "Capacity": "120 Ah",
+        "Warranty": "18+18* months; replacement 18 months",
+        "Dimensions (L x W x H)": "505 x 220 x 292 mm",
+        "Backup": "2:15"
+      },
+      {
+        "Model": "ILT 14048XL",
+        "Type": "Short tubular",
+        "Capacity": "120 Ah",
+        "Warranty": "30+18* months; replacement 30 months",
+        "Dimensions (L x W x H)": "505 x 220 x 292 mm",
+        "Backup": "2:15"
+      },
+      {
+        "Model": "ILTJ 18030",
+        "Type": "Short tubular",
+        "Capacity": "150 Ah",
+        "Warranty": "30 months; replacement 30 months",
+        "Dimensions (L x W x H)": "517 x 272 x 288 mm",
+        "Backup": "3:00"
+      },
+      {
+        "Model": "ILTT 18000",
+        "Type": "Short tubular",
+        "Capacity": "145 Ah",
+        "Warranty": "30+12* months; replacement 30 months",
+        "Dimensions (L x W x H)": "503 x 189 x 362 mm",
+        "Backup": "2:25"
+      }
     ],
     "datasheet": null,
-    "related_ids": [1, 2, 24]
+    "related_ids": [
+      1,
+      2,
+      24
+    ]
   },
   {
     "id": 39,
@@ -798,15 +1729,51 @@
     "description": "Wall-mounted Luminous Regalia inverter models with integrated lithium batteries and app connectivity.",
     "long_description": "Regalia is described in the legacy page as a Wi-Fi-enabled inverter with an integrated lithium-ion battery and solar-ready capability. Model specifications below come from its archived table; confirm current product details and warranty.",
     "img": "images/LuminousInventor.jpg",
-    "applications": ["Home backup", "Residential solar", "Wi-Fi and networking loads", "Essential appliances"],
-    "specs": {"Technology": "Integrated lithium-ion battery", "Features": "Wi-Fi/app-enabled; solar-ready", "Selection note": "Confirm current model and warranty"},
+    "applications": [
+      "Home backup",
+      "Residential solar",
+      "Wi-Fi and networking loads",
+      "Essential appliances"
+    ],
+    "specs": {
+      "Technology": "Integrated lithium-ion battery",
+      "Features": "Wi-Fi/app-enabled; solar-ready",
+      "Selection note": "Confirm current model and warranty"
+    },
     "models": [
-      {"Model": "Regalia 900", "Inverter capacity": "900 VA", "Energy storage": "0.96 kWh", "Backup": "500 W: 1 h 45 min; 350 W: 2 h 30 min", "Suggested load": "540 W", "Typical charging": "2-3 h", "Approx. weight": "38.6 kg"},
-      {"Model": "Regalia 1530", "Inverter capacity": "1500 VA", "Energy storage": "1.44 kWh", "Backup": "700 W: 1 h 50 min; 350 W: 2 h 35 min", "Suggested load": "900 W", "Typical charging": "2-4 h", "Approx. weight": "51.2 kg"},
-      {"Model": "Regalia 1550", "Inverter capacity": "1500 VA", "Energy storage": "2.4 kWh", "Backup": "500 W: 3 h 5 min; 350 W: 4 h 10 min", "Suggested load": "540 W", "Typical charging": "2-4 h", "Approx. weight": "60 kg"}
+      {
+        "Model": "Regalia 900",
+        "Inverter capacity": "900 VA",
+        "Energy storage": "0.96 kWh",
+        "Backup": "500 W: 1 h 45 min; 350 W: 2 h 30 min",
+        "Suggested load": "540 W",
+        "Typical charging": "2-3 h",
+        "Approx. weight": "38.6 kg"
+      },
+      {
+        "Model": "Regalia 1530",
+        "Inverter capacity": "1500 VA",
+        "Energy storage": "1.44 kWh",
+        "Backup": "700 W: 1 h 50 min; 350 W: 2 h 35 min",
+        "Suggested load": "900 W",
+        "Typical charging": "2-4 h",
+        "Approx. weight": "51.2 kg"
+      },
+      {
+        "Model": "Regalia 1550",
+        "Inverter capacity": "1500 VA",
+        "Energy storage": "2.4 kWh",
+        "Backup": "500 W: 3 h 5 min; 350 W: 4 h 10 min",
+        "Suggested load": "540 W",
+        "Typical charging": "2-4 h",
+        "Approx. weight": "60 kg"
+      }
     ],
     "datasheet": null,
-    "related_ids": [1, 5]
+    "related_ids": [
+      1,
+      5
+    ]
   },
   {
     "id": 40,
@@ -819,15 +1786,39 @@
     "description": "Microtek Intelli Pure Sinewave inverter models in 5.5 kVA, 8 kVA and 10 kVA ratings.",
     "long_description": "The archived Microtek table lists the model-specific battery voltage, output/surge ratings and peak efficiency below. Some frequency text in that source is malformed, so it is intentionally omitted; verify current documentation before selection.",
     "img": "images/microtek-inverter.webp",
-    "applications": ["Home and commercial backup", "Large inverter loads", "Essential equipment"],
-    "specs": {"Type": "Pure sinewave inverter", "Selection note": "Confirm exact current datasheet and battery bank"},
+    "applications": [
+      "Home and commercial backup",
+      "Large inverter loads",
+      "Essential equipment"
+    ],
+    "specs": {
+      "Type": "Pure sinewave inverter",
+      "Selection note": "Confirm exact current datasheet and battery bank"
+    },
     "models": [
-      {"Model": "SW5.5KVA", "Nominal battery voltage": "96 V DC", "Output / surge": "5500 VA / 16500 VA", "Peak efficiency": "82%"},
-      {"Model": "SW8.0KVA", "Nominal battery voltage": "144 V DC", "Output / surge": "8000 VA / 24000 VA", "Peak efficiency": "88%"},
-      {"Model": "SW 10.0KVA", "Nominal battery voltage": "192 V DC", "Output / surge": "10000 VA / 30000 VA", "Peak efficiency": "88%"}
+      {
+        "Model": "SW5.5KVA",
+        "Nominal battery voltage": "96 V DC",
+        "Output / surge": "5500 VA / 16500 VA",
+        "Peak efficiency": "82%"
+      },
+      {
+        "Model": "SW8.0KVA",
+        "Nominal battery voltage": "144 V DC",
+        "Output / surge": "8000 VA / 24000 VA",
+        "Peak efficiency": "88%"
+      },
+      {
+        "Model": "SW 10.0KVA",
+        "Nominal battery voltage": "192 V DC",
+        "Output / surge": "10000 VA / 30000 VA",
+        "Peak efficiency": "88%"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18]
+    "related_ids": [
+      18
+    ]
   },
   {
     "id": 41,
@@ -840,16 +1831,63 @@
     "description": "Hitachi i4eti three-phase industrial UPS ratings listed from 10 kVA to 160 kVA.",
     "long_description": "The legacy Hitachi industrial table lists the ratings shown. Confirm exact i4eti model codes, output configuration, power factor, battery arrangement and site requirements against current documentation.",
     "img": "images/Hitachi-Single-i4-Series.webp",
-    "applications": ["Industrial facilities", "Data centres", "Process control", "Critical infrastructure"],
-    "specs": {"Type": "Industrial online UPS", "Published rating range": "10-160 kVA", "Legacy table power factor": "0.8", "Selection note": "Verify model-level specification"},
+    "applications": [
+      "Industrial facilities",
+      "Data centres",
+      "Process control",
+      "Critical infrastructure"
+    ],
+    "specs": {
+      "Type": "Industrial online UPS",
+      "Published rating range": "10-160 kVA",
+      "Legacy table power factor": "0.8",
+      "Selection note": "Verify model-level specification"
+    },
     "models": [
-      {"Rating": "10 kVA"}, {"Rating": "20 kVA"}, {"Rating": "30 kVA"}, {"Rating": "40 kVA"},
-      {"Rating": "50 kVA"}, {"Rating": "60 kVA"}, {"Rating": "70 kVA"}, {"Rating": "80 kVA"},
-      {"Rating": "90 kVA"}, {"Rating": "100 kVA"}, {"Rating": "120 kVA"}, {"Rating": "140 kVA"},
-      {"Rating": "160 kVA"}
+      {
+        "Rating": "10 kVA"
+      },
+      {
+        "Rating": "20 kVA"
+      },
+      {
+        "Rating": "30 kVA"
+      },
+      {
+        "Rating": "40 kVA"
+      },
+      {
+        "Rating": "50 kVA"
+      },
+      {
+        "Rating": "60 kVA"
+      },
+      {
+        "Rating": "70 kVA"
+      },
+      {
+        "Rating": "80 kVA"
+      },
+      {
+        "Rating": "90 kVA"
+      },
+      {
+        "Rating": "100 kVA"
+      },
+      {
+        "Rating": "120 kVA"
+      },
+      {
+        "Rating": "140 kVA"
+      },
+      {
+        "Rating": "160 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18]
+    "related_ids": [
+      18
+    ]
   },
   {
     "id": 43,
@@ -862,13 +1900,31 @@
     "description": "Eaton SmartPro 3 kVA UPS option listed with 2.7 kW output and 0.9 output power factor.",
     "long_description": "The legacy product listing identifies a 3 kVA SmartPro model with 2.7 kW output and 0.9 power factor. Confirm the exact model code, topology, battery arrangement and current specification before purchase.",
     "img": "images/online-ups.webp",
-    "applications": ["Servers", "Networking equipment", "Office IT", "Critical loads"],
-    "specs": {"Type": "UPS", "Rating": "3 kVA", "Output power": "2.7 kW", "Output power factor": "0.9", "Selection note": "Confirm exact model code and current availability"},
+    "applications": [
+      "Servers",
+      "Networking equipment",
+      "Office IT",
+      "Critical loads"
+    ],
+    "specs": {
+      "Type": "UPS",
+      "Rating": "3 kVA",
+      "Output power": "2.7 kW",
+      "Output power factor": "0.9",
+      "Selection note": "Confirm exact model code and current availability"
+    },
     "models": [
-      {"Model": "SmartPro 3 kVA", "Rating": "3 kVA", "Output power": "2.7 kW", "Output power factor": "0.9"}
+      {
+        "Model": "SmartPro 3 kVA",
+        "Rating": "3 kVA",
+        "Output power": "2.7 kW",
+        "Output power factor": "0.9"
+      }
     ],
     "datasheet": null,
-    "related_ids": [10]
+    "related_ids": [
+      10
+    ]
   },
   {
     "id": 44,
@@ -881,15 +1937,39 @@
     "description": "Liebert GXT-MT online UPS models in 1 kVA, 2 kVA and 3 kVA ratings.",
     "long_description": "The archived GXT-MT table lists 1, 2 and 3 kVA models with model-specific output power and long-backup battery voltages. Confirm the exact model and battery configuration against current documentation.",
     "img": "images/liebert-gxt-mt-1kva.webp",
-    "applications": ["Servers", "Network equipment", "Office IT", "Critical loads"],
-    "specs": {"Type": "Online double-conversion UPS", "Output power factor": "0.8", "Selection note": "Battery details vary by standard or long-backup model"},
+    "applications": [
+      "Servers",
+      "Network equipment",
+      "Office IT",
+      "Critical loads"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Output power factor": "0.8",
+      "Selection note": "Battery details vary by standard or long-backup model"
+    },
     "models": [
-      {"Model": "GXT-MT 1 kVA", "Rating": "1 kVA / 800 W", "Long-backup battery": "36 Vdc"},
-      {"Model": "GXT-MT 2 kVA", "Rating": "2 kVA / 1600 W", "Long-backup battery": "96 Vdc"},
-      {"Model": "GXT-MT 3 kVA", "Rating": "3 kVA / 2400 W", "Long-backup battery": "96 Vdc"}
+      {
+        "Model": "GXT-MT 1 kVA",
+        "Rating": "1 kVA / 800 W",
+        "Long-backup battery": "36 Vdc"
+      },
+      {
+        "Model": "GXT-MT 2 kVA",
+        "Rating": "2 kVA / 1600 W",
+        "Long-backup battery": "96 Vdc"
+      },
+      {
+        "Model": "GXT-MT 3 kVA",
+        "Rating": "3 kVA / 2400 W",
+        "Long-backup battery": "96 Vdc"
+      }
     ],
     "datasheet": null,
-    "related_ids": [14, 15]
+    "related_ids": [
+      14,
+      15
+    ]
   },
   {
     "id": 45,
@@ -902,15 +1982,36 @@
     "description": "Liebert GXT-RT+ single-phase UPS models in 1 kVA, 2 kVA and 3 kVA ratings.",
     "long_description": "The legacy product page lists GXT-RT+ models from 1 kVA to 3 kVA with single-phase input and output. Confirm the exact model, output power, runtime and current availability before purchase.",
     "img": "images/Libert-gxt-rt-3kva.webp",
-    "applications": ["Servers", "Network rooms", "Office IT", "Critical electronics"],
-    "specs": {"Type": "Single-phase UPS", "Published rating range": "1-3 kVA", "Selection note": "Confirm model-specific output power and battery"},
+    "applications": [
+      "Servers",
+      "Network rooms",
+      "Office IT",
+      "Critical electronics"
+    ],
+    "specs": {
+      "Type": "Single-phase UPS",
+      "Published rating range": "1-3 kVA",
+      "Selection note": "Confirm model-specific output power and battery"
+    },
     "models": [
-      {"Model": "GXT-RT+ 1 kVA", "Rating": "1 kVA"},
-      {"Model": "GXT-RT+ 2 kVA", "Rating": "2 kVA"},
-      {"Model": "GXT-RT+ 3 kVA", "Rating": "3 kVA"}
+      {
+        "Model": "GXT-RT+ 1 kVA",
+        "Rating": "1 kVA"
+      },
+      {
+        "Model": "GXT-RT+ 2 kVA",
+        "Rating": "2 kVA"
+      },
+      {
+        "Model": "GXT-RT+ 3 kVA",
+        "Rating": "3 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [14, 15]
+    "related_ids": [
+      14,
+      15
+    ]
   },
   {
     "id": 46,
@@ -923,14 +2024,41 @@
     "description": "Hitachi i6e industrial UPS models listed from 160 kVA to 500 kVA.",
     "long_description": "The archived Hitachi i6e table lists six ratings and describes three-phase input and output. Confirm exact model codes, output power, battery bank and site configuration against the current datasheet.",
     "img": "images/hitachi-i6e-three-phase.webp",
-    "applications": ["Data centres", "Industrial facilities", "Critical infrastructure", "Large commercial sites"],
-    "specs": {"Type": "Three-phase industrial online UPS", "Selection note": "Model and battery configuration require confirmation"},
+    "applications": [
+      "Data centres",
+      "Industrial facilities",
+      "Critical infrastructure",
+      "Large commercial sites"
+    ],
+    "specs": {
+      "Type": "Three-phase industrial online UPS",
+      "Selection note": "Model and battery configuration require confirmation"
+    },
     "models": [
-      {"Rating": "160 kVA"}, {"Rating": "200 kVA"}, {"Rating": "250 kVA"},
-      {"Rating": "300 kVA"}, {"Rating": "400 kVA"}, {"Rating": "500 kVA"}
+      {
+        "Rating": "160 kVA"
+      },
+      {
+        "Rating": "200 kVA"
+      },
+      {
+        "Rating": "250 kVA"
+      },
+      {
+        "Rating": "300 kVA"
+      },
+      {
+        "Rating": "400 kVA"
+      },
+      {
+        "Rating": "500 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18, 41]
+    "related_ids": [
+      18,
+      41
+    ]
   },
   {
     "id": 47,
@@ -943,14 +2071,2123 @@
     "description": "Hitachi i6et industrial UPS models listed from 160 kVA to 600 kVA.",
     "long_description": "The archived Hitachi i6et table lists ratings from 160 kVA through 600 kVA. Confirm exact model codes, output power, battery bank and site configuration against the current datasheet.",
     "img": "images/i6et-three-phase-output-ups.webp",
-    "applications": ["Data centres", "Industrial facilities", "Critical infrastructure", "Large commercial sites"],
-    "specs": {"Type": "Three-phase industrial online UPS", "Selection note": "Model and battery configuration require confirmation"},
+    "applications": [
+      "Data centres",
+      "Industrial facilities",
+      "Critical infrastructure",
+      "Large commercial sites"
+    ],
+    "specs": {
+      "Type": "Three-phase industrial online UPS",
+      "Selection note": "Model and battery configuration require confirmation"
+    },
     "models": [
-      {"Rating": "160 kVA"}, {"Rating": "200 kVA"}, {"Rating": "250 kVA"},
-      {"Rating": "300 kVA"}, {"Rating": "400 kVA"}, {"Rating": "500 kVA"},
-      {"Rating": "600 kVA"}
+      {
+        "Rating": "160 kVA"
+      },
+      {
+        "Rating": "200 kVA"
+      },
+      {
+        "Rating": "250 kVA"
+      },
+      {
+        "Rating": "300 kVA"
+      },
+      {
+        "Rating": "400 kVA"
+      },
+      {
+        "Rating": "500 kVA"
+      },
+      {
+        "Rating": "600 kVA"
+      }
     ],
     "datasheet": null,
-    "related_ids": [18, 41]
+    "related_ids": [
+      18,
+      41
+    ]
+  },
+  {
+    "id": 48,
+    "name": "APC 2 kVA SRV2KUXI-IN Online UPS",
+    "slug": "apc-2kva-srv2kuxi-in-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "APC",
+    "price": "Request a quote",
+    "description": "2 kVA single-phase online double-conversion UPS designed for external battery banks and extended runtime.",
+    "long_description": "The APC SRV2KUXI-IN is a 2 kVA online UPS suited for rack or tower critical IT loads where external batteries are sized to site runtime needs. Confirm DC bus voltage, phase setup and runtime during enquiry.",
+    "img": "images/SRV2KUXI-APC.webp",
+    "applications": [
+      "Servers and network racks",
+      "Workstations",
+      "CCTV and security systems",
+      "Small office IT"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "2 kVA",
+      "Model": "SRV2KUXI-IN",
+      "Phase": "Single-phase",
+      "Battery": "External battery bank",
+      "Selection note": "Confirm runtime, rack/tower format and battery configuration"
+    },
+    "datasheet": null,
+    "related_ids": [
+      9,
+      10,
+      49
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "APC 3 kVA SRV3KL-IN Easy UPS",
+    "slug": "apc-3kva-srv3kl-in-easy-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "APC",
+    "price": "Request a quote",
+    "description": "3 kVA APC Easy UPS SRV3KL-IN single-phase online backup system for essential office and IT loads.",
+    "long_description": "Compact 3 kVA single-phase online UPS option for essential commercial electronics, routers, servers and workstations. Confirm battery arrangement, runtime and outlet details before purchase.",
+    "img": "images/SRV3KL-IN.webp",
+    "applications": [
+      "Office IT equipment",
+      "Small servers",
+      "Networking cabinets",
+      "Essential electronics"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "3 kVA",
+      "Model": "SRV3KL-IN",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm exact model suffix and runtime requirement"
+    },
+    "datasheet": null,
+    "related_ids": [
+      10,
+      48,
+      50
+    ],
+    "battery_chemistry": [
+      "External or configured UPS battery"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "APC 5 kVA SRC5KUXI Online UPS",
+    "slug": "apc-5kva-src5kuxi-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "APC",
+    "price": "Request a quote",
+    "description": "5 kVA APC Smart-UPS SRC5KUXI online UPS supporting external battery banks for longer backup.",
+    "long_description": "Mid-range 5 kVA online UPS option for servers, telecom racks and critical single-phase equipment requiring clean regulated output. Confirm external battery bank and input supply requirements.",
+    "img": "images/SRC5KUXI.webp",
+    "applications": [
+      "Server rooms",
+      "Telecom racks",
+      "Medical clinics",
+      "Branch offices"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "5 kVA",
+      "Model": "SRC5KUXI",
+      "Phase": "Single-phase",
+      "Battery": "External battery bank",
+      "Selection note": "Confirm DC voltage and battery autonomy"
+    },
+    "datasheet": null,
+    "related_ids": [
+      27,
+      51,
+      11
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "APC 6 kVA SRV6KUXI / SRC6KUXI-IN Online UPS",
+    "slug": "apc-6kva-srv6kuxi-src6kuxi-in-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "APC",
+    "price": "Request a quote",
+    "description": "6 kVA APC online UPS configurations for demanding server, laboratory and commercial single-phase loads.",
+    "long_description": "Available in SRV6KUXI and SRC6KUXI-IN configurations for continuous online protection with external battery support. Confirm exact model, input supply and required backup time on enquiry.",
+    "img": "images/srv6kuxi.webp",
+    "applications": [
+      "Server racks",
+      "Diagnostic equipment",
+      "Control panels",
+      "Commercial offices"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "6 kVA",
+      "Models": "SRV6KUXI / SRC6KUXI-IN",
+      "Phase": "Single-phase",
+      "Battery": "External battery bank",
+      "Selection note": "Confirm exact model and site wiring"
+    },
+    "datasheet": null,
+    "related_ids": [
+      50,
+      11,
+      27
+    ],
+    "battery_chemistry": [
+      "External UPS battery required"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "APC 60 kVA Easy UPS 3-Phase",
+    "slug": "apc-60kva-easy-ups-three-phase",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "APC",
+    "price": "Request a quote",
+    "description": "Three-phase 60 kVA APC Easy UPS system for industrial facilities, data rooms and critical commercial power.",
+    "long_description": "High-capacity 60 kVA three-phase online UPS designed for commercial buildings, manufacturing lines and server rooms with external battery racks. Confirm breaker sizing, bypass and battery configuration before ordering.",
+    "img": "images/60kVA-APC.jpg",
+    "applications": [
+      "Data centres",
+      "Industrial automation",
+      "Hospitals",
+      "Commercial facilities"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Rating": "60 kVA",
+      "Series": "Easy UPS 3S",
+      "Phase": "Three-phase",
+      "Battery": "External UPS battery bank",
+      "Selection note": "Confirm exact model code, bypass and battery rack"
+    },
+    "datasheet": null,
+    "related_ids": [
+      28,
+      29,
+      16
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "APC SURT192XLBP-IN External Battery Pack",
+    "slug": "apc-surt192xlbp-in-external-battery-pack",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "APC",
+    "price": "Request a quote",
+    "description": "External 192 V battery pack module for compatible APC Smart-UPS Online SURT/SRC systems.",
+    "long_description": "Expandable external battery pack option designed to extend backup runtime on compatible 192 VDC APC online UPS configurations. Confirm UPS model compatibility, rack space and cabling before purchase.",
+    "img": "images/SURT192XLBP-IN.webp",
+    "applications": [
+      "Extended runtime server UPS",
+      "Network closets",
+      "Critical IT racks"
+    ],
+    "specs": {
+      "Type": "External UPS battery pack",
+      "Model": "SURT192XLBP-IN",
+      "Nominal system voltage": "192 V",
+      "Brand": "APC",
+      "Selection note": "Confirm compatibility with your exact UPS model"
+    },
+    "datasheet": null,
+    "related_ids": [
+      3,
+      27,
+      11
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid (external battery pack)"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Vertiv Liebert itON 600 VA Line-Interactive UPS",
+    "slug": "vertiv-liebert-iton-600va-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Compact 600 VA line-interactive UPS for desktop PCs, routers and essential home-office equipment.",
+    "long_description": "The Vertiv Liebert itON series provides compact line-interactive power protection with automatic voltage regulation for small electronics and workstations. Confirm exact model suffix and runtime before ordering.",
+    "img": "images/Iton-600-cx.png",
+    "applications": [
+      "Desktop computers",
+      "Wi-Fi routers",
+      "POS terminals",
+      "Home offices"
+    ],
+    "specs": {
+      "Type": "Line-interactive UPS",
+      "Rating": "600 VA",
+      "Series": "Liebert itON",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm model code and load wattage"
+    },
+    "datasheet": null,
+    "related_ids": [
+      44,
+      45,
+      26
+    ],
+    "battery_chemistry": [
+      "Internal SMF VRLA battery"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Vertiv Liebert GXT-MT+ 10 kVA Online UPS",
+    "slug": "vertiv-liebert-gxt-mt-10kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "10 kVA online double-conversion UPS available in single-phase and 3:1 phase configurations.",
+    "long_description": "The Vertiv Liebert GXT-MT+ 10 kVA UPS supports server rooms, offices and industrial instrumentation with external battery banks. Confirm phase arrangement (1:1 or 3:1), isolation and runtime requirements.",
+    "img": "images/Liebert-gxt-mt-10kVA.webp",
+    "applications": [
+      "Server rooms",
+      "Network infrastructure",
+      "Medical labs",
+      "Commercial offices"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "10 kVA",
+      "Series": "Liebert GXT-MT+",
+      "Configuration": "1:1 or 3:1",
+      "Selection note": "Confirm phase, DC bus and external battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      14,
+      56,
+      15
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Vertiv Liebert GXT-MT 20 kVA Online UPS",
+    "slug": "vertiv-liebert-gxt-mt-20kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "20 kVA Vertiv Liebert GXT-MT online UPS for larger commercial IT and light industrial loads.",
+    "long_description": "Online double-conversion backup system in the 20 kVA class for continuous power protection. Final model suffix, input/output phase and battery bank should be confirmed for each site.",
+    "img": "images/Liebert-gxt-mt-20kVA.webp",
+    "applications": [
+      "Enterprise IT rooms",
+      "Commercial facilities",
+      "Automation panels",
+      "Critical loads"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "20 kVA",
+      "Series": "Liebert GXT-MT",
+      "Selection note": "Confirm exact model and external battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      55,
+      15,
+      58
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Vertiv Liebert Powerbank LSA UPS",
+    "slug": "vertiv-liebert-powerbank-lsa-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Industrial-grade Vertiv Liebert Powerbank LSA online UPS cabinet for critical power applications.",
+    "long_description": "Cabinet-style Powerbank LSA online UPS designed for commercial and industrial environments requiring dependable backup power. Confirm exact kVA rating, phase configuration and battery rack details on enquiry.",
+    "img": "images/cp-ups-508x635-liebert-powerbank-lsa.webp",
+    "applications": [
+      "Industrial plants",
+      "Critical power rooms",
+      "Commercial facilities",
+      "Process systems"
+    ],
+    "specs": {
+      "Type": "Industrial online UPS",
+      "Series": "Liebert Powerbank LSA",
+      "Selection note": "Confirm rating, input/output phase and site wiring"
+    },
+    "datasheet": null,
+    "related_ids": [
+      16,
+      58,
+      59
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Vertiv Liebert NXC 10–60 kVA Three-Phase UPS",
+    "slug": "vertiv-liebert-nxc-10-60kva-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Three-phase Liebert NXC online UPS range from 10 kVA to 60 kVA for IT rooms and commercial facilities.",
+    "long_description": "The Liebert NXC family covers compact three-phase online UPS requirements between 10 kVA and 60 kVA. Confirm exact rating, internal/external battery configuration and site specifications before ordering.",
+    "img": "images/cp-ups-in-508x635-liebert-nxc-10kva-60kva-rsa.png",
+    "applications": [
+      "Data rooms",
+      "Healthcare facilities",
+      "Commercial offices",
+      "Industrial controls"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Range": "10–60 kVA",
+      "Series": "Liebert NXC",
+      "Phase": "Three-phase",
+      "Selection note": "Confirm exact kVA rating and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      55,
+      59,
+      16
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Vertiv Liebert eXM 80–200 kW Three-Phase UPS",
+    "slug": "vertiv-liebert-exm-80-200kw-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "High-capacity three-phase Liebert eXM UPS system ranging from 80 kW to 200 kW for enterprise facilities.",
+    "long_description": "Designed for medium data centres and industrial power rooms needing scalable three-phase backup power from 80 kW to 200 kW. Confirm exact model, switchgear, bypass and battery string sizing with Costa Power.",
+    "img": "images/Liebert-eXM-80kW-200kW.png",
+    "applications": [
+      "Data centres",
+      "Enterprise IT",
+      "Industrial plants",
+      "Hospitals"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Range": "80–200 kW",
+      "Series": "Liebert eXM",
+      "Phase": "Three-phase",
+      "Selection note": "Confirm exact kW rating, footprint and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      58,
+      60,
+      61
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Vertiv Liebert APM 30–300 kW Modular UPS",
+    "slug": "vertiv-liebert-apm-30-300kw-modular-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Scalable row-based modular Liebert APM three-phase UPS range from 30 kW to 300 kW.",
+    "long_description": "The Liebert APM modular platform enables scalable capacity expansion for growing data centres and critical infrastructure from 30 kW up to 300 kW. Confirm power-module count, redundancy and battery bank on enquiry.",
+    "img": "images/Liebert-APM-30kW-300kW.png",
+    "applications": [
+      "Data centres",
+      "Colocation facilities",
+      "Critical IT infrastructure",
+      "Large campuses"
+    ],
+    "specs": {
+      "Type": "Modular three-phase online UPS",
+      "Range": "30–300 kW",
+      "Series": "Liebert APM",
+      "Architecture": "Modular / scalable",
+      "Selection note": "Confirm module count and redundancy (N+1)"
+    },
+    "datasheet": null,
+    "related_ids": [
+      61,
+      59,
+      88
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Vertiv Liebert APM 2 30–600 kW Modular UPS",
+    "slug": "vertiv-liebert-apm-2-30-600kw-modular-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Next-generation Liebert APM 2 high-density modular UPS range spanning 30 kW to 600 kW.",
+    "long_description": "Built for large data centres and mission-critical operations requiring high-density modular backup power between 30 kW and 600 kW (including 400–600 kW parallel/large configurations). Confirm frame sizing and battery chemistry options on enquiry.",
+    "img": "images/Vertiv-Liebert-APM-2-UPS-30-600kW.webp",
+    "applications": [
+      "Hyperscale & enterprise data centres",
+      "Hospitals",
+      "Industrial critical power",
+      "Telecom hubs"
+    ],
+    "specs": {
+      "Type": "Modular three-phase online UPS",
+      "Range": "30–600 kW",
+      "Series": "Liebert APM 2",
+      "Architecture": "Modular / scalable",
+      "Selection note": "Confirm frame capacity, modules and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      60,
+      59,
+      16
+    ],
+    "battery_chemistry": [
+      "VRLA or compatible lithium-ion battery bank"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Vertiv Liebert Hipulse-D Industrial UPS",
+    "slug": "vertiv-liebert-hipulse-d-industrial-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Heavy-duty Liebert Hipulse-D industrial online UPS built for demanding process and facility environments.",
+    "long_description": "Robust three-phase industrial UPS platform designed for harsh electrical and site conditions. Confirm exact rating, isolation transformer requirements and battery string configuration before ordering.",
+    "img": "images/liebert-hipulse-d.webp",
+    "applications": [
+      "Manufacturing plants",
+      "Oil & gas facilities",
+      "Substations",
+      "Critical process loads"
+    ],
+    "specs": {
+      "Type": "Industrial three-phase UPS",
+      "Series": "Liebert Hipulse-D",
+      "Phase": "Three-phase",
+      "Selection note": "Confirm rating and custom site requirements"
+    },
+    "datasheet": null,
+    "related_ids": [
+      16,
+      57,
+      59
+    ],
+    "battery_chemistry": [
+      "External industrial battery bank required"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Vertiv Liebert AF3 Active Harmonic Filter",
+    "slug": "vertiv-liebert-af3-active-filter",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Vertiv / Emerson",
+    "price": "Request a quote",
+    "description": "Vertiv Liebert AF3 cabinet for power quality improvement and harmonic mitigation in critical facilities.",
+    "long_description": "Cabinet-based active filter solution designed to help improve facility power quality alongside UPS and sensitive loads. Confirm current rating, harmonic spectrum and electrical panel requirements during site assessment.",
+    "img": "images/Liebert-AF3.png",
+    "applications": [
+      "Data centres",
+      "Industrial panels",
+      "Commercial buildings",
+      "Power quality upgrades"
+    ],
+    "specs": {
+      "Type": "Active harmonic filter",
+      "Series": "Liebert AF3",
+      "Category": "Critical power support",
+      "Selection note": "Requires site power quality audit before sizing"
+    },
+    "datasheet": null,
+    "related_ids": [
+      59,
+      60,
+      61
+    ]
+  },
+  {
+    "id": 64,
+    "name": "BPE 3 kVA Online UPS",
+    "slug": "bpe-3kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "BPE",
+    "price": "Request a quote",
+    "description": "Compact 3 kVA BPE single-phase online double-conversion UPS with digital LCD monitoring.",
+    "long_description": "Tower-style 3 kVA BPE online UPS for office IT, workstations, servers and medical or laboratory instruments. Confirm standard vs long-backup DC voltage and battery bank sizing on enquiry.",
+    "img": "images/bpe-3kva.webp",
+    "applications": [
+      "Workstations",
+      "Network racks",
+      "Clinics & labs",
+      "Small offices"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "3 kVA",
+      "Brand": "BPE",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm DC voltage and battery autonomy"
+    },
+    "datasheet": null,
+    "related_ids": [
+      65,
+      12,
+      13
+    ],
+    "battery_chemistry": [
+      "External or internal UPS battery"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "BPE 6 kVA Online UPS",
+    "slug": "bpe-6kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "BPE",
+    "price": "Request a quote",
+    "description": "6 kVA BPE online UPS for mid-sized IT loads, retail servers and commercial backup installations.",
+    "long_description": "Single-phase 6 kVA BPE online UPS system supporting external battery strings for custom backup duration. Confirm isolation requirements, input supply and battery rack layout before ordering.",
+    "img": "images/6kva-bpe.webp",
+    "applications": [
+      "Server rooms",
+      "Retail IT",
+      "Security & CCTV",
+      "Office automation"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Rating": "6 kVA",
+      "Brand": "BPE",
+      "Selection note": "Confirm exact model and battery configuration"
+    },
+    "datasheet": null,
+    "related_ids": [
+      64,
+      12,
+      66
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "BPE HXi Series 10–40 kVA Online UPS",
+    "slug": "bpe-hxi-series-10-40kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "BPE",
+    "price": "Request a quote",
+    "description": "BPE HXi Series three-phase online UPS range covering 10 kVA to 40 kVA industrial and commercial loads.",
+    "long_description": "The BPE HXi series provides online double-conversion power protection in ratings from 10 kVA to 40 kVA. Confirm exact phase configuration (3:1 or 3:3), isolation transformer option and battery bank sizing.",
+    "img": "images/BPE-HXi Series 10-40KVA.webp",
+    "applications": [
+      "Commercial buildings",
+      "Industrial control panels",
+      "Medical imaging",
+      "Server rooms"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Series": "HXi Series",
+      "Range": "10–40 kVA",
+      "Brand": "BPE",
+      "Selection note": "Confirm 3:1 or 3:3 phase and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      12,
+      13,
+      65
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Delta Amplon RT Series Online UPS",
+    "slug": "delta-amplon-rt-series-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Delta",
+    "price": "Request a quote",
+    "description": "Convertible rack/tower Delta Amplon RT online UPS for servers, networking and edge IT deployments.",
+    "long_description": "The Delta Amplon RT series delivers online double-conversion protection in a space-saving rack/tower chassis with LCD status panel. Confirm exact kVA rating, rail kit and external battery pack compatibility.",
+    "img": "images/delta-RT-series.jpg",
+    "applications": [
+      "Server racks",
+      "Edge data centres",
+      "Network switches",
+      "VoIP & telecom"
+    ],
+    "specs": {
+      "Type": "Rack / tower online UPS",
+      "Series": "Amplon RT",
+      "Brand": "Delta",
+      "Form factor": "Rack / Tower convertible",
+      "Selection note": "Confirm kVA rating and battery pack requirements"
+    },
+    "datasheet": null,
+    "related_ids": [
+      33,
+      34,
+      35
+    ],
+    "battery_chemistry": [
+      "Internal or external battery module"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Hitachi HS11 Series Online IT UPS",
+    "slug": "hitachi-hs11-series-online-it-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Hitachi",
+    "price": "Request a quote",
+    "description": "Hitachi HS11 Series compact tower online UPS designed for IT equipment and critical single-phase loads.",
+    "long_description": "Compact online IT UPS from the Hitachi HS11 family with front LCD status readout and wheel-mounted tower cabinet. Confirm exact kVA rating and battery configuration during enquiry.",
+    "img": "images/HS11-Series-IT-UPS.jpg",
+    "applications": [
+      "Office IT & servers",
+      "Workstations",
+      "Laboratory instruments",
+      "Security systems"
+    ],
+    "specs": {
+      "Type": "Online double-conversion UPS",
+      "Series": "HS11",
+      "Brand": "Hitachi",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm exact model code and runtime"
+    },
+    "datasheet": null,
+    "related_ids": [
+      18,
+      69,
+      70
+    ],
+    "battery_chemistry": [
+      "External or configured UPS battery"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Hitachi 1 kVA Single-Phase Online UPS",
+    "slug": "hitachi-1kva-single-phase-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Hitachi",
+    "price": "Request a quote",
+    "description": "1 kVA Hitachi single-phase online UPS for desktops, networking gear and light control loads.",
+    "long_description": "Entry-capacity Hitachi single-phase online UPS option suited for continuous regulated power on critical small loads. Confirm battery voltage and backup duration on enquiry.",
+    "img": "images/Hitachi-1kVA-ups.webp",
+    "applications": [
+      "Desktop workstations",
+      "Routers & switches",
+      "POS devices",
+      "Instrumentation"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "1 kVA",
+      "Brand": "Hitachi",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm battery configuration and runtime"
+    },
+    "datasheet": null,
+    "related_ids": [
+      18,
+      68,
+      70
+    ],
+    "battery_chemistry": [
+      "External or internal UPS battery"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Hitachi 10 kVA Single-Phase Online UPS",
+    "slug": "hitachi-10kva-single-phase-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Hitachi",
+    "price": "Request a quote",
+    "description": "10 kVA Hitachi online UPS for larger single-phase IT rooms, medical clinics and office loads.",
+    "long_description": "A 10 kVA Hitachi single-phase online UPS option providing clean power with external battery bank flexibility. Confirm exact series, input phase and DC voltage before selection.",
+    "img": "images/Hitachi-10kVA-ups.webp",
+    "applications": [
+      "Server rooms",
+      "Medical clinics",
+      "Office floors",
+      "Industrial instrumentation"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "10 kVA",
+      "Brand": "Hitachi",
+      "Selection note": "Confirm exact model, input supply and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      18,
+      41,
+      71
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Hitachi 30 kVA Three-Phase Online UPS",
+    "slug": "hitachi-30kva-three-phase-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Hitachi",
+    "price": "Request a quote",
+    "description": "30 kVA Hitachi three-phase online UPS for industrial machines, labs and mid-sized server rooms.",
+    "long_description": "Installed-grade 30 kVA Hitachi three-phase online UPS suited for continuous backup in industrial and commercial sites. Confirm exact model series, input/output wiring and battery bank details.",
+    "img": "images/hitachi-30kva.webp",
+    "applications": [
+      "Industrial plants",
+      "Hospitals & diagnostics",
+      "Commercial buildings",
+      "Data rooms"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Rating": "30 kVA",
+      "Brand": "Hitachi",
+      "Phase": "Three-phase",
+      "Selection note": "Confirm exact series and external battery rack"
+    },
+    "datasheet": null,
+    "related_ids": [
+      41,
+      72,
+      46
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Hitachi 40 kVA Three-Phase Online UPS",
+    "slug": "hitachi-40kva-three-phase-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Hitachi",
+    "price": "Request a quote",
+    "description": "40 kVA Hitachi three-phase online UPS built for commercial, manufacturing and critical infrastructure loads.",
+    "long_description": "Tower-format 40 kVA Hitachi three-phase online UPS paired with external battery racks for extended autonomy. Confirm site phase supply, isolation and battery count before ordering.",
+    "img": "images/Hitach40kva.webp",
+    "applications": [
+      "Manufacturing lines",
+      "Server rooms",
+      "Healthcare sites",
+      "Critical infrastructure"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Rating": "40 kVA",
+      "Brand": "Hitachi",
+      "Phase": "Three-phase",
+      "Selection note": "Confirm model code and site configuration"
+    },
+    "datasheet": null,
+    "related_ids": [
+      71,
+      41,
+      46
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Hitachi i4et 200 kVA Industrial Online UPS",
+    "slug": "hitachi-i4et-200kva-industrial-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Hitachi",
+    "price": "Request a quote",
+    "description": "High-power 200 kVA Hitachi i4et three-phase industrial UPS for plants and large critical loads.",
+    "long_description": "Heavy-duty 200 kVA three-phase online UPS from the Hitachi i4et family engineered for industrial continuity and large facility backup. Confirm exact specifications, bypass panel and battery room sizing.",
+    "img": "images/i4et-industrial-200kva-ups-system.webp",
+    "applications": [
+      "Heavy industry",
+      "Data centres",
+      "Process plants",
+      "Critical infrastructure"
+    ],
+    "specs": {
+      "Type": "Industrial three-phase online UPS",
+      "Rating": "200 kVA",
+      "Series": "i4et",
+      "Brand": "Hitachi",
+      "Selection note": "Confirm exact datasheet and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      41,
+      46,
+      47
+    ],
+    "battery_chemistry": [
+      "External industrial battery bank required"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Microtek 1 kVA Online UPS",
+    "slug": "microtek-1kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Microtek",
+    "price": "Request a quote",
+    "description": "1 kVA Microtek single-phase online UPS for home offices, computers, routers and small equipment.",
+    "long_description": "Compact 1 kVA online UPS option for clean continuous backup on sensitive single-phase electronics. Confirm internal/external battery variant and runtime during enquiry.",
+    "img": "images/Microtek-Online-UPS-1kVA.jpg",
+    "applications": [
+      "Home offices",
+      "Computers & networking",
+      "CCTV systems",
+      "Small shops"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "1 kVA",
+      "Brand": "Microtek",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm exact model and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      75,
+      17,
+      40
+    ],
+    "battery_chemistry": [
+      "Internal or external UPS battery"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Microtek 5.5 kVA Online UPS",
+    "slug": "microtek-5-5kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Microtek",
+    "price": "Request a quote",
+    "description": "5.5 kVA Microtek online UPS supporting mid-range commercial, medical and office backup loads.",
+    "long_description": "Mid-capacity 5.5 kVA online UPS option positioned between compact IT units and 10 kVA systems. Confirm DC bus voltage, isolation requirements and battery bank sizing.",
+    "img": "images/Microtek-Online-UPS-5.5kVA.jpg",
+    "applications": [
+      "Branch offices",
+      "Clinics & labs",
+      "IT racks",
+      "Small commercial sites"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "5.5 kVA",
+      "Brand": "Microtek",
+      "Phase": "Single-phase",
+      "Selection note": "Confirm DC voltage and runtime"
+    },
+    "datasheet": null,
+    "related_ids": [
+      74,
+      17,
+      40
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Numeric Digital 1000 Series 1 kVA Line-Interactive UPS",
+    "slug": "numeric-digital-1000-1kva-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Numeric",
+    "price": "Request a quote",
+    "description": "1 kVA Numeric Digital 1000 Series line-interactive UPS for desktop PCs and small office systems.",
+    "long_description": "Entry-level 1 kVA line-interactive UPS from Numeric suited for workstations, networking devices and POS setups. Confirm exact SB-1000 variant, outlets and runtime on enquiry.",
+    "img": "images/NUMERIC-1KVA-Digital-1000-Series-Line-Interactive-UPS-SB-1000_9662104_cad77424ec064115dbd764a3c1232609_t.JPG",
+    "applications": [
+      "Desktop PCs",
+      "POS terminals",
+      "Routers & modems",
+      "Small offices"
+    ],
+    "specs": {
+      "Type": "Line-interactive UPS",
+      "Rating": "1 kVA",
+      "Series": "Digital 1000 (SB-1000)",
+      "Brand": "Numeric",
+      "Selection note": "Confirm current model and warranty"
+    },
+    "datasheet": null,
+    "related_ids": [
+      19,
+      77,
+      78
+    ],
+    "battery_chemistry": [
+      "Internal SMF VRLA battery"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Numeric Keor T EVO 15 kVA Three-Phase UPS",
+    "slug": "numeric-keor-t-evo-15kva-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Numeric",
+    "price": "Request a quote",
+    "description": "15 kVA Numeric / Legrand Keor T EVO three-phase online UPS for IT rooms and commercial sites.",
+    "long_description": "Compact tower 15 kVA three-phase online UPS from the Keor T EVO family. Confirm input/output phase wiring, bypass options and external battery bank specifications before purchase.",
+    "img": "images/Numeric-Keor-T-EVO-15kVA.webp",
+    "applications": [
+      "Server rooms",
+      "Commercial offices",
+      "Retail networks",
+      "Light industrial loads"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Rating": "15 kVA",
+      "Series": "Keor T EVO",
+      "Brand": "Numeric / Legrand",
+      "Selection note": "Confirm exact datasheet and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      19,
+      78,
+      76
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Numeric HPi 33 30 kVA Three-Phase Online UPS",
+    "slug": "numeric-hpi-33-30kva-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Numeric",
+    "price": "Request a quote",
+    "description": "30 kVA Numeric HPi 33 three-phase online UPS engineered for industrial and data-room backup.",
+    "long_description": "Three-phase 30 kVA online UPS in the Numeric HPi 33 series featuring a front LCD panel for load and status monitoring. Confirm exact configuration, harmonic specs and battery rack before ordering.",
+    "img": "images/Numeric-HPi-33-30kVA.webp",
+    "applications": [
+      "Data rooms",
+      "Industrial facilities",
+      "Hospitals",
+      "Commercial buildings"
+    ],
+    "specs": {
+      "Type": "Three-phase online UPS",
+      "Rating": "30 kVA",
+      "Series": "HPi 33",
+      "Brand": "Numeric",
+      "Phase": "Three-phase",
+      "Selection note": "Confirm site electrical specs and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      77,
+      19,
+      71
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Alfa 7–50 kVA DSP IGBT Online UPS Range",
+    "slug": "alfa-7-50kva-dsp-igbt-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Alfa",
+    "price": "Request a quote",
+    "description": "Alfa 7–50 kVA online UPS range featuring DSP control, IGBT inverter, battery management and optional ECO mode.",
+    "long_description": "As showcased in Costa Power's Alfa product overview, the 7–50 kVA range combines Digital Signal Processing (DSP), IGBT inverter with multiloop control, integrated battery management and optional high-efficiency ECO mode. Confirm exact kVA rating, phase and battery bank on enquiry.",
+    "img": "images/Alfa-7-50kvA.webp",
+    "applications": [
+      "Industrial automation",
+      "Commercial offices",
+      "CNC machines",
+      "Critical backup loads"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Range": "7–50 kVA",
+      "Brand": "Alfa",
+      "Control": "Digital Signal Processing (DSP)",
+      "Inverter": "IGBT inverter with multiloop control",
+      "Features": "Battery management; optional ECO mode"
+    },
+    "datasheet": null,
+    "related_ids": [
+      32,
+      31,
+      20
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Huawei Modular Online UPS",
+    "slug": "huawei-modular-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Huawei",
+    "price": "Request a quote",
+    "description": "Cabinet-based Huawei modular online UPS with hot-swappable power modules and LCD touchscreen monitoring.",
+    "long_description": "Enterprise modular online UPS designed for data centres and critical facilities needing scalable capacity, front-access maintenance and hot-swappable power modules. Confirm exact kVA frame, modules and battery configuration on enquiry.",
+    "img": "images/huawei-modular-ups.webp",
+    "applications": [
+      "Data centres",
+      "Telecom hubs",
+      "Enterprise server rooms",
+      "Critical facilities"
+    ],
+    "specs": {
+      "Type": "Modular online UPS",
+      "Brand": "Huawei",
+      "Architecture": "Hot-swappable modular cabinet",
+      "Selection note": "Confirm frame capacity, module size and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      88,
+      60,
+      61
+    ],
+    "battery_chemistry": [
+      "External VRLA or lithium battery bank"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Prostar 10 kVA Online UPS",
+    "slug": "prostar-10kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Prostar",
+    "price": "Request a quote",
+    "description": "10 kVA Prostar online UPS system suitable for external battery banks in office and industrial installations.",
+    "long_description": "Tower-format 10 kVA Prostar online UPS shown with multi-tier external battery rack. Confirm phase configuration, DC bus voltage and required runtime before ordering.",
+    "img": "images/10KvaProstarUPS.jpg",
+    "applications": [
+      "Office IT rooms",
+      "Security & CCTV",
+      "Medical equipment",
+      "Industrial controls"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "10 kVA",
+      "Brand": "Prostar",
+      "Battery": "External battery bank",
+      "Selection note": "Confirm phase, DC voltage and runtime"
+    },
+    "datasheet": null,
+    "related_ids": [
+      11,
+      12,
+      17
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Sentronics 15 kVA Online UPS",
+    "slug": "sentronics-15kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Sentronics",
+    "price": "Request a quote",
+    "description": "15 kVA Sentronics industrial cabinet online UPS for commercial and manufacturing backup needs.",
+    "long_description": "Heavy-duty 15 kVA cabinet-style Sentronics online UPS for sites requiring continuous regulated backup power. Confirm exact specifications, input supply and battery bank configuration on enquiry.",
+    "img": "images/15kVA-sentronics.jpg",
+    "applications": [
+      "Manufacturing units",
+      "CNC machinery",
+      "Commercial buildings",
+      "Critical equipment"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "15 kVA",
+      "Brand": "Sentronics",
+      "Selection note": "Confirm input/output phase and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      77,
+      81,
+      83
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Nishon 7.5 kVA Online UPS",
+    "slug": "nishon-7-5kva-online-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Nishon",
+    "price": "Request a quote",
+    "description": "7.5 kVA Nishon online UPS paired with rack-mounted external batteries for commercial backup power.",
+    "long_description": "Floor-standing 7.5 kVA Nishon online UPS suited for offices, workshops and light industrial equipment needing extended external-battery backup. Confirm exact rating, phase and battery bank sizing.",
+    "img": "images/7.5KVANishantUPS.jpg",
+    "applications": [
+      "Offices",
+      "Workshops",
+      "Laboratory equipment",
+      "Commercial backups"
+    ],
+    "specs": {
+      "Type": "Online UPS",
+      "Rating": "7.5 kVA",
+      "Brand": "Nishon",
+      "Battery": "External battery bank",
+      "Selection note": "Confirm exact model and DC bus voltage"
+    },
+    "datasheet": null,
+    "related_ids": [
+      81,
+      82,
+      32
+    ],
+    "battery_chemistry": [
+      "External UPS battery bank required"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Su-Kam Falcon+ Pure Sinewave Home UPS",
+    "slug": "su-kam-falcon-plus-home-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Su-Kam",
+    "price": "Request a quote",
+    "description": "Su-Kam Falcon+ pure sinewave home UPS designed for smooth residential and small-office power backup.",
+    "long_description": "Compact Su-Kam Falcon+ pure sinewave home UPS with intuitive front status LEDs for essential home and office appliances. Confirm exact VA rating, battery count and backup duration before ordering.",
+    "img": "images/falconups.jpg",
+    "applications": [
+      "Home backup",
+      "Small offices",
+      "TVs & electronics",
+      "Wi-Fi routers"
+    ],
+    "specs": {
+      "Type": "Pure sinewave home UPS",
+      "Series": "Falcon+",
+      "Brand": "Su-Kam",
+      "Selection note": "Confirm VA rating and compatible battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      85,
+      37,
+      30
+    ],
+    "battery_chemistry": [
+      "External tubular or flat-plate battery"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Su-Kam Fusion Series UPS",
+    "slug": "su-kam-fusion-series-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Su-Kam",
+    "price": "Request a quote",
+    "description": "Su-Kam Fusion Series digital home and office UPS with LCD status panel for dependable backup power.",
+    "long_description": "Tower-style Su-Kam Fusion Series UPS offering regulated backup for residential and commercial setups. Confirm exact model rating, battery voltage and compatibility on enquiry.",
+    "img": "images/FusionSeries.jpg",
+    "applications": [
+      "Homes",
+      "Small offices",
+      "Shops",
+      "Essential appliances"
+    ],
+    "specs": {
+      "Type": "Digital home / commercial UPS",
+      "Series": "Fusion Series",
+      "Brand": "Su-Kam",
+      "Selection note": "Confirm model rating and battery string"
+    },
+    "datasheet": null,
+    "related_ids": [
+      84,
+      86,
+      87
+    ],
+    "battery_chemistry": [
+      "External UPS / inverter battery"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Su-Kam Colossal Series High-Capacity UPS",
+    "slug": "su-kam-colossal-series-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Su-Kam",
+    "price": "Request a quote",
+    "description": "High-capacity Su-Kam Colossal Series UPS built for heavier residential, commercial and office loads.",
+    "long_description": "Available in compact horizontal and tall tower cabinet formats, the Su-Kam Colossal Series supports larger backup loads than standard home inverters. Confirm kVA rating, battery bank voltage and installation space.",
+    "img": "images/ColossalSeries1.jpg",
+    "applications": [
+      "Large homes",
+      "Offices",
+      "Showrooms",
+      "Commercial establishments"
+    ],
+    "specs": {
+      "Type": "High-capacity UPS",
+      "Series": "Colossal Series",
+      "Brand": "Su-Kam",
+      "Selection note": "Confirm kVA rating and battery bank configuration"
+    },
+    "datasheet": null,
+    "related_ids": [
+      85,
+      87,
+      37
+    ],
+    "battery_chemistry": [
+      "External battery bank required"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Su-Kam IntelliQ Series Industrial UPS",
+    "slug": "su-kam-intelliq-series-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Su-Kam",
+    "price": "Request a quote",
+    "description": "Su-Kam IntelliQ Series cabinet UPS designed for single-phase and three-phase commercial backup loads.",
+    "long_description": "Heavy-duty cabinet-format Su-Kam IntelliQ UPS suited for offices, clinics and commercial facilities requiring sustained backup. Confirm exact rating, phase arrangement and battery bank sizing.",
+    "img": "images/IntelliQ-Series.jpg",
+    "applications": [
+      "Commercial offices",
+      "Clinics & labs",
+      "Industrial controls",
+      "Critical lighting"
+    ],
+    "specs": {
+      "Type": "Commercial / industrial UPS",
+      "Series": "IntelliQ Series",
+      "Brand": "Su-Kam",
+      "Selection note": "Confirm single-phase or three-phase rating"
+    },
+    "datasheet": null,
+    "related_ids": [
+      86,
+      85,
+      32
+    ],
+    "battery_chemistry": [
+      "External battery bank required"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Modular Online UPS System",
+    "slug": "modular-online-ups-system",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Multiple brands",
+    "price": "Request a quote",
+    "description": "Scalable N+1 modular online UPS configurations for growing IT rooms, data centres and enterprise loads.",
+    "long_description": "Multi-brand modular UPS enquiry category covering hot-swappable power modules that allow capacity to grow alongside load demand. Share your load profile, target redundancy and floor constraints for sizing.",
+    "img": "images/modular_ups.webp",
+    "applications": [
+      "Data centres",
+      "Enterprise IT",
+      "Hospitals",
+      "Scalable facilities"
+    ],
+    "specs": {
+      "Type": "Modular online UPS",
+      "Architecture": "N+1 scalable power modules",
+      "Selection note": "Confirm brand, initial/max kW and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      80,
+      60,
+      61
+    ],
+    "battery_chemistry": [
+      "External VRLA or lithium battery bank"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Diesel Rotary UPS (DRUPS)",
+    "slug": "diesel-rotary-ups-drups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Confirmed on enquiry",
+    "price": "Request a quote",
+    "description": "Industrial Diesel Rotary UPS (DRUPS) enquiry option for large continuous-power critical facilities.",
+    "long_description": "Diesel Rotary UPS combines kinetic flywheel energy storage with diesel engine backup for heavy industrial and hyperscale critical loads where battery-free ride-through is specified. Subject to engineering review and project sourcing.",
+    "img": "images/block_diesel_rotary_ups.webp",
+    "applications": [
+      "Large data centres",
+      "Industrial manufacturing",
+      "Airports & hospitals",
+      "Critical infrastructure"
+    ],
+    "specs": {
+      "Type": "Diesel Rotary UPS (DRUPS)",
+      "Architecture": "Flywheel + diesel generator integrated",
+      "Selection note": "Project-engineered; enquire with full load specs"
+    },
+    "datasheet": null,
+    "related_ids": [
+      88,
+      61,
+      16
+    ]
+  },
+  {
+    "id": 90,
+    "name": "UPS on Rent (Temporary Power Backup)",
+    "slug": "ups-on-rent-temporary-power-backup",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Multiple brands",
+    "price": "Request a quote",
+    "description": "Short-term and long-term UPS rental options for events, shutdowns, renovations and emergency backup.",
+    "long_description": "Costa Power handles UPS rental enquiries for planned maintenance shutdowns, temporary sites, exhibitions and urgent replacement cover. Share required kVA, runtime, site location and rental duration.",
+    "img": "images/UPS-on-Rent.jpg",
+    "applications": [
+      "Planned shutdowns",
+      "Events & exhibitions",
+      "Temporary sites",
+      "Emergency backup"
+    ],
+    "specs": {
+      "Service": "UPS rental enquiry",
+      "Availability": "Subject to rating, stock and duration",
+      "Selection note": "Share kVA, backup time, city and rental period"
+    },
+    "datasheet": null,
+    "related_ids": [
+      91,
+      11,
+      16
+    ],
+    "battery_chemistry": [
+      "Configured battery bank included as agreed"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Pre-Owned / Refurbished UPS Systems",
+    "slug": "pre-owned-refurbished-ups-systems",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Multiple brands",
+    "price": "Request a quote",
+    "description": "Inspected pre-owned and refurbished UPS enquiries for budget-conscious commercial and industrial backups.",
+    "long_description": "Enquire about available pre-owned and refurbished UPS units with optional battery bank pairing and site installation. Current models, condition, warranty terms and stock must be confirmed on enquiry.",
+    "img": "images/Used ups.jpg",
+    "applications": [
+      "Cost-sensitive upgrades",
+      "Backup expansion",
+      "Warehouses & workshops",
+      "Temporary facilities"
+    ],
+    "specs": {
+      "Category": "Pre-owned / refurbished UPS",
+      "Availability": "Subject to current stock",
+      "Selection note": "Confirm tested condition, warranty and battery requirements"
+    },
+    "datasheet": null,
+    "related_ids": [
+      90,
+      16,
+      11
+    ],
+    "battery_chemistry": [
+      "New or compatible battery bank on request"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Luminous Electra Sine & Square Home UPS",
+    "slug": "luminous-electra-sine-square-home-ups",
+    "category": "UPS System",
+    "category_filter": "ups",
+    "brand_options": "Luminous",
+    "price": "Request a quote",
+    "description": "Luminous Electra Sinewave and Square-Wave home UPS systems for reliable everyday backup power.",
+    "long_description": "Dedicated showcase for the Luminous Electra family covering compact sinewave and square-wave backup units. See Luminous UPS Model Range for tabulated VA ratings, battery voltages and charger specs.",
+    "img": "images/luminous-electra-sine.webp",
+    "applications": [
+      "Residential homes",
+      "Home offices",
+      "Retail shops",
+      "Lighting & fans"
+    ],
+    "specs": {
+      "Type": "Home UPS",
+      "Series": "Electra Sine / Electra Square",
+      "Brand": "Luminous",
+      "Selection note": "Confirm exact model and battery compatibility"
+    },
+    "datasheet": null,
+    "related_ids": [
+      37,
+      38,
+      39
+    ],
+    "battery_chemistry": [
+      "External 12 V / 24 V inverter battery"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Amaron Quanta SMF VRLA Battery Range",
+    "slug": "amaron-quanta-smf-vrla-battery-range",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "Amaron Quanta",
+    "price": "Request a quote",
+    "description": "Amaron Quanta SMF VRLA, High Wattage Series (HWS), HUPS and S-XEL Tubular battery options.",
+    "long_description": "Amaron Quanta offers sealed maintenance-free VRLA, high-rate HWS, home UPS (HUPS) and S-XEL tubular batteries for reliable UPS and backup power installations. Confirm exact Ah rating, dimensions, terminal layout and warranty before ordering.",
+    "img": "images/Amaron Quanta.png",
+    "applications": [
+      "UPS battery banks",
+      "Data centres & IT",
+      "Telecom cabinets",
+      "Home & office backup"
+    ],
+    "specs": {
+      "Brand": "Amaron Quanta",
+      "Types": "SMF VRLA, HWS, HUPS, S-XEL Tubular",
+      "Voltage": "12 V monoblocks (model-dependent)",
+      "Selection note": "Confirm exact capacity, string size and rack fitment"
+    },
+    "datasheet": null,
+    "related_ids": [
+      22,
+      23,
+      94,
+      95
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid / tubular options"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Quanta 18 Ah SMF VRLA Battery",
+    "slug": "quanta-18ah-smf-vrla-battery",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "Quanta",
+    "price": "Request a quote",
+    "description": "18 Ah Quanta sealed maintenance-free VRLA battery for compact UPS systems and backup cabinets.",
+    "long_description": "Compact 18 Ah SMF VRLA battery option for online and line-interactive UPS systems specifying 12 V 18 Ah blocks. Match physical dimensions, terminals and string voltage before replacement.",
+    "img": "images/18Ahquantabatteries.webp",
+    "applications": [
+      "Compact online UPS",
+      "Security panels",
+      "Networking racks",
+      "Emergency lighting"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Capacity": "18 Ah",
+      "Brand": "Quanta",
+      "Selection note": "Verify dimensions and terminal style"
+    },
+    "datasheet": null,
+    "related_ids": [
+      95,
+      22,
+      93
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Quanta 26 Ah SMF VRLA Battery",
+    "slug": "quanta-26ah-smf-vrla-battery",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "Quanta",
+    "price": "Request a quote",
+    "description": "26 Ah Quanta sealed VRLA battery for mid-runtime UPS battery strings and backup racks.",
+    "long_description": "Reliable 26 Ah SMF VRLA monoblock battery suited for external UPS racks and standby DC systems. Confirm bank voltage, charging current and rack fitment before ordering.",
+    "img": "images/26ahQuantaBatteries.webp",
+    "applications": [
+      "UPS battery racks",
+      "Telecom backup",
+      "Control systems",
+      "Commercial IT"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Capacity": "26 Ah",
+      "Brand": "Quanta",
+      "Selection note": "Match existing battery string and tray dimensions"
+    },
+    "datasheet": null,
+    "related_ids": [
+      94,
+      22,
+      23,
+      93
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Exide 18 Ah SMF VRLA Battery",
+    "slug": "exide-18ah-smf-vrla-battery",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "Exide",
+    "price": "Request a quote",
+    "description": "18 Ah Exide sealed maintenance-free VRLA battery for compact UPS and backup power applications.",
+    "long_description": "18 Ah Exide SMF VRLA option suitable for compatible UPS replacements and standby power equipment. Confirm exact Exide EP model dimensions and terminal layout before ordering.",
+    "img": "images/exide18ahbattery.webp",
+    "applications": [
+      "Small online UPS",
+      "Alarm & security panels",
+      "Fire systems",
+      "IT racks"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Capacity": "18 Ah",
+      "Brand": "Exide",
+      "Selection note": "Verify exact model code and dimensions"
+    },
+    "datasheet": null,
+    "related_ids": [
+      97,
+      36,
+      3
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Exide 26 Ah SMF VRLA Battery",
+    "slug": "exide-26ah-smf-vrla-battery",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "Exide",
+    "price": "Request a quote",
+    "description": "26 Ah Exide sealed maintenance-free VRLA battery for compatible UPS battery racks.",
+    "long_description": "Exide 26 Ah SMF VRLA monoblock battery designed for UPS cabinets and standby DC applications. Confirm ABS/PP housing variant, dimensions and terminal layout against your existing battery bank.",
+    "img": "images/26AhExidebattery.webp",
+    "applications": [
+      "UPS battery replacement",
+      "Server rooms",
+      "Telecom racks",
+      "Emergency backup"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Capacity": "26 Ah",
+      "Brand": "Exide",
+      "Selection note": "Confirm housing dimensions and string count"
+    },
+    "datasheet": null,
+    "related_ids": [
+      96,
+      36,
+      23
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "Panasonic 12V SMF VRLA Battery (LC-R1233P & 12–28 Ah)",
+    "slug": "panasonic-12v-smf-vrla-battery",
+    "category": "UPS Battery",
+    "category_filter": "ups",
+    "brand_options": "Panasonic",
+    "price": "Request a quote",
+    "description": "Panasonic 12 V valve-regulated lead-acid (VRLA) batteries including LC-R1233P and 12–28 Ah standby models.",
+    "long_description": "Panasonic SMF VRLA batteries provide compact, non-spillable standby power for UPS systems, telecom gear and industrial electronics. Confirm exact model code, terminal type and datasheet specifications before ordering.",
+    "img": "images/panasonicBattery-12-28ah.jpg",
+    "applications": [
+      "UPS battery banks",
+      "Telecom equipment",
+      "Medical & lab devices",
+      "Emergency lighting"
+    ],
+    "specs": {
+      "Type": "SMF VRLA",
+      "Voltage": "12 V",
+      "Models shown": "LC-R1233P / 12–28 Ah range",
+      "Brand": "Panasonic",
+      "Selection note": "Confirm exact model and terminal dimensions"
+    },
+    "datasheet": null,
+    "related_ids": [
+      3,
+      94,
+      96
+    ],
+    "battery_chemistry": [
+      "Sealed VRLA lead-acid"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Exide Industrial Battery Bank (200 Ah & 60 kVA Systems)",
+    "slug": "exide-industrial-battery-bank",
+    "category": "Industrial Battery",
+    "category_filter": "industrial",
+    "brand_options": "Exide",
+    "price": "Request a quote",
+    "description": "Multi-string Exide industrial battery banks configured for 60 kVA and high-capacity UPS installations.",
+    "long_description": "Engineered Exide battery banks for heavy-duty UPS rooms, shown in multi-battery rack installations (such as 68-number 200 Ah banks). Final battery count, DC bus voltage, rack layout and ventilation must be confirmed on enquiry.",
+    "img": "images/200AhExideMakeBattery68Nos.jpeg",
+    "applications": [
+      "Industrial UPS rooms",
+      "Data centres",
+      "Hospitals",
+      "Manufacturing facilities"
+    ],
+    "specs": {
+      "Type": "Industrial battery bank",
+      "Brand": "Exide",
+      "Example capacity": "200 Ah monoblocks (multi-string racks)",
+      "Selection note": "Confirm DC bus voltage, string count and rack size"
+    },
+    "datasheet": null,
+    "related_ids": [
+      7,
+      24,
+      36
+    ],
+    "battery_chemistry": [
+      "VRLA / stationary lead-acid"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Stallion Industrial Battery Cabinet",
+    "slug": "stallion-industrial-battery-cabinet",
+    "category": "Industrial Battery",
+    "category_filter": "industrial",
+    "brand_options": "Confirmed on enquiry",
+    "price": "Request a quote",
+    "description": "Enclosed stationary industrial battery cabinet for protected backup-power installations.",
+    "long_description": "Cabinet-housed industrial battery system option designed for clean, safe installation in electrical rooms and critical facilities. Confirm battery chemistry, Ah capacity and enclosure sizing during enquiry.",
+    "img": "images/block_stallion_battery.webp",
+    "applications": [
+      "Electrical rooms",
+      "Industrial plants",
+      "Critical power backup",
+      "Commercial buildings"
+    ],
+    "specs": {
+      "Type": "Enclosed industrial battery cabinet",
+      "Selection note": "Confirm capacity, DC bus voltage and room dimensions"
+    },
+    "datasheet": null,
+    "related_ids": [
+      7,
+      99,
+      4
+    ],
+    "battery_chemistry": [
+      "VRLA or stationary battery options"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Alfa Industrial Inverter",
+    "slug": "alfa-industrial-inverter",
+    "category": "Inverter",
+    "category_filter": "inverter",
+    "brand_options": "Alfa",
+    "price": "Request a quote",
+    "description": "Floor-standing Alfa industrial inverter designed for heavy commercial and industrial backup loads.",
+    "long_description": "Robust wheel-mounted Alfa inverter cabinet with front LCD display for extended backup on commercial and industrial equipment. Confirm kVA rating, battery bank voltage and load profile on enquiry.",
+    "img": "images/Alfa_inverter.webp",
+    "applications": [
+      "Industrial workshops",
+      "Commercial offices",
+      "Retail showrooms",
+      "Backup lighting & machinery"
+    ],
+    "specs": {
+      "Type": "Industrial inverter",
+      "Brand": "Alfa",
+      "Selection note": "Confirm kVA rating, phase and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      39,
+      40,
+      32
+    ],
+    "battery_chemistry": [
+      "External battery bank required"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Luminous Wall-Mount & Home Inverter",
+    "slug": "luminous-wall-mount-home-inverter",
+    "category": "Inverter",
+    "category_filter": "inverter",
+    "brand_options": "Luminous",
+    "price": "Request a quote",
+    "description": "Compact Luminous wall-mounted and home inverter solutions for everyday residential and office backup.",
+    "long_description": "Space-saving wall-mount and floor-standing Luminous inverter options compatible with tubular or flat-plate batteries. Share connected load and desired backup time for model confirmation.",
+    "img": "images/wall_mount_inverter.webp",
+    "applications": [
+      "Homes & apartments",
+      "Small offices",
+      "Retail shops",
+      "Essential appliances"
+    ],
+    "specs": {
+      "Type": "Home / wall-mount inverter",
+      "Brand": "Luminous",
+      "Selection note": "Confirm VA rating and compatible battery type"
+    },
+    "datasheet": null,
+    "related_ids": [
+      39,
+      38,
+      37
+    ],
+    "battery_chemistry": [
+      "Compatible external inverter battery"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Microtek Home & Commercial Inverter",
+    "slug": "microtek-home-commercial-inverter",
+    "category": "Inverter",
+    "category_filter": "inverter",
+    "brand_options": "Microtek",
+    "price": "Request a quote",
+    "description": "Microtek home and commercial inverter options supporting single- and multi-battery backup setups.",
+    "long_description": "Microtek inverter range covering standard residential backup through higher-load office installations. See Microtek Intelli Pure Sinewave Inverter Range for higher-kVA specifications.",
+    "img": "images/microtekinverter.webp",
+    "applications": [
+      "Homes",
+      "Offices",
+      "Shops & clinics",
+      "Essential loads"
+    ],
+    "specs": {
+      "Type": "Home / commercial inverter",
+      "Brand": "Microtek",
+      "Selection note": "Confirm VA/kVA rating and battery bank"
+    },
+    "datasheet": null,
+    "related_ids": [
+      40,
+      74,
+      1
+    ],
+    "battery_chemistry": [
+      "Compatible external inverter battery"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "Oil-Cooled Servo Voltage Stabilizer",
+    "slug": "oil-cooled-servo-voltage-stabilizer",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "Confirmed on enquiry",
+    "price": "Request a quote",
+    "description": "Heavy-duty oil-cooled servo voltage stabilizer built for continuous industrial and outdoor-duty loads.",
+    "long_description": "Oil-cooled servo voltage stabilizer featuring radiator cooling fins and integrated digital metering panel for high-rating industrial machinery and severe voltage fluctuations. Confirm kVA, input voltage range and phase on enquiry.",
+    "img": "images/OILCOOLEDSERVOSTABILIZER.webp",
+    "applications": [
+      "Heavy industrial machinery",
+      "CNC & textile units",
+      "Commercial buildings",
+      "High-kVA installations"
+    ],
+    "specs": {
+      "Type": "Oil-cooled servo voltage stabilizer",
+      "Cooling": "Oil-cooled with radiator fins",
+      "Selection note": "Confirm kVA rating, input voltage window and phase"
+    },
+    "datasheet": null,
+    "related_ids": [
+      20,
+      105,
+      106
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Single-Phase Servo Voltage Stabilizer",
+    "slug": "single-phase-servo-voltage-stabilizer",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "Confirmed on enquiry",
+    "price": "Request a quote",
+    "description": "Single-phase servo and static voltage stabilizer options for sensitive commercial and residential equipment.",
+    "long_description": "Compact single-phase voltage correction units suited for medical devices, office electronics and appliances facing fluctuating mains supply. Confirm load kVA and input voltage range before ordering.",
+    "img": "images/single_phase_st.webp",
+    "applications": [
+      "Medical equipment",
+      "Office electronics",
+      "Home appliances",
+      "Small workshops"
+    ],
+    "specs": {
+      "Type": "Single-phase voltage stabilizer",
+      "Phase": "Single-phase",
+      "Selection note": "Verify load rating and input voltage range"
+    },
+    "datasheet": null,
+    "related_ids": [
+      20,
+      106,
+      104
+    ]
+  },
+  {
+    "id": 106,
+    "name": "Three-Phase Industrial Servo Stabilizer (40–80 kVA)",
+    "slug": "three-phase-industrial-servo-stabilizer-40-80kva",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "Confirmed on enquiry",
+    "price": "Request a quote",
+    "description": "Three-phase industrial servo voltage stabilizers in 40 kVA to 80 kVA ratings with per-phase LCD metering.",
+    "long_description": "Balanced three-phase servo stabilization systems for industrial plants, elevators, HVAC and production lines requiring steady 3-phase voltage output. Confirm input window, oil- or air-cooled design and exact kVA rating.",
+    "img": "images/three-phas_stabilizer.webp",
+    "applications": [
+      "CNC machines",
+      "Industrial plants",
+      "Commercial HVAC",
+      "Elevators & motors"
+    ],
+    "specs": {
+      "Type": "Three-phase servo voltage stabilizer",
+      "Range": "40–80 kVA",
+      "Phase": "Three-phase",
+      "Display": "Digital R/Y/B phase metering",
+      "Selection note": "Confirm oil/air cooling and input range"
+    },
+    "datasheet": null,
+    "related_ids": [
+      20,
+      104,
+      21
+    ]
+  },
+  {
+    "id": 107,
+    "name": "V-Guard VDI 400 Voltage Stabilizer",
+    "slug": "v-guard-vdi-400-voltage-stabilizer",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "V-Guard",
+    "price": "Request a quote",
+    "description": "Wall-mounted V-Guard VDI 400 digital voltage stabilizer designed for air-conditioner protection.",
+    "long_description": "Sleek digital V-Guard VDI 400 stabilizer with front LED voltage display for protecting inverter and split air-conditioners from voltage fluctuations. Confirm AC tonnage and input supply range before ordering.",
+    "img": "images/vdi-400-sm.webp",
+    "applications": [
+      "Split & inverter ACs",
+      "Homes",
+      "Offices",
+      "Clinics"
+    ],
+    "specs": {
+      "Type": "Electronic voltage stabilizer",
+      "Model": "VDI 400",
+      "Brand": "V-Guard",
+      "Selection note": "Confirm AC tonnage and mains voltage range"
+    },
+    "datasheet": null,
+    "related_ids": [
+      21,
+      108,
+      109,
+      110
+    ]
+  },
+  {
+    "id": 108,
+    "name": "V-Guard VEW 50 Electronic Voltage Stabilizer",
+    "slug": "v-guard-vew-50-voltage-stabilizer",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "V-Guard",
+    "price": "Request a quote",
+    "description": "V-Guard VEW 50 electronic voltage stabilizer with digital voltage display for home and office appliances.",
+    "long_description": "Compact desktop V-Guard VEW 50 stabilizer providing voltage fluctuation protection for compatible appliances and office electronics. Confirm connected load wattage and input range on enquiry.",
+    "img": "images/veb-50-sm.webp",
+    "applications": [
+      "Home appliances",
+      "Deep freezers & coolers",
+      "Office equipment",
+      "Small shops"
+    ],
+    "specs": {
+      "Type": "Electronic voltage stabilizer",
+      "Model": "VEW 50",
+      "Brand": "V-Guard",
+      "Selection note": "Confirm appliance rating and input voltage range"
+    },
+    "datasheet": null,
+    "related_ids": [
+      107,
+      109,
+      110,
+      21
+    ]
+  },
+  {
+    "id": 109,
+    "name": "V-Guard VGD 20 Voltage Stabilizer",
+    "slug": "v-guard-vgd-20-voltage-stabilizer",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "V-Guard",
+    "price": "Request a quote",
+    "description": "Compact V-Guard VGD 20 voltage stabilizer designed for refrigerators and small domestic appliances.",
+    "long_description": "Sleek red-housing V-Guard VGD 20 stabilizer offering reliable spike and low/high voltage protection for refrigerators and compatible home appliances. Confirm appliance compatibility before purchase.",
+    "img": "images/vgd-20-sm.webp",
+    "applications": [
+      "Refrigerators",
+      "Home appliances",
+      "Small retail coolers"
+    ],
+    "specs": {
+      "Type": "Domestic voltage stabilizer",
+      "Model": "VGD 20",
+      "Brand": "V-Guard",
+      "Selection note": "Confirm appliance capacity before ordering"
+    },
+    "datasheet": null,
+    "related_ids": [
+      107,
+      108,
+      110,
+      21
+    ]
+  },
+  {
+    "id": 110,
+    "name": "V-Guard Crystal Nano Electronic Voltage Stabilizer",
+    "slug": "v-guard-crystal-nano-voltage-stabilizer",
+    "category": "Voltage Stabilizer",
+    "category_filter": "stabilizer",
+    "brand_options": "V-Guard",
+    "price": "Request a quote",
+    "description": "Compact V-Guard Crystal Nano electronic stabilizer for smart TVs, set-top boxes and home entertainment.",
+    "long_description": "Wall-mountable black V-Guard Crystal Nano stabilizer with dual output sockets designed for LED/smart TVs and home electronics. Confirm TV size and connected wattage before ordering.",
+    "img": "images/crystal-nano-sm.webp",
+    "applications": [
+      "Smart / LED TVs",
+      "Set-top boxes",
+      "Home entertainment",
+      "Small electronics"
+    ],
+    "specs": {
+      "Type": "Electronic voltage stabilizer",
+      "Model": "Crystal Nano",
+      "Brand": "V-Guard",
+      "Selection note": "Confirm connected TV/electronics load"
+    },
+    "datasheet": null,
+    "related_ids": [
+      107,
+      108,
+      109,
+      21
+    ]
   }
 ]

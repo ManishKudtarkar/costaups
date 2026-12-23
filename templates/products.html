@@ -8,30 +8,81 @@
 {% block content %}
 <section class="page-head" id="products-head">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><span>{{ product_category or "Batteries" }}</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span class="sep">/</span><a href="{{ url_for('catalogue_page') }}">Catalog</a><span class="sep">/</span><span>{{ product_category or "Batteries" }}</span></nav>
     <h1>{% if product_category %}{{ product_category }} range{% else %}Battery range{% endif %}</h1>
     {% if product_category %}
     <p class="subtitle">Explore available {{ product_category|lower }} products. {{ products|length }} options are listed below.</p>
     {% else %}
     <p class="subtitle">Explore batteries for home inverter backup, UPS, solar storage, industrial systems and vehicles. {{ products|length }} battery products to help you get started.</p>
     {% endif %}
+    <div class="catalog-quick-nav" aria-label="Switch product category">
+      <a href="{{ url_for('catalogue_page') }}" class="catalog-pill">All Products ({{ total_catalog_count|default('') }})</a>
+      <a href="{{ url_for('ups_page') }}" class="catalog-pill{% if active_page == 'ups' %} active{% endif %}">UPS Systems</a>
+      <a href="{{ url_for('products_page') }}" class="catalog-pill{% if active_page == 'products' %} active{% endif %}">Batteries</a>
+      <a href="{{ url_for('inverter_page') }}" class="catalog-pill{% if active_page == 'inverter' %} active{% endif %}">Inverters</a>
+      <a href="{{ url_for('stabilizer_page') }}" class="catalog-pill{% if active_page == 'stabilizer' %} active{% endif %}">Voltage Stabilizers</a>
+    </div>
   </div>
 </section>
-<section class="products-section" id="products-section" style="padding: var(--space-3xl) 0 var(--space-5xl);">
+<section class="products-section catalog-browser-section" id="products-section">
   <div class="container">
-    <div class="product-grid" id="product-grid" aria-live="polite" aria-label="{{ product_category or 'Battery' }} list">
+    {% if show_filters %}
+    <div class="catalog-toolbar">
+      <div class="filter-container" role="group" aria-label="Product filters">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span class="filter-count">{{ products|length }}</span></button>
+      </div>
+      <div class="catalog-controls">
+        {% if brands|length > 1 %}
+        <label class="sr-only" for="brand-filter">Filter by brand</label>
+        <select id="brand-filter" class="catalog-brand-select" aria-label="Filter by brand">
+          <option value="all">All Brands</option>
+          {% for brand_name, brand_count in brands %}
+          <option value="{{ brand_name|lower }}">{{ brand_name }} ({{ brand_count }})</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+        <div class="product-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="product-search" class="product-search-input" type="search" placeholder="Search model, rating, brand…" aria-label="Search {{ product_category or 'products' }}">
+        </div>
+      </div>
+    </div>
+    <div class="catalog-meta-row">
+      <p id="product-count" class="catalog-count" aria-live="polite">Showing all {{ products|length }} products</p>
+      <button type="button" id="catalog-reset-btn" class="catalog-reset-link" hidden>Clear filters</button>
+    </div>
+    {% endif %}
+    <div class="product-grid catalog-product-grid" id="product-grid" aria-live="polite" aria-label="{{ product_category or 'Battery' }} list">
       {% for product in products %}
-      <article class="product-card" data-category="{{ product.category_filter }}" data-name="{{ product.name|lower }}" data-desc="{{ product.description|lower }}" id="product-card-{{ product.id }}" aria-label="{{ product.name }}">
+      {% set brand_primary = (product.brand_options or '').split('/')[0]|trim %}
+      <article class="product-card catalog-card"
+        data-category="{{ product.category_filter }}"
+        data-brand="{{ brand_primary|lower }}"
+        data-name="{{ product.name|lower }}"
+        data-desc="{{ (product.name ~ ' ' ~ product.description ~ ' ' ~ (product.brand_options or '') ~ ' ' ~ product.category)|lower }}"
+        id="product-card-{{ product.id }}"
+        aria-label="{{ product.name }}">
         <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
-          <div class="product-card-image"><img src="{{ url_for('static', filename=product.img) }}" alt="" loading="lazy" decoding="async"></div>
+          <div class="product-card-image">
+            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+            {% set badge = product.specs.get('Rating') or product.specs.get('Range') or product.specs.get('Capacity') or product.specs.get('Model') %}
+            {% if badge and (badge|string)|length <= 24 %}
+            <span class="product-card-badge">{{ badge }}</span>
+            {% endif %}
+          </div>
         </a>
         <div class="product-card-body">
-          <p class="product-card-category">{{ product.category }}</p>
+          <div class="catalog-card-meta">
+            <p class="product-card-category">{{ product.category }}</p>
+            {% if brand_primary and brand_primary|lower not in ['confirmed on enquiry', 'multiple brands'] %}
+            <span class="catalog-brand-chip">{{ brand_primary }}</span>
+            {% endif %}
+          </div>
           <h2 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
           <p class="product-card-desc">{{ product.description }}</p>
           <div class="product-card-footer">
             <span class="product-price">{{ product.price }}</span>
-            <div style="display:flex; gap:0.4rem;">
+            <div class="catalog-card-actions">
               <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--sm">Details</a>
               <a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--primary btn--sm">Quote</a>
             </div>
@@ -40,13 +91,11 @@
       </article>
       {% endfor %}
     </div>
-    <div id="no-results-message" role="status" aria-live="polite" style="display:none; text-align:center; padding:var(--space-4xl) 0; color:var(--muted);">
-      <p style="font-size:1rem; font-weight:600; color:var(--text);">No {{ product_category|lower ~ " products" if product_category else "batteries" }} found</p>
-      <p>Try a different category or search term.</p>
+    <div id="no-results-message" class="catalog-empty" role="status" aria-live="polite" style="display:none;">
+      <p class="catalog-empty-title">No {{ product_category|lower ~ " products" if product_category else "batteries" }} found</p>
+      <p>Try a different brand or search term.</p>
+      <button type="button" id="catalog-empty-reset" class="btn btn--secondary btn--sm">Reset all filters</button>
     </div>
-    {% if not product_category %}
-    <p id="product-count" style="text-align:center; margin-top:var(--space-xl); font-size:0.82rem; color:var(--muted);" aria-live="polite">Showing all {{ products|length }} batteries</p>
-    {% endif %}
   </div>
 </section>
 <section class="cta-banner" id="products-cta">

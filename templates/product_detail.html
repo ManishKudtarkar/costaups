@@ -102,6 +102,34 @@
     </div>
   </div>
 </section>
+{% if related_products %}
+<section class="related-products-section" aria-labelledby="related-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="related-heading">Related products</h2>
+      <p>Explore similar options and compatible backup equipment.</p>
+    </div>
+    <div class="product-grid catalog-product-grid">
+      {% for rel in related_products %}
+      <article class="product-card catalog-card" aria-label="{{ rel.name }}">
+        <a href="{{ url_for('product_detail', product_id=rel.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
+          <div class="product-card-image"><img src="{{ url_for('static', filename=rel.img) }}" alt="{{ rel.name }}" loading="lazy" decoding="async"></div>
+        </a>
+        <div class="product-card-body">
+          <p class="product-card-category">{{ rel.category }}</p>
+          <h3 class="product-card-title"><a href="{{ url_for('product_detail', product_id=rel.id) }}">{{ rel.name }}</a></h3>
+          <p class="product-card-desc">{{ rel.description }}</p>
+          <div class="product-card-footer">
+            <span class="product-price">{{ rel.price }}</span>
+            <a href="{{ url_for('product_detail', product_id=rel.id) }}" class="btn btn--secondary btn--sm">Details</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 <section class="cta-banner">
   <div class="container">
     <h2>Check availability for your setup</h2>
