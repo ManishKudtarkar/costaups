@@ -1062,7 +1062,7 @@
     "price": "Request a quote",
     "description": "Alfa static UPS models listed from 2.5 kVA through 10 kVA.",
     "long_description": "The legacy Alfa technical table lists five static UPS ratings. Confirm topology, phase, battery arrangement and load requirements for the exact model.",
-    "img": "images/Alfa Sinewave Static.jpg",
+    "img": "images/alfa-sinewave-static.jpg",
     "applications": [
       "Office equipment",
       "IT loads",
@@ -2726,7 +2726,7 @@
     "price": "Request a quote",
     "description": "BPE HXi Series three-phase online UPS range covering 10 kVA to 40 kVA industrial and commercial loads.",
     "long_description": "The BPE HXi series provides online double-conversion power protection in ratings from 10 kVA to 40 kVA. Confirm exact phase configuration (3:1 or 3:3), isolation transformer option and battery bank sizing.",
-    "img": "images/BPE-HXi Series 10-40KVA.webp",
+    "img": "images/bpe-hxi-series-10-40kva.webp",
     "applications": [
       "Commercial buildings",
       "Industrial control panels",
@@ -3562,7 +3562,7 @@
     "price": "Request a quote",
     "description": "Inspected pre-owned and refurbished UPS enquiries for budget-conscious commercial and industrial backups.",
     "long_description": "Enquire about available pre-owned and refurbished UPS units with optional battery bank pairing and site installation. Current models, condition, warranty terms and stock must be confirmed on enquiry.",
-    "img": "images/Used ups.jpg",
+    "img": "images/used-ups.jpg",
     "applications": [
       "Cost-sensitive upgrades",
       "Backup expansion",
@@ -3627,7 +3627,7 @@
     "price": "Request a quote",
     "description": "Amaron Quanta SMF VRLA, High Wattage Series (HWS), HUPS and S-XEL Tubular battery options.",
     "long_description": "Amaron Quanta offers sealed maintenance-free VRLA, high-rate HWS, home UPS (HUPS) and S-XEL tubular batteries for reliable UPS and backup power installations. Confirm exact Ah rating, dimensions, terminal layout and warranty before ordering.",
-    "img": "images/Amaron Quanta.png",
+    "img": "images/amaron-quanta.png",
     "applications": [
       "UPS battery banks",
       "Data centres & IT",
