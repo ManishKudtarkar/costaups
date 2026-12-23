@@ -312,7 +312,7 @@ PRODUCT_GALLERY_IMAGES = {
     48: ["images/SRV2KUXI-IN-APC.webp", "images/srv2kuxi-in.webp", "images/SRV2KUXI.webp"],
     49: ["images/SRV3KL-IN.png"],
     50: ["images/SRC5KUXI.png"],
-    51: ["images/SRC6KUXI-IN.webp", "images/srv6kuxi.jpg"],
+    51: ["images/SRC6KUXI-IN.webp"],
     52: ["images/APCEasy_industrialUps.webp", "images/40kVA-easy-ups.webp"],
     53: ["images/SURT192XLBP-IN.png"],
     54: ["images/Liebert-ItON-vertiveups.webp", "images/emerson_600_va.jpg", "images/emerson_600_va_1.jpg"],
