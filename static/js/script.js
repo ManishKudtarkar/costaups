@@ -107,7 +107,7 @@ function initDesktopDropdowns() {
 
   const desktopHover = window.matchMedia("(min-width: 1361px) and (hover: hover) and (pointer: fine)");
   const dropdowns = nav.querySelectorAll(".nav-dropdown");
-  const closeDelay = 140;
+  const closeDelay = 260;
   let closeTimer;
 
   function clearCloseTimer() {
