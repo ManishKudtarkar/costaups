@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import type { Product } from "@/lib/types";
+import { PRODUCT_CATEGORIES, type Product } from "@/lib/types";
 import {
   extractStoragePath,
   formatPrice,
@@ -34,7 +34,10 @@ export function ProductsTable({ initialProducts }: ProductsTableProps) {
   const [error, setError] = useState<string | null>(null);
 
   const categories = useMemo(() => {
-    const set = new Set(products.map((p) => p.category));
+    const set = new Set<string>(PRODUCT_CATEGORIES.map((c) => c.value));
+    for (const p of products) {
+      if (p.category) set.add(p.category);
+    }
     return ["All", ...Array.from(set).sort((a, b) => a.localeCompare(b))];
   }, [products]);
 

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { ImageUploader } from "./ImageUploader";
 import { SpecsEditor, type SpecRow } from "./SpecsEditor";
 import { createClient } from "@/lib/supabase/client";
-import type { Product } from "@/lib/types";
+import { PRODUCT_CATEGORIES, type Product } from "@/lib/types";
 import { slugify, triggerMainSiteRevalidation } from "@/lib/utils";
 
 interface ProductFormProps {
@@ -21,7 +21,12 @@ export function ProductForm({ initialProduct }: ProductFormProps) {
   const [name, setName] = useState(initialProduct?.name ?? "");
   const [slug, setSlug] = useState(initialProduct?.slug ?? "");
   const [slugEdited, setSlugEdited] = useState(isEdit);
-  const [category, setCategory] = useState(initialProduct?.category ?? "UPS System");
+  const [category, setCategory] = useState(
+    initialProduct?.category || PRODUCT_CATEGORIES[0].value
+  );
+  const selectedCategoryHint = PRODUCT_CATEGORIES.find(
+    (c) => c.value === category
+  )?.hint;
   const [price, setPrice] = useState(
     initialProduct?.price !== null && initialProduct?.price !== undefined
       ? String(initialProduct.price)
@@ -228,26 +233,26 @@ export function ProductForm({ initialProduct }: ProductFormProps) {
                 >
                   Category *
                 </label>
-                <input
+                <select
                   id="product-category"
-                  type="text"
                   required
-                  list="category-suggestions"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
-                />
-                <datalist id="category-suggestions">
-                  <option value="UPS System" />
-                  <option value="UPS Battery" />
-                  <option value="Inverter Battery" />
-                  <option value="Inverter" />
-                  <option value="Voltage Stabilizer" />
-                  <option value="Lithium Battery" />
-                  <option value="Solar Battery" />
-                  <option value="Industrial Battery" />
-                  <option value="Automotive Battery" />
-                </datalist>
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                >
+                  {PRODUCT_CATEGORIES.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                  {!PRODUCT_CATEGORIES.some((opt) => opt.value === category) &&
+                    category && <option value={category}>{category}</option>}
+                </select>
+                {selectedCategoryHint && (
+                  <p className="mt-1 text-xs text-slate-500">
+                    {selectedCategoryHint} &amp; /catalogue
+                  </p>
+                )}
               </div>
             </div>
 

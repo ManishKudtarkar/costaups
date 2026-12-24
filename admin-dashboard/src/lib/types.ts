@@ -1,5 +1,23 @@
 export type ProductSpecValue = string | number | boolean | null;
 
+export interface ProductCategoryOption {
+  value: string;
+  label: string;
+  hint: string;
+}
+
+export const PRODUCT_CATEGORIES: ProductCategoryOption[] = [
+  { value: "UPS System", label: "UPS System", hint: "Shows under /ups" },
+  { value: "UPS Battery", label: "UPS Battery", hint: "Shows under /products?category=ups" },
+  { value: "Inverter Battery", label: "Inverter Battery", hint: "Shows under /products?category=inverter" },
+  { value: "Inverter", label: "Inverter", hint: "Shows under /inverters" },
+  { value: "Voltage Stabilizer", label: "Voltage Stabilizer", hint: "Shows under /stabilizers" },
+  { value: "Lithium Battery", label: "Lithium Battery", hint: "Shows under /products?category=lithium" },
+  { value: "Solar Battery", label: "Solar Battery", hint: "Shows under /products?category=solar" },
+  { value: "Industrial Battery", label: "Industrial Battery", hint: "Shows under /products?category=industrial" },
+  { value: "Automotive Battery", label: "Automotive Battery", hint: "Shows under /products?category=automotive" },
+];
+
 export interface Product {
   id: string;
   name: string;
