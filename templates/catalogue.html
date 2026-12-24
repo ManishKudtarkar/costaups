@@ -61,7 +61,7 @@
         aria-label="{{ product.name }}">
         <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
           <div class="product-card-image">
-            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+            <img src="{{ product_img_url(product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
             {% if product.spec_highlight %}
             <span class="product-card-badge">{{ product.spec_highlight }}</span>
             {% endif %}

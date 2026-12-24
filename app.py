@@ -3,6 +3,7 @@ import json
 import os
 import requests # For Telegram
 from datetime import datetime
+import hmac
 import threading
 import time
 from flask import Response
@@ -141,8 +142,142 @@ def get_mongo_db():
 
 # Global variables to cache data
 _products_cache = None
+_supabase_products_cache = None
+_supabase_cache_ts = 0.0
+_SUPABASE_CACHE_TTL = 15  # seconds (also cleared instantly via POST /api/revalidate)
 _events_cache = None
 _cache_lock = threading.Lock()
+
+
+def _get_supabase_config():
+    url = (
+        os.environ.get("SUPABASE_URL")
+        or os.environ.get("NEXT_PUBLIC_SUPABASE_URL")
+        or ""
+    ).strip().rstrip("/")
+    key = (
+        os.environ.get("SUPABASE_PUBLISHABLE_KEY")
+        or os.environ.get("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY")
+        or os.environ.get("SUPABASE_ANON_KEY")
+        or os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY")
+        or ""
+    ).strip()
+    return url, key
+
+
+def _map_supabase_category_filter(category):
+    cat = str(category or "").strip().casefold()
+    if "lithium" in cat:
+        return "lithium"
+    if "solar" in cat:
+        return "solar"
+    if "automotive" in cat:
+        return "automotive"
+    if "industrial" in cat and "battery" in cat:
+        return "industrial"
+    if "stabilizer" in cat:
+        return "stabilizer"
+    if "inverter" in cat:
+        return "inverter"
+    return "ups"
+
+
+def _format_supabase_price(price):
+    if price is None or price == "":
+        return "Request a quote"
+    try:
+        num = float(price)
+        if num == int(num):
+            return f"₹{int(num):,}"
+        return f"₹{num:,.2f}"
+    except (TypeError, ValueError):
+        return "Request a quote"
+
+
+def _map_supabase_product(row):
+    specs = row.get("specs") if isinstance(row.get("specs"), dict) else {}
+    category = str(row.get("category") or "UPS System").strip()
+    brand = (
+        str(specs.get("Brand") or specs.get("brand") or "").strip()
+        or "Confirmed on enquiry"
+    )
+    description = str(row.get("description") or "").strip()
+    image_url = str(row.get("image_url") or "").strip() or "images/costa-power-mark.png"
+    applications = []
+    if isinstance(specs.get("Applications"), str):
+        applications = [a.strip() for a in specs["Applications"].split(",") if a.strip()]
+    return {
+        "id": str(row.get("id") or row.get("slug")),
+        "name": str(row.get("name") or "").strip(),
+        "slug": str(row.get("slug") or "").strip(),
+        "category": category,
+        "category_filter": _map_supabase_category_filter(category),
+        "brand_options": brand,
+        "price": _format_supabase_price(row.get("price")),
+        "description": description,
+        "long_description": description,
+        "img": image_url,
+        "applications": applications,
+        "specs": {str(k): str(v) for k, v in specs.items() if v is not None},
+        "datasheet": None,
+        "related_ids": [],
+        "source": "supabase",
+    }
+
+
+def load_supabase_products():
+    """Fetches published products from Supabase REST API with short TTL caching."""
+    global _supabase_products_cache, _supabase_cache_ts
+
+    url, key = _get_supabase_config()
+    if not url or not key:
+        return []
+
+    now = time.monotonic()
+    with _cache_lock:
+        if (
+            _supabase_products_cache is not None
+            and (now - _supabase_cache_ts) < _SUPABASE_CACHE_TTL
+        ):
+            return _supabase_products_cache
+
+    headers = {"apikey": key}
+    # Legacy JWT anon keys also work with Authorization Bearer; modern sb_publishable_ keys use apikey.
+    if key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {key}"
+
+    try:
+        resp = requests.get(
+            f"{url}/rest/v1/products",
+            params={
+                "select": "id,name,slug,category,price,description,image_url,specs,is_published,created_at,updated_at",
+                "is_published": "eq.true",
+                "order": "created_at.desc",
+            },
+            headers=headers,
+            timeout=4,
+        )
+        resp.raise_for_status()
+        rows = resp.json()
+        mapped = [_map_supabase_product(r) for r in rows if isinstance(r, dict) and r.get("name")]
+        with _cache_lock:
+            _supabase_products_cache = mapped
+            _supabase_cache_ts = now
+        return mapped
+    except Exception as e:
+        print(f"WARNING: Could not fetch Supabase products: {e}")
+        with _cache_lock:
+            return _supabase_products_cache or []
+
+
+@app.template_global("product_img_url")
+def product_img_url(image_path, external=False):
+    raw = str(image_path or "").strip()
+    if raw.startswith(("http://", "https://")):
+        return raw
+    if not raw:
+        raw = "images/costa-power-mark.png"
+    return url_for("static", filename=raw, _external=external)
 
 class DataFileHandler(FileSystemEventHandler):
     """Handles file system events for data JSON files"""
@@ -183,22 +318,22 @@ def start_file_watcher():
         print(f"Warning: Data directory {data_dir} not found")
         return None
 
-def load_products():
-    """Loads product data from the JSON file with caching."""
+def load_local_products():
+    """Loads baseline product data from data/products.json with caching."""
     global _products_cache
-    
+
     with _cache_lock:
         if _products_cache is not None:
             return _products_cache
-    
+
     try:
         products_path = os.path.join(BASE_DIR, "data", "products.json")
         with open(products_path, "r", encoding="utf-8") as f:
             products = json.load(f)
-        
+
         with _cache_lock:
             _products_cache = products
-            
+
         print(f"Loaded {len(products)} products from JSON file")
         return products
     except FileNotFoundError:
@@ -207,6 +342,26 @@ def load_products():
     except json.JSONDecodeError as e:
         print(f"ERROR: data/products.json contains invalid JSON: {e}")
         return []
+
+
+def load_products():
+    """Merges live published Supabase products (first) with data/products.json."""
+    local_products = load_local_products()
+    remote_products = load_supabase_products()
+    if not remote_products:
+        return local_products
+
+    # Deduplicate by slug so a Supabase item with the same slug overrides the static JSON entry
+    remote_slugs = {
+        str(p.get("slug") or "").strip().casefold()
+        for p in remote_products
+        if p.get("slug")
+    }
+    remaining_local = [
+        p for p in local_products
+        if str(p.get("slug") or "").strip().casefold() not in remote_slugs
+    ]
+    return remote_products + remaining_local
 
 
 def load_batteries():
@@ -257,10 +412,14 @@ def load_events():
         return []
 
 def get_product_by_id(product_id):
-    """Finds a single product by its ID."""
+    """Finds a single product by integer ID, UUID string, or slug."""
+    target = str(product_id).strip()
     products = load_products()
     for product in products:
-        if product.get("id") is not None and int(product.get("id")) == product_id:
+        if product.get("id") is not None and str(product.get("id")).strip() == target:
+            return product
+    for product in products:
+        if product.get("slug") and str(product.get("slug")).strip().casefold() == target.casefold():
             return product
     return None
 
@@ -365,8 +524,14 @@ PRODUCT_GALLERY_IMAGES = {
 
 def get_product_gallery_images(product):
     images = []
-    for image_path in [product.get("img")] + PRODUCT_GALLERY_IMAGES.get(product.get("id"), []):
-        if image_path and image_path not in images and os.path.isfile(
+    extra = []
+    pid = product.get("id")
+    if pid in PRODUCT_GALLERY_IMAGES:
+        extra = PRODUCT_GALLERY_IMAGES.get(pid, [])
+    for image_path in [product.get("img")] + extra:
+        if not image_path or image_path in images:
+            continue
+        if str(image_path).startswith(("http://", "https://")) or os.path.isfile(
             os.path.join(BASE_DIR, "static", image_path)
         ):
             images.append(image_path)
@@ -713,7 +878,7 @@ def battery_finder():
 def legacy_battery_finder():
     return redirect(url_for("battery_finder"), code=301)
 
-@app.route("/product/<int:product_id>")
+@app.route("/product/<string:product_id>")
 def product_detail(product_id):
     product = get_product_by_id(product_id)
     if product:
@@ -978,11 +1143,37 @@ def api_events():
 @app.route("/api/refresh-products", methods=["POST"])
 def refresh_products():
     """Manual endpoint to refresh products cache"""
-    global _products_cache
+    global _products_cache, _supabase_products_cache, _supabase_cache_ts
     with _cache_lock:
         _products_cache = None
+        _supabase_products_cache = None
+        _supabase_cache_ts = 0.0
     products = load_products()
     return jsonify({"success": True, "message": f"Products cache refreshed. Loaded {len(products)} products."})
+
+
+@app.route("/api/revalidate", methods=["POST"])
+def revalidate_cache():
+    """Instant cache-clear webhook called by admin-dashboard after product changes."""
+    expected = os.environ.get("REVALIDATE_SECRET", "").strip()
+    provided = (request.headers.get("x-revalidate-secret") or "").strip()
+    if not expected:
+        return jsonify({"ok": False, "error": "REVALIDATE_SECRET is not configured."}), 500
+    if not provided or not hmac.compare_digest(provided, expected):
+        return jsonify({"ok": False, "error": "Invalid revalidation secret."}), 401
+
+    global _products_cache, _supabase_products_cache, _supabase_cache_ts
+    with _cache_lock:
+        _products_cache = None
+        _supabase_products_cache = None
+        _supabase_cache_ts = 0.0
+    products = load_products()
+    return jsonify({
+        "ok": True,
+        "count": len(products),
+        "revalidated": ["/", "/catalogue", "/products", "/ups", "/inverters", "/stabilizers"],
+        "timestamp": datetime.utcnow().isoformat(),
+    })
 
 @app.route("/api/refresh-events", methods=["POST"])
 def refresh_events():

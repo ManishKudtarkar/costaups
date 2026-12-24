@@ -16,7 +16,7 @@
       "@id": "https://www.costaups.com/product/{{ product.id }}#product",
       "name": {{ product.name|tojson }},
       "description": {{ product.description|tojson }},
-      "image": {{ url_for('static', filename=product.img, _external=True)|tojson }},
+      "image": {{ product_img_url(product.img, external=True)|tojson }},
       "category": {{ product.category|tojson }},
       "brand": {
         "@type": "Brand",
@@ -53,12 +53,12 @@
   <div class="container">
     <div class="product-detail-layout">
       <div class="product-detail-media">
-        <div class="product-main-image"><img id="product-main-image" src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" fetchpriority="high"></div>
+        <div class="product-main-image"><img id="product-main-image" src="{{ product_img_url(product.img) }}" alt="{{ product.name }}" fetchpriority="high"></div>
         {% if gallery_images|length > 1 %}
         <div class="product-image-gallery" role="group" aria-label="More images of {{ product.name }}">
           {% for image in gallery_images %}
-          <button type="button" class="product-image-gallery-thumb" data-gallery-image="{{ url_for('static', filename=image) }}" data-gallery-alt="{{ product.name }}" aria-label="View image {{ loop.index }} of {{ product.name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
-            <img src="{{ url_for('static', filename=image) }}" alt="" loading="lazy" decoding="async">
+          <button type="button" class="product-image-gallery-thumb" data-gallery-image="{{ product_img_url(image) }}" data-gallery-alt="{{ product.name }}" aria-label="View image {{ loop.index }} of {{ product.name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+            <img src="{{ product_img_url(image) }}" alt="" loading="lazy" decoding="async">
           </button>
           {% endfor %}
         </div>
@@ -113,7 +113,7 @@
       {% for rel in related_products %}
       <article class="product-card catalog-card" aria-label="{{ rel.name }}">
         <a href="{{ url_for('product_detail', product_id=rel.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
-          <div class="product-card-image"><img src="{{ url_for('static', filename=rel.img) }}" alt="{{ rel.name }}" loading="lazy" decoding="async"></div>
+          <div class="product-card-image"><img src="{{ product_img_url(rel.img) }}" alt="{{ rel.name }}" loading="lazy" decoding="async"></div>
         </a>
         <div class="product-card-body">
           <p class="product-card-category">{{ rel.category }}</p>

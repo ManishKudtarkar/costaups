@@ -64,7 +64,7 @@
         aria-label="{{ product.name }}">
         <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
           <div class="product-card-image">
-            <img src="{{ url_for('static', filename=product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
+            <img src="{{ product_img_url(product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
             {% set badge = product.specs.get('Rating') or product.specs.get('Range') or product.specs.get('Capacity') or product.specs.get('Model') %}
             {% if badge and (badge|string)|length <= 24 %}
             <span class="product-card-badge">{{ badge }}</span>
