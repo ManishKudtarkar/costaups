@@ -319,50 +319,9 @@ def start_file_watcher():
         print(f"Warning: Data directory {data_dir} not found")
         return None
 
-def load_local_products():
-    """Loads baseline product data from data/products.json with caching."""
-    global _products_cache
-
-    with _cache_lock:
-        if _products_cache is not None:
-            return _products_cache
-
-    try:
-        products_path = os.path.join(BASE_DIR, "data", "products.json")
-        with open(products_path, "r", encoding="utf-8") as f:
-            products = json.load(f)
-
-        with _cache_lock:
-            _products_cache = products
-
-        print(f"Loaded {len(products)} products from JSON file")
-        return products
-    except FileNotFoundError:
-        print("ERROR: data/products.json not found.")
-        return []
-    except json.JSONDecodeError as e:
-        print(f"ERROR: data/products.json contains invalid JSON: {e}")
-        return []
-
-
 def load_products():
-    """Merges live published Supabase products (first) with data/products.json."""
-    local_products = load_local_products()
-    remote_products = load_supabase_products()
-    if not remote_products:
-        return local_products
-
-    # Deduplicate by slug so a Supabase item with the same slug overrides the static JSON entry
-    remote_slugs = {
-        str(p.get("slug") or "").strip().casefold()
-        for p in remote_products
-        if p.get("slug")
-    }
-    remaining_local = [
-        p for p in local_products
-        if str(p.get("slug") or "").strip().casefold() not in remote_slugs
-    ]
-    return remote_products + remaining_local
+    """Loads live published products strictly from Supabase."""
+    return load_supabase_products()
 
 
 def load_batteries():
