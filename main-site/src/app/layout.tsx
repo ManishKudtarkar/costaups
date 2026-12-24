@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { getSiteContent } from "@/lib/queries";
 import "./globals.css";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { contact, hero } = await getSiteContent();

@@ -116,6 +116,7 @@ export function ProductForm({ initialProduct }: ProductFormProps) {
         setStatusMessage(
           `Saved to database, but live-site sync returned an issue: ${syncResult.error ?? "unknown error"}`
         );
+        return;
       }
 
       router.push("/products");

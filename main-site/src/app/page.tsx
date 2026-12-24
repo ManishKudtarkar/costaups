@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
 import { getPublishedProducts, getSiteContent } from "@/lib/queries";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [site, products] = await Promise.all([

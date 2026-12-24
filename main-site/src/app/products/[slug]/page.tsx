@@ -11,7 +11,7 @@ import {
   getSiteContent,
 } from "@/lib/queries";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;

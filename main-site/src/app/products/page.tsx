@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/CatalogBrowser";
 import { getPublishedProducts } from "@/lib/queries";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Product Catalog",
