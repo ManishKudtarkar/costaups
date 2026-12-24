@@ -34,6 +34,7 @@ In **Project Settings -> Environment Variables**, add:
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
 
+ss
 Important:
 
 - Do not use local SQLite for production data on Vercel.
