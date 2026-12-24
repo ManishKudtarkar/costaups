@@ -59,7 +59,7 @@
         data-desc="{{ product.search_blob }}"
         id="product-card-{{ product.id }}"
         aria-label="{{ product.name }}">
-        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
+        <a href="{{ url_for('product_detail', product_id=product.slug or product.id) }}" class="product-card-link" tabindex="-1" aria-hidden="true">
           <div class="product-card-image">
             <img src="{{ product_img_url(product.img) }}" alt="{{ product.name }}" loading="lazy" decoding="async">
             {% if product.spec_highlight %}
@@ -74,12 +74,12 @@
             <span class="catalog-brand-chip">{{ product.brand_primary }}</span>
             {% endif %}
           </div>
-          <h2 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+          <h2 class="product-card-title"><a href="{{ url_for('product_detail', product_id=product.slug or product.id) }}">{{ product.name }}</a></h2>
           <p class="product-card-desc">{{ product.description }}</p>
           <div class="product-card-footer">
             <span class="product-price">{{ product.price }}</span>
             <div class="catalog-card-actions">
-              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--sm">Details</a>
+              <a href="{{ url_for('product_detail', product_id=product.slug or product.id) }}" class="btn btn--secondary btn--sm">Details</a>
               <a href="{{ url_for('request_quote') }}?product={{ product.name|urlencode }}" class="btn btn--primary btn--sm">Quote</a>
             </div>
           </div>

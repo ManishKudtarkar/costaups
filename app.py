@@ -101,9 +101,10 @@ def sitemap():
     # Dynamic product pages
     products = load_products()
     for product in products:
-        if product.get("id"):
+        product_ref = product.get("slug") or product.get("id")
+        if product_ref:
             pages.append({
-                "url": f"https://www.costaups.com/product/{product['id']}",
+                "url": f"https://www.costaups.com/product/{product_ref}",
                 "priority": "0.8",
                 "changefreq": "monthly"
             })
@@ -882,6 +883,9 @@ def legacy_battery_finder():
 def product_detail(product_id):
     product = get_product_by_id(product_id)
     if product:
+        slug = str(product.get("slug") or "").strip()
+        if slug and str(product_id).strip() != slug:
+            return redirect(url_for("product_detail", product_id=slug), code=301)
         category_routes = {
             "UPS System": ("ups_page", "ups", "UPS products"),
             "Inverter": ("inverter_page", "inverter", "Inverters"),
