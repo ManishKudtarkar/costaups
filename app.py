@@ -539,8 +539,10 @@ def _catalog_filter_group(product):
         return "inverter-battery"
     if cat == "inverter":
         return "inverter"
-    if cat == "voltage stabilizer":
+    if cat in {"voltage stabilizer", "stabilizer"}:
         return "stabilizer"
+    if cat == "battery":
+        return "ups-battery"
     if cf in {"lithium", "solar", "industrial", "automotive"}:
         return cf
     return cf or "other"
@@ -849,6 +851,7 @@ def product_detail(product_id):
             "UPS System": ("ups_page", "ups", "UPS products"),
             "Inverter": ("inverter_page", "inverter", "Inverters"),
             "Voltage Stabilizer": ("stabilizer_page", "stabilizer", "Stabilizers"),
+            "Stabilizer": ("stabilizer_page", "stabilizer", "Stabilizers"),
         }
         endpoint, active_page, browse_label = category_routes.get(
             product.get("category"),

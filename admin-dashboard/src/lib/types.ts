@@ -8,9 +8,11 @@ export interface ProductCategoryOption {
 
 export const PRODUCT_CATEGORIES: ProductCategoryOption[] = [
   { value: "UPS System", label: "UPS System", hint: "Shows under /ups" },
+  { value: "Battery", label: "Battery", hint: "Shows under /products" },
+  { value: "Inverter", label: "Inverter", hint: "Shows under /inverters" },
+  { value: "Stabilizer", label: "Stabilizer", hint: "Shows under /stabilizers" },
   { value: "UPS Battery", label: "UPS Battery", hint: "Shows under /products?category=ups" },
   { value: "Inverter Battery", label: "Inverter Battery", hint: "Shows under /products?category=inverter" },
-  { value: "Inverter", label: "Inverter", hint: "Shows under /inverters" },
   { value: "Voltage Stabilizer", label: "Voltage Stabilizer", hint: "Shows under /stabilizers" },
   { value: "Lithium Battery", label: "Lithium Battery", hint: "Shows under /products?category=lithium" },
   { value: "Solar Battery", label: "Solar Battery", hint: "Shows under /products?category=solar" },
